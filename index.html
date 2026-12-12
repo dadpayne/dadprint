@@ -46,8 +46,7 @@ header{position:sticky; top:0; z-index:40; background:rgba(15,17,21,.82); backdr
 .searchbar input:focus{border-color:var(--accent); box-shadow:0 0 0 3px rgba(240,138,36,.12)}
 .searchbar input::placeholder{color:#6f7885}
 
-.chips{display:flex; gap:8px; overflow-x:auto; padding:4px 0 14px; scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
+.chips{display:flex; flex-wrap:wrap; gap:8px; padding:4px 0 14px}
 .chip{flex:0 0 auto; border:1px solid var(--line); background:var(--card); color:var(--text); padding:9px 14px; border-radius:999px;
   font-size:13px; cursor:pointer; transition:.15s; white-space:nowrap; font-family:inherit}
 .chip:hover{border-color:#3a414d}
@@ -87,8 +86,13 @@ footer .f{display:flex; justify-content:space-between; gap:18px; flex-wrap:wrap}
 .modal{background:var(--card); border:1px solid var(--line); border-radius:20px; width:min(920px,100%); max-height:92vh; overflow:auto;
   display:grid; grid-template-columns:1.05fr 1fr; animation:pop .18s ease-out}
 @keyframes pop{from{transform:scale(.97); opacity:0}to{transform:scale(1); opacity:1}}
-.modal .mimg{background:#0b0d10; min-height:280px; display:flex; align-items:center; justify-content:center}
-.modal .mimg img{width:100%; height:100%; object-fit:contain; max-height:92vh}
+.modal .mimg{background:#0b0d10; min-height:280px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; padding:10px; min-width:0}
+.modal .mimg > img{width:100%; flex:1 1 auto; min-height:0; object-fit:contain; max-height:78vh}
+.mthumbs{display:flex; gap:8px; max-width:100%; overflow-x:auto; padding:2px 0}
+.mthumb{flex:0 0 auto; width:58px; height:58px; padding:0; border-radius:9px; overflow:hidden; cursor:pointer;
+  border:2px solid transparent; background:#15181d}
+.mthumb img{width:100%; height:100%; object-fit:cover}
+.mthumb.on{border-color:var(--accent)}
 .modal .info{padding:24px; display:flex; flex-direction:column; gap:14px}
 .modal .close{position:absolute; right:14px; top:14px; width:38px; height:38px; border-radius:50%; border:1px solid var(--line);
   background:rgba(15,17,21,.8); color:var(--text); font-size:18px; cursor:pointer; z-index:2}
@@ -121,8 +125,9 @@ footer .f{display:flex; justify-content:space-between; gap:18px; flex-wrap:wrap}
   .card .nm{font-size:13px}
   .card .pr{font-size:14px}
   .modal{grid-template-columns:1fr; width:100%}
-  .modal .mimg{max-height:42vh}
-  .modal .mimg img{max-height:42vh}
+  .modal .mimg{max-height:none; padding:6px 6px 0}
+  .modal .mimg > img{max-height:38vh}
+  .mthumb{width:52px; height:52px}
   .modal .info{padding:18px}
   .modal h2{font-size:19px}
   .ov{padding:0; align-items:flex-end}
@@ -237,7 +242,7 @@ function render(){
   grid.innerHTML = list.map(p => `
     <article class="card" data-id="${p.id}">
       <div class="ph">
-        <img loading="lazy" src="${p.img}" alt="${esc(p.name)}">
+        <img loading="lazy" src="${p.images[0] || p.img}" alt="${esc(p.name)}">
         ${p.badges.length ? `<span class="badge">${esc(p.badges[0])}</span>` : ''}
       </div>
       <div class="b">
@@ -279,7 +284,11 @@ function openCard(id){
   const msg = encodeURIComponent(`Здравствуйте! Хочу заказать: ${p.name} (${priceLabel(p)}).`);
   modal.innerHTML = `
     <button class="close" aria-label="Закрыть">✕</button>
-    <div class="mimg"><img src="${p.img}" alt="${esc(p.name)}"></div>
+    <div class="mimg">
+      <img id="mmain" src="${p.images[0] || p.img}" alt="${esc(p.name)}">
+      ${p.images.length > 1 ? `<div class="mthumbs">${p.images.map((s, i) => `
+        <button class="mthumb${i === 0 ? ' on' : ''}" data-src="${esc(s)}" aria-label="Фото ${i + 1}"><img src="${esc(s)}" alt=""></button>`).join('')}</div>` : ''}
+    </div>
     <div class="info">
       <div class="cat">${esc(p.cat)}</div>
       <h2>${esc(p.name)}</h2>
@@ -297,6 +306,13 @@ function openCard(id){
 }
 function closeCard(){ ov.classList.remove('on'); document.body.style.overflow = ''; }
 ov.addEventListener('click', e => { if (e.target === ov || e.target.closest('.close')) closeCard(); });
+modal.addEventListener('click', e => {
+  const t = e.target.closest('.mthumb');
+  if (!t) return;
+  const main = modal.querySelector('#mmain');
+  if (main) main.src = t.dataset.src;
+  modal.querySelectorAll('.mthumb').forEach(x => x.classList.toggle('on', x === t));
+});
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCard(); });
 
 q.addEventListener('input', render);
@@ -306,7 +322,10 @@ async function boot(){
   try {
     const r = await fetch('products.json', { cache: 'no-store' });
     if (!r.ok) throw new Error('HTTP ' + r.status);
-    PRODUCTS = (await r.json()).filter(p => !p.archived);
+    PRODUCTS = (await r.json()).filter(p => !p.archived).map(p => ({
+      ...p,
+      images: p.images && p.images.length ? p.images : (p.img ? [p.img] : [])
+    }));
     cats = [...new Set(PRODUCTS.map(p => p.cat))];
     renderChips();
     render();
