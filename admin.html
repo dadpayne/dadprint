@@ -344,7 +344,7 @@ async function setArchived(i, flag){
   try {
     await saveAll(flag ? `В архив: ${p.name}` : `Из архива: ${p.name}`);
     renderList();
-    toast(flag ? 'Товар в архиве — с сайта скрыт' : 'Товар снова в каталоге');
+    toast(flag ? 'Товар в архиве — исчезнет с сайта через ~1 минуту' : 'Товар снова в каталоге');
   } catch (err) {
     if (prev === undefined) delete p.archived; else p.archived = prev;
     toast('Не удалось: ' + err.message, true);
