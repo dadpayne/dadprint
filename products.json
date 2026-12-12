@@ -14,7 +14,8 @@
   "badges": [
    "магнит"
   ],
-  "from": true
+  "from": true,
+  "archived": true
  },
  {
   "id": 2,
