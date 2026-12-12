@@ -16,7 +16,7 @@ a{color:var(--accent2)}
 img{display:block;max-width:100%}
 .wrap{max-width:820px;margin:0 auto;padding:0 16px}
 header{position:sticky;top:0;z-index:20;background:rgba(15,17,21,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.head{display:flex;align-items:center;gap:12px;padding:12px 0}
+.head{display:flex;align-items:center;gap:12px;padding:12px 0;flex-wrap:wrap}
 .head img{width:40px;height:40px;border-radius:10px;object-fit:cover;box-shadow:0 0 0 1px var(--line)}
 .head b{font-size:15px;letter-spacing:.12em}
 .head small{display:block;color:var(--muted);font-size:11px}
@@ -99,6 +99,7 @@ textarea{min-height:76px;resize:vertical}
     <img src="logo.png" alt="">
     <div><b>DADPRINT</b><small>админка каталога</small></div>
     <div class="sp">
+      <a class="btn" href="admin-works.html">Работы</a>
       <a class="btn" href="./" target="_blank" rel="noopener">Сайт</a>
       <button class="btn hide" id="copykey">Ключ</button>
       <button class="btn hide" id="logout">Выйти</button>

@@ -32,6 +32,12 @@ header{position:sticky; top:0; z-index:40; background:rgba(15,17,21,.82); backdr
 .head .tg{margin-left:auto; display:inline-flex; align-items:center; gap:8px; background:var(--accent); color:#14161a; font-weight:700;
   padding:10px 16px; border-radius:12px; font-size:14px; white-space:nowrap; transition:.15s}
 .head .tg:hover{background:var(--accent2)}
+.headnav{margin-left:auto; display:flex; align-items:center; gap:10px}
+.headnav .tg{margin-left:0}
+.hn{border:1px solid var(--line); background:var(--card); color:var(--text); padding:10px 14px; border-radius:12px;
+  font-size:13.5px; font-weight:600; white-space:nowrap; transition:.15s}
+.hn:hover{border-color:#3a414d}
+.hn .short{display:none}
 
 .hero{padding:30px 0 10px}
 .hero h1{font-size:clamp(24px,4vw,36px); margin:0 0 8px; letter-spacing:-.02em}
@@ -119,6 +125,10 @@ footer .f{display:flex; justify-content:space-between; gap:18px; flex-wrap:wrap}
   .brand b{font-size:15px; letter-spacing:.1em}
   .brand small{display:none}
   .head .tg{padding:9px 12px; font-size:13px}
+  .headnav{gap:7px}
+  .hn{padding:9px 10px; font-size:12.5px}
+  .hn .long{display:none}
+  .hn .short{display:inline}
   .hero{padding:22px 0 4px}
   .grid{grid-template-columns:repeat(2,1fr); gap:11px}
   .card .b{padding:10px 10px 12px}
@@ -143,7 +153,10 @@ footer .f{display:flex; justify-content:space-between; gap:18px; flex-wrap:wrap}
       <img src="logo.png" alt="DADPRINT">
       <div><b>DADPRINT</b><small>3D-печать фигурок и игрушек</small></div>
     </div>
-    <a class="tg" href="https://t.me/dadpayne" target="_blank" rel="noopener">Telegram</a>
+    <nav class="headnav">
+      <a class="hn" href="engineering.html"><span class="long">Инженерные работы</span><span class="short">Инженерия</span></a>
+      <a class="tg" href="https://t.me/dadpayne" target="_blank" rel="noopener">Telegram</a>
+    </nav>
   </div>
 </header>
 
