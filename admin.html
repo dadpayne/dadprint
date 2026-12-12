@@ -47,6 +47,10 @@ textarea{min-height:76px;resize:vertical}
 .err{color:#ff9c95;font-size:13px;min-height:18px;margin:8px 0 0}
 .bar{display:flex;gap:10px;align-items:center;margin:6px 0 16px}
 .bar input{flex:1}
+.tabs{display:flex;gap:6px;margin:0 0 14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px}
+.tab{flex:1;border:0;background:transparent;color:var(--muted);padding:10px 8px;border-radius:9px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
+.tab.on{background:var(--card2);color:var(--text)}
+.tab span{opacity:.6;font-weight:500}
 .list{display:flex;flex-direction:column;gap:8px}
 .row{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
 .row img{width:52px;height:52px;border-radius:8px;object-fit:cover;background:#0b0d10;flex:0 0 auto}
@@ -121,6 +125,10 @@ textarea{min-height:76px;resize:vertical}
   </section>
 
   <section id="app" class="hide">
+    <div class="tabs">
+      <button class="tab on" id="tabActive">Каталог <span id="cntActive">0</span></button>
+      <button class="tab" id="tabArch">Архив <span id="cntArch">0</span></button>
+    </div>
     <div class="bar">
       <input id="filter" type="text" placeholder="Поиск по названию или категории">
       <button class="btn primary" id="add">+ Товар</button>
@@ -161,7 +169,7 @@ textarea{min-height:76px;resize:vertical}
       </div>
     </div>
     <div class="mfoot">
-      <button class="btn danger hide" id="del">Удалить</button>
+      <button class="btn danger hide" id="del">В архив</button>
       <div class="grow"></div>
       <button class="btn" id="cancel">Отмена</button>
       <button class="btn primary" id="save">Сохранить</button>
@@ -283,11 +291,26 @@ async function uploadPhoto(file){
 }
 
 /* ---------- список ---------- */
+let view = 'active';
+
 function renderList(){
   const q = $('filter').value.trim().toLowerCase();
-  const rows = products.map((p, i) => ({ p, i })).filter(({ p }) =>
-    !q || (p.name + ' ' + p.cat).toLowerCase().includes(q));
-  list.innerHTML = rows.map(({ p, i }) => `
+  const rows = products.map((p, i) => ({ p, i }))
+    .filter(({ p }) => view === 'archived' ? !!p.archived : !p.archived)
+    .filter(({ p }) => !q || (p.name + ' ' + p.cat).toLowerCase().includes(q));
+
+  list.innerHTML = rows.map(({ p, i }) => view === 'archived' ? `
+    <div class="row">
+      <img src="${esc(p.img || 'logo.png')}" alt="">
+      <div class="t">
+        <div class="n">${esc(p.name)}</div>
+        <div class="s">${esc(p.cat)}${p.price != null ? ' · ' + p.price + ' BYN' : ''}</div>
+      </div>
+      <div class="acts">
+        <button class="btn" data-restore="${i}">Вернуть</button>
+        <button class="btn danger" data-purge="${i}" title="Удалить навсегда">✕</button>
+      </div>
+    </div>` : `
     <div class="row">
       <img src="${esc(p.img || 'logo.png')}" alt="">
       <div class="t">
@@ -296,23 +319,59 @@ function renderList(){
       </div>
       <div class="acts">
         <button class="btn" data-edit="${i}">Изменить</button>
-        <button class="btn danger" data-del="${i}">✕</button>
+        <button class="btn danger" data-del="${i}" title="Убрать в архив">✕</button>
       </div>
     </div>`).join('');
+
+  $('empty').textContent = view === 'archived'
+    ? (q ? 'В архиве ничего не найдено.' : 'Архив пуст.')
+    : (q ? 'Ничего не найдено.' : 'Пока пусто — добавьте первый товар.');
   $('empty').style.display = rows.length ? 'none' : 'block';
+
+  const activeCount = products.filter(p => !p.archived).length;
+  $('cntActive').textContent = activeCount;
+  $('cntArch').textContent = products.length - activeCount;
+  $('tabActive').classList.toggle('on', view === 'active');
+  $('tabArch').classList.toggle('on', view === 'archived');
+  $('add').style.display = view === 'archived' ? 'none' : '';
+}
+
+async function setArchived(i, flag){
+  const p = products[i];
+  if (!p) return;
+  const prev = p.archived;
+  if (flag) p.archived = true; else delete p.archived;
+  try {
+    await saveAll(flag ? `В архив: ${p.name}` : `Из архива: ${p.name}`);
+    renderList();
+    toast(flag ? 'Товар в архиве — с сайта скрыт' : 'Товар снова в каталоге');
+  } catch (err) {
+    if (prev === undefined) delete p.archived; else p.archived = prev;
+    toast('Не удалось: ' + err.message, true);
+  }
 }
 
 list.addEventListener('click', async e => {
   const ed = e.target.closest('[data-edit]');
   const dl = e.target.closest('[data-del]');
+  const rs = e.target.closest('[data-restore]');
+  const pg = e.target.closest('[data-purge]');
   if (ed) openEditor(+ed.dataset.edit);
+
   if (dl) {
     const i = +dl.dataset.del;
-    if (!confirm(`Удалить «${products[i].name}»?`)) return;
-    const backup = products[i];
+    if (!confirm(`Убрать «${products[i].name}» в архив?\n\nТовар пропадёт с сайта, но останется здесь — его можно вернуть.`)) return;
+    await setArchived(i, true);
+  }
+  if (rs) await setArchived(+rs.dataset.restore, false);
+  if (pg) {
+    const i = +pg.dataset.purge;
+    const p = products[i];
+    if (!confirm(`Удалить «${p.name}» навсегда?\n\nВосстановить будет нельзя.`)) return;
+    const backup = products.slice();
     products.splice(i, 1);
-    try { await saveAll(`Удалён товар: ${backup.name}`); renderList(); toast('Товар удалён'); }
-    catch (err) { products.splice(i, 0, backup); toast('Не удалось: ' + err.message, true); }
+    try { await saveAll(`Удалён навсегда: ${p.name}`); renderList(); toast('Товар удалён навсегда'); }
+    catch (err) { products = backup; toast('Не удалось: ' + err.message, true); }
   }
 });
 
@@ -398,7 +457,8 @@ $('save').addEventListener('click', async () => {
       link: $('f-link').value.trim(),
       img,
       badges,
-      from: (variants.join(' ').match(/\bBYN\b/gi) || []).length > 1
+      from: (variants.join(' ').match(/\bBYN\b/gi) || []).length > 1,
+      ...(editIndex >= 0 && products[editIndex].archived ? { archived: true } : {})
     };
 
     const backup = products.slice();
@@ -418,16 +478,10 @@ $('save').addEventListener('click', async () => {
 
 $('del').addEventListener('click', async () => {
   if (editIndex < 0) return;
-  if (!confirm(`Удалить «${products[editIndex].name}»?`)) return;
-  const backup = products.slice();
-  const name = products[editIndex].name;
-  products.splice(editIndex, 1);
-  try {
-    await saveAll(`Удалён товар: ${name}`);
-    renderList(); closeEditor(); toast('Товар удалён');
-  } catch (err) {
-    products = backup; toast('Ошибка: ' + err.message, true);
-  }
+  const i = editIndex;
+  if (!confirm(`Убрать «${products[i].name}» в архив?\n\nТовар пропадёт с сайта, но останется в админке — его можно вернуть.`)) return;
+  await setArchived(i, true);
+  closeEditor();
 });
 
 $('mx').addEventListener('click', closeEditor);
@@ -437,6 +491,8 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') closeEditor(
 
 $('add').addEventListener('click', () => openEditor(-1));
 $('filter').addEventListener('input', renderList);
+$('tabActive').addEventListener('click', () => { view = 'active'; renderList(); });
+$('tabArch').addEventListener('click', () => { view = 'archived'; renderList(); });
 
 /* ---------- подключение ---------- */
 async function connect(t){
