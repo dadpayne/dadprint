@@ -428,7 +428,8 @@
   "link": "",
   "img": "p28.jpg",
   "badges": [],
-  "from": false
+  "from": false,
+  "archived": true
  },
  {
   "id": 29,
