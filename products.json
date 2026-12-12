@@ -1,0 +1,525 @@
+[
+ {
+  "id": 1,
+  "name": "Сфинкс 1.0",
+  "cat": "Котики",
+  "price": 25.0,
+  "variants": [
+   "26см - 25 BYN 34см - 40 BYN (С магнитами +5 рублей)"
+  ],
+  "desc": "Цвет глаз по запросу.",
+  "video": "",
+  "link": "",
+  "img": "p01.jpg",
+  "badges": [
+   "магнит"
+  ],
+  "from": true
+ },
+ {
+  "id": 2,
+  "name": "Сфинкс 2.0",
+  "cat": "Котики",
+  "price": 16.0,
+  "variants": [
+   "17см - 16 BYN (Размеры будут дополнятся) Цвет глаз по запросу."
+  ],
+  "desc": "",
+  "video": "https://t.me/dadprint/431",
+  "link": "",
+  "img": "p02.jpg",
+  "badges": [],
+  "from": false
+ },
+ {
+  "id": 3,
+  "name": "Ориенталы",
+  "cat": "Котики",
+  "price": 13.0,
+  "variants": [
+   "17см - 13 BYN (Размеры будут дополнятся)"
+  ],
+  "desc": "",
+  "video": "https://t.me/dadprint/472",
+  "link": "",
+  "img": "p03.jpg",
+  "badges": [],
+  "from": false
+ },
+ {
+  "id": 4,
+  "name": "Маленький сфинкс",
+  "cat": "Котики",
+  "price": 10.0,
+  "variants": [
+   "10 BYN (Брелок +2 рубля)"
+  ],
+  "desc": "Цвет глаз по запросу.",
+  "video": "",
+  "link": "",
+  "img": "p04.jpg",
+  "badges": [
+   "брелок"
+  ],
+  "from": false
+ },
+ {
+  "id": 5,
+  "name": "Доберман/Dobermann",
+  "cat": "Собачки",
+  "price": 20.0,
+  "variants": [
+   "20 BYN"
+  ],
+  "desc": "",
+  "video": "",
+  "link": "",
+  "img": "p05.jpg",
+  "badges": [],
+  "from": false
+ },
+ {
+  "id": 6,
+  "name": "Джек-рассел-терьер/Jack Russell Terrier",
+  "cat": "Собачки",
+  "price": 10.0,
+  "variants": [
+   "10 BYN"
+  ],
+  "desc": "",
+  "video": "",
+  "link": "",
+  "img": "p06.jpg",
+  "badges": [],
+  "from": false
+ },
+ {
+  "id": 7,
+  "name": "Мультяшный хорёк",
+  "cat": "Хорьки",
+  "price": 10.0,
+  "variants": [
+   "10 BYN"
+  ],
+  "desc": "",
+  "video": "",
+  "link": "",
+  "img": "p07.jpg",
+  "badges": [],
+  "from": false
+ },
+ {
+  "id": 8,
+  "name": "Реалистичный Хорёк (брелок)",
+  "cat": "Хорьки",
+  "price": 9.0,
+  "variants": [
+   "9 BYN"
+  ],
+  "desc": "",
+  "video": "",
+  "link": "",
+  "img": "p08.jpg",
+  "badges": [
+   "брелок"
+  ],
+  "from": false
+ },
+ {
+  "id": 9,
+  "name": "Реалистичная речная Выдра (брелок)",
+  "cat": "Выдры",
+  "price": 9.0,
+  "variants": [
+   "С пустыми лапками — 9 BYN C рыбкой на магнитах — 11 BYN"
+  ],
+  "desc": "",
+  "video": "",
+  "link": "",
+  "img": "p09.jpg",
+  "badges": [
+   "брелок",
+   "магнит"
+  ],
+  "from": true
+ },
+ {
+  "id": 10,
+  "name": "Реалистичная Лиса (брелок)",
+  "cat": "Лисы",
+  "price": 9.0,
+  "variants": [
+   "9 BYN"
+  ],
+  "desc": "",
+  "video": "",
+  "link": "",
+  "img": "p10.jpg",
+  "badges": [
+   "брелок"
+  ],
+  "from": false
+ },
+ {
+  "id": 11,
+  "name": "Лягушонок",
+  "cat": "Лягушки",
+  "price": 10.0,
+  "variants": [
+   "10 BYN"
+  ],
+  "desc": "Можно сделать брелком",
+  "video": "",
+  "link": "",
+  "img": "p11.jpg",
+  "badges": [],
+  "from": false
+ },
+ {
+  "id": 12,
+  "name": "Змейка 24см",
+  "cat": "Змеи",
+  "price": 20.0,
+  "variants": [
+   "20 BYN"
+  ],
+  "desc": "Случайный цвет глаз.",
+  "video": "",
+  "link": "",
+  "img": "p12.jpg",
+  "badges": [],
+  "from": false
+ },
+ {
+  "id": 13,
+  "name": "Кристальная змея",
+  "cat": "Змеи",
+  "price": 20.0,
+  "variants": [
+   "20 BYN"
+  ],
+  "desc": "Случайный цвет глаз.",
+  "video": "",
+  "link": "",
+  "img": "p13.jpg",
+  "badges": [],
+  "from": false
+ },
+ {
+  "id": 14,
+  "name": "Гремучая змея 47см",
+  "cat": "Змеи",
+  "price": 45.0,
+  "variants": [
+   "45 BYN"
+  ],
+  "desc": "Случайный цвет глаз.",
+  "video": "",
+  "link": "",
+  "img": "p14.jpg",
+  "badges": [],
+  "from": false
+ },
+ {
+  "id": 15,
+  "name": "Дракон с бантиком",
+  "cat": "Драконы",
+  "price": 45.0,
+  "variants": [
+   "45 BYN"
+  ],
+  "desc": "",
+  "video": "",
+  "link": "",
+  "img": "p15.jpg",
+  "badges": [],
+  "from": false
+ },
+ {
+  "id": 16,
+  "name": "Геккон",
+  "cat": "Ящерицы",
+  "price": 10.0,
+  "variants": [
+   "10 BYN"
+  ],
+  "desc": "",
+  "video": "",
+  "link": "",
+  "img": "p16.jpg",
+  "badges": [],
+  "from": false
+ },
+ {
+  "id": 17,
+  "name": "Хамелеон",
+  "cat": "Ящерицы",
+  "price": 30.0,
+  "variants": [
+   "30 BYN"
+  ],
+  "desc": "",
+  "video": "",
+  "link": "",
+  "img": "p17.jpg",
+  "badges": [],
+  "from": false
+ },
+ {
+  "id": 18,
+  "name": "Яйцо с драконом",
+  "cat": "Яйца с сюрпризом",
+  "price": 30.0,
+  "variants": [
+   "Маленькое 30 BYN (все цвета кроме \"Блестящих\") Среднее 40 BYN (Любой цвет) Большое 50 BYN ( Любой цвет )"
+  ],
+  "desc": "Случайный цвет глаз.",
+  "video": "",
+  "link": "",
+  "img": "p18.jpg",
+  "badges": [],
+  "from": true
+ },
+ {
+  "id": 19,
+  "name": "Яйцо со змейкой",
+  "cat": "Яйца с сюрпризом",
+  "price": 50.0,
+  "variants": [
+   "50 BYN"
+  ],
+  "desc": "Цвет змейки можно подобрать из каталога цветов",
+  "video": "",
+  "link": "https://teletype.in/@dadpayne/E1ct3KveOS-",
+  "img": "p19.jpg",
+  "badges": [],
+  "from": false
+ },
+ {
+  "id": 20,
+  "name": "Небесный дракон",
+  "cat": "Яйца с сюрпризом",
+  "price": 49.0,
+  "variants": [
+   "49 BYN"
+  ],
+  "desc": "",
+  "video": "",
+  "link": "",
+  "img": "p20.jpg",
+  "badges": [],
+  "from": false
+ },
+ {
+  "id": 21,
+  "name": "Дракошка-морожка",
+  "cat": "Яйца с сюрпризом",
+  "price": 45.0,
+  "variants": [
+   "45 BYN"
+  ],
+  "desc": "",
+  "video": "",
+  "link": "",
+  "img": "p21.jpg",
+  "badges": [],
+  "from": false
+ },
+ {
+  "id": 22,
+  "name": "Грибные дракончики",
+  "cat": "Яйца с сюрпризом",
+  "price": 57.0,
+  "variants": [
+   "57 BYN"
+  ],
+  "desc": "",
+  "video": "",
+  "link": "",
+  "img": "p22.jpg",
+  "badges": [],
+  "from": false
+ },
+ {
+  "id": 23,
+  "name": "Морской дракон",
+  "cat": "Яйца с сюрпризом",
+  "price": 47.0,
+  "variants": [
+   "47 BYN"
+  ],
+  "desc": "",
+  "video": "",
+  "link": "",
+  "img": "p23.jpg",
+  "badges": [],
+  "from": false
+ },
+ {
+  "id": 24,
+  "name": "Новогодний дракоша",
+  "cat": "Яйца с сюрпризом",
+  "price": 30.0,
+  "variants": [
+   "30 BYN"
+  ],
+  "desc": "",
+  "video": "",
+  "link": "",
+  "img": "p24.jpg",
+  "badges": [],
+  "from": false
+ },
+ {
+  "id": 25,
+  "name": "Улей с пчелками",
+  "cat": "Яйца с сюрпризом",
+  "price": 50.0,
+  "variants": [
+   "50 BYN (5 пчелок внутри) Можно добавить пчёлок (3.80 BYN шт.)"
+  ],
+  "desc": "",
+  "video": "",
+  "link": "",
+  "img": "p25.jpg",
+  "badges": [],
+  "from": true
+ },
+ {
+  "id": 26,
+  "name": "Кот держатель для наушников",
+  "cat": "Для дома",
+  "price": 70.0,
+  "variants": [
+   "С креплением на стену — 70 BYN С подставкой на стол — 140 BYN"
+  ],
+  "desc": "",
+  "video": "",
+  "link": "",
+  "img": "p26.jpg",
+  "badges": [],
+  "from": true
+ },
+ {
+  "id": 27,
+  "name": "Волк держатель для геймпада",
+  "cat": "Для дома",
+  "price": 70.0,
+  "variants": [
+   "70 BYN"
+  ],
+  "desc": "",
+  "video": "",
+  "link": "",
+  "img": "p27.jpg",
+  "badges": [],
+  "from": false
+ },
+ {
+  "id": 28,
+  "name": "Клоун из фильма \"Ужасающий\"",
+  "cat": "Брелочки",
+  "price": 15.0,
+  "variants": [
+   "15 BYN"
+  ],
+  "desc": "",
+  "video": "",
+  "link": "",
+  "img": "p28.jpg",
+  "badges": [],
+  "from": false
+ },
+ {
+  "id": 29,
+  "name": "Парные брелочки фурии",
+  "cat": "Брелочки",
+  "price": 15.0,
+  "variants": [
+   "15 BYN Цена за пару: 25 BYN"
+  ],
+  "desc": "",
+  "video": "",
+  "link": "",
+  "img": "p29.jpg",
+  "badges": [],
+  "from": true
+ },
+ {
+  "id": 30,
+  "name": "Рачки парные брелки (с магнитами)",
+  "cat": "Брелочки",
+  "price": 20.0,
+  "variants": [
+   "20 BYN (за комплект)"
+  ],
+  "desc": "",
+  "video": "",
+  "link": "",
+  "img": "p30.jpg",
+  "badges": [
+   "магнит"
+  ],
+  "from": false
+ },
+ {
+  "id": 31,
+  "name": "Тубус-лабиринт",
+  "cat": "Разные приблуды",
+  "price": 35.0,
+  "variants": [
+   "35 BYN"
+  ],
+  "desc": "",
+  "video": "",
+  "link": "",
+  "img": "p31.jpg",
+  "badges": [],
+  "from": false
+ },
+ {
+  "id": 32,
+  "name": "Бесконечный кубик",
+  "cat": "Антистресс",
+  "price": 20.0,
+  "variants": [
+   "20 BYN"
+  ],
+  "desc": "",
+  "video": "",
+  "link": "",
+  "img": "p32.jpg",
+  "badges": [],
+  "from": false
+ },
+ {
+  "id": 33,
+  "name": "Спиннер",
+  "cat": "Антистресс",
+  "price": 20.0,
+  "variants": [
+   "20 BYN"
+  ],
+  "desc": "",
+  "video": "",
+  "link": "",
+  "img": "p33.jpg",
+  "badges": [],
+  "from": false
+ },
+ {
+  "id": 34,
+  "name": "Сердце валентинка 13 см (Размер можно изменить)",
+  "cat": "День Святого Валентина",
+  "price": 50.0,
+  "variants": [
+   "50 BYN"
+  ],
+  "desc": "",
+  "video": "",
+  "link": "",
+  "img": "p34.jpg",
+  "badges": [],
+  "from": false
+ }
+]
