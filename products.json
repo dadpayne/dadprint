@@ -490,7 +490,8 @@
   "link": "",
   "img": "p32.jpg",
   "badges": [],
-  "from": false
+  "from": false,
+  "archived": true
  },
  {
   "id": 33,
