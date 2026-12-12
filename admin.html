@@ -90,6 +90,7 @@ textarea{min-height:76px;resize:vertical}
     <div><b>DADPRINT</b><small>админка каталога</small></div>
     <div class="sp">
       <a class="btn" href="./" target="_blank" rel="noopener">Сайт</a>
+      <button class="btn hide" id="copykey">Ключ</button>
       <button class="btn hide" id="logout">Выйти</button>
     </div>
   </div>
@@ -164,6 +165,25 @@ textarea{min-height:76px;resize:vertical}
       <div class="grow"></div>
       <button class="btn" id="cancel">Отмена</button>
       <button class="btn primary" id="save">Сохранить</button>
+    </div>
+  </div>
+</div>
+
+<div class="ov" id="keyov">
+  <div class="modal" style="max-width:520px">
+    <div class="mhead"><h2>Ключ доступа</h2><button class="x" id="kx">✕</button></div>
+    <div class="mbody">
+      <p class="muted" style="margin-top:0">Нужен, чтобы открыть админку на другом устройстве (например, на телефоне). Скопируйте ключ и вставьте его на странице входа.</p>
+      <div class="field" style="margin-bottom:0">
+        <label for="keyval">Ключ</label>
+        <input id="keyval" type="text" readonly spellcheck="false" style="font-family:ui-monospace,Consolas,monospace;font-size:12.5px">
+        <div class="hint">Никому не пересылайте: ключ даёт доступ к правке каталога.</div>
+      </div>
+    </div>
+    <div class="mfoot">
+      <div class="grow"></div>
+      <button class="btn" id="kclose">Закрыть</button>
+      <button class="btn primary" id="kcopy">Копировать</button>
     </div>
   </div>
 </div>
@@ -423,10 +443,12 @@ async function connect(t){
   token = t;
   try {
     await load();
-    localStorage.setItem(LS, t);
+    if ($('remember').checked) localStorage.setItem(LS, t);
+    else localStorage.removeItem(LS);
     $('setup').classList.add('hide');
     $('app').classList.remove('hide');
     $('logout').classList.remove('hide');
+    $('copykey').classList.remove('hide');
     renderList();
   } catch (err) {
     token = '';
@@ -448,6 +470,29 @@ $('connect').addEventListener('click', async () => {
 $('logout').addEventListener('click', () => {
   localStorage.removeItem(LS);
   location.reload();
+});
+
+/* ключ: показать и скопировать */
+const keyov = $('keyov');
+$('copykey').addEventListener('click', () => {
+  $('keyval').value = token || localStorage.getItem(LS) || '';
+  keyov.classList.add('on');
+  $('keyval').select();
+});
+function closeKey(){ keyov.classList.remove('on'); }
+$('kx').addEventListener('click', closeKey);
+$('kclose').addEventListener('click', closeKey);
+keyov.addEventListener('click', e => { if (e.target === keyov) closeKey(); });
+$('kcopy').addEventListener('click', async () => {
+  const v = $('keyval').value;
+  try {
+    await navigator.clipboard.writeText(v);
+    toast('Ключ скопирован');
+  } catch (e) {
+    $('keyval').select();
+    document.execCommand('copy');
+    toast('Ключ скопирован');
+  }
 });
 
 /* старт */
