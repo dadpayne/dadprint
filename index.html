@@ -146,7 +146,7 @@ footer .f{display:flex; justify-content:space-between; gap:18px; flex-wrap:wrap}
   <div class="hero">
     <h1>Фигурки, которые печатаем сами</h1>
     <p>Котики, драконы, змеи, брелоки и держатели. Всё из фотографий ниже — можно заказать в любом цвете.</p>
-    <div class="meta"><span>34 модели</span><span>Цены в BYN</span><span>Заказ в Telegram</span><span>Беларусь</span></div>
+    <div class="meta"><span id="models">34 модели</span><span>Цены в BYN</span><span>Заказ в Telegram</span><span>Беларусь</span></div>
   </div>
 
   <div class="searchbar">
@@ -310,6 +310,12 @@ async function boot(){
     cats = [...new Set(PRODUCTS.map(p => p.cat))];
     renderChips();
     render();
+
+    const n = PRODUCTS.length, d = n % 10, h = n % 100;
+    const word = d === 1 && h !== 11 ? 'модель'
+      : (d >= 2 && d <= 4 && !(h >= 12 && h <= 14)) ? 'модели' : 'моделей';
+    const m = document.getElementById('models');
+    if (m) m.textContent = n + ' ' + word;
   } catch (e) {
     grid.innerHTML = '<div class="empty" style="display:block"><b>Не удалось загрузить каталог</b>' + esc(String(e.message || e)) + '</div>';
   }
