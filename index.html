@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f1115">
+<title>DADPRINT — каталог 3D-фигурок</title>
+<meta name="description" content="Каталог 3D-печати DADPRINT: фигурки, брелоки, держатели. Цены в BYN, заказ в Telegram.">
+<style>
+:root{
+  --bg:#0f1115; --card:#191c22; --card2:#20242c; --line:#2a2f39;
+  --text:#e9ecf1; --muted:#98a0ad; --accent:#f08a24; --accent2:#ffb45e;
+  --radius:16px;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:#0f1115 radial-gradient(1100px 620px at 50% -12%, rgba(240,138,36,.075), transparent 62%) fixed;
+  color:var(--text); font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+a{color:var(--accent2); text-decoration:none}
+img{display:block; max-width:100%}
+
+.wrap{max-width:1180px; margin:0 auto; padding:0 18px}
+
+header{position:sticky; top:0; z-index:40; background:rgba(15,17,21,.82); backdrop-filter:blur(14px); border-bottom:1px solid var(--line)}
+.head{display:flex; align-items:center; gap:14px; padding:14px 0}
+.brand{display:flex; align-items:center; gap:12px; min-width:0}
+.brand img{width:46px; height:46px; border-radius:12px; object-fit:cover; background:#0b0d10; box-shadow:0 0 0 1px var(--line)}
+.brand b{display:block; font-size:18px; letter-spacing:.14em; line-height:1.1}
+.brand small{display:block; color:var(--muted); font-size:12px; letter-spacing:.04em}
+.head .tg{margin-left:auto; display:inline-flex; align-items:center; gap:8px; background:var(--accent); color:#14161a; font-weight:700;
+  padding:10px 16px; border-radius:12px; font-size:14px; white-space:nowrap; transition:.15s}
+.head .tg:hover{background:var(--accent2)}
+
+.hero{padding:30px 0 10px}
+.hero h1{font-size:clamp(24px,4vw,36px); margin:0 0 8px; letter-spacing:-.02em}
+.hero p{margin:0; color:var(--muted); max-width:640px}
+.hero .meta{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px}
+.hero .meta span{font-size:12px; color:var(--muted); border:1px solid var(--line); background:var(--card); padding:6px 10px; border-radius:999px}
+
+.searchbar{position:relative; margin:22px 0 14px}
+.searchbar svg{position:absolute; left:16px; top:50%; transform:translateY(-50%); opacity:.55}
+.searchbar input{width:100%; padding:15px 16px 15px 46px; border-radius:14px; border:1px solid var(--line);
+  background:var(--card); color:var(--text); font-size:16px; outline:none; transition:.15s}
+.searchbar input:focus{border-color:var(--accent); box-shadow:0 0 0 3px rgba(240,138,36,.12)}
+.searchbar input::placeholder{color:#6f7885}
+
+.chips{display:flex; gap:8px; overflow-x:auto; padding:4px 0 14px; scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto; border:1px solid var(--line); background:var(--card); color:var(--text); padding:9px 14px; border-radius:999px;
+  font-size:13px; cursor:pointer; transition:.15s; white-space:nowrap; font-family:inherit}
+.chip:hover{border-color:#3a414d}
+.chip.active{background:var(--accent); border-color:var(--accent); color:#14161a; font-weight:700}
+.chip .n{opacity:.55; margin-left:4px; font-size:12px}
+
+.toolbar{display:flex; align-items:center; gap:12px; flex-wrap:wrap; padding:2px 0 16px; color:var(--muted); font-size:13px}
+.toolbar .count{margin-right:auto}
+select{appearance:none; background:var(--card) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'><path d='M2 4l4 4 4-4' fill='none' stroke='%2398a0ad' stroke-width='1.6' stroke-linecap='round'/></svg>") no-repeat right 12px center;
+  border:1px solid var(--line); color:var(--text); font-family:inherit; font-size:13px; padding:9px 32px 9px 12px; border-radius:10px; cursor:pointer}
+
+.grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:16px; padding-bottom:40px}
+.card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; cursor:pointer;
+  transition:transform .18s, border-color .18s, box-shadow .18s; display:flex; flex-direction:column}
+.card:hover{transform:translateY(-3px); border-color:#3a414d; box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.card .ph{position:relative; aspect-ratio:1/1; background:#0b0d10; overflow:hidden}
+.card .ph img{width:100%; height:100%; object-fit:cover; transition:transform .35s}
+.card:hover .ph img{transform:scale(1.045)}
+.badge{position:absolute; left:10px; top:10px; background:rgba(240,138,36,.94); color:#14161a; font-size:11px; font-weight:800;
+  letter-spacing:.03em; padding:4px 8px; border-radius:7px; text-transform:lowercase}
+.card .b{padding:12px 13px 14px; display:flex; flex-direction:column; gap:5px; flex:1}
+.card .cat{font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.08em}
+.card .nm{font-size:14px; line-height:1.3; font-weight:600; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+.card .pr{margin-top:auto; padding-top:8px; font-weight:800; color:var(--accent2); font-size:15px}
+.card .pr small{color:var(--muted); font-weight:500; font-size:11px; margin-left:3px}
+
+.empty{display:none; text-align:center; color:var(--muted); padding:60px 20px}
+.empty b{display:block; color:var(--text); font-size:18px; margin-bottom:6px}
+
+footer{border-top:1px solid var(--line); padding:28px 0 40px; color:var(--muted); font-size:13px}
+footer .f{display:flex; justify-content:space-between; gap:18px; flex-wrap:wrap}
+
+/* modal */
+.ov{position:fixed; inset:0; background:rgba(6,8,11,.72); backdrop-filter:blur(6px); z-index:60; display:none;
+  align-items:center; justify-content:center; padding:20px}
+.ov.on{display:flex}
+.modal{background:var(--card); border:1px solid var(--line); border-radius:20px; width:min(920px,100%); max-height:92vh; overflow:auto;
+  display:grid; grid-template-columns:1.05fr 1fr; animation:pop .18s ease-out}
+@keyframes pop{from{transform:scale(.97); opacity:0}to{transform:scale(1); opacity:1}}
+.modal .mimg{background:#0b0d10; min-height:280px; display:flex; align-items:center; justify-content:center}
+.modal .mimg img{width:100%; height:100%; object-fit:contain; max-height:92vh}
+.modal .info{padding:24px; display:flex; flex-direction:column; gap:14px}
+.modal .close{position:absolute; right:14px; top:14px; width:38px; height:38px; border-radius:50%; border:1px solid var(--line);
+  background:rgba(15,17,21,.8); color:var(--text); font-size:18px; cursor:pointer; z-index:2}
+.modal .cat{font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.09em}
+.modal h2{margin:0; font-size:23px; line-height:1.25; letter-spacing:-.01em}
+.modal .price{font-size:20px; font-weight:800; color:var(--accent2)}
+.vlist{display:flex; flex-direction:column; gap:6px}
+.vrow{display:flex; justify-content:space-between; gap:16px; background:var(--card2); border:1px solid var(--line);
+  border-radius:10px; padding:9px 12px; font-size:13.5px}
+.vrow span{color:var(--muted)}
+.vrow b{white-space:nowrap; color:var(--accent2)}
+.modal .ds{color:#c6ccd6; font-size:14px; line-height:1.55}
+.modal .acts{display:flex; flex-direction:column; gap:10px; margin-top:auto}
+.btn{display:flex; align-items:center; justify-content:center; gap:9px; padding:14px 18px; border-radius:12px; font-weight:800;
+  font-size:15px; border:none; cursor:pointer; font-family:inherit; transition:.15s}
+.btn.tg{background:var(--accent); color:#14161a}
+.btn.tg:hover{background:var(--accent2)}
+.btn.ghost{background:var(--card2); color:var(--text); border:1px solid var(--line); font-weight:600; font-size:13.5px; padding:11px}
+.btn.ghost:hover{border-color:#3a414d}
+
+@media (max-width:760px){
+  .wrap{padding:0 14px}
+  .brand img{width:40px; height:40px}
+  .brand b{font-size:15px; letter-spacing:.1em}
+  .brand small{display:none}
+  .head .tg{padding:9px 12px; font-size:13px}
+  .hero{padding:22px 0 4px}
+  .grid{grid-template-columns:repeat(2,1fr); gap:11px}
+  .card .b{padding:10px 10px 12px}
+  .card .nm{font-size:13px}
+  .card .pr{font-size:14px}
+  .modal{grid-template-columns:1fr; width:100%}
+  .modal .mimg{max-height:42vh}
+  .modal .mimg img{max-height:42vh}
+  .modal .info{padding:18px}
+  .modal h2{font-size:19px}
+  .ov{padding:0; align-items:flex-end}
+  .modal{border-radius:20px 20px 0 0; max-height:94vh}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap head">
+    <div class="brand">
+      <img src="logo.png" alt="DADPRINT">
+      <div><b>DADPRINT</b><small>3D-печать фигурок и игрушек</small></div>
+    </div>
+    <a class="tg" href="https://t.me/dadpayne" target="_blank" rel="noopener">Telegram</a>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="hero">
+    <h1>Фигурки, которые печатаем сами</h1>
+    <p>Котики, драконы, змеи, брелоки и держатели. Всё из фотографий ниже — можно заказать в любом цвете.</p>
+    <div class="meta"><span>34 модели</span><span>Цены в BYN</span><span>Заказ в Telegram</span><span>Беларусь</span></div>
+  </div>
+
+  <div class="searchbar">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+    <input id="q" type="search" placeholder="Поиск: сфинкс, дракон, брелок…" autocomplete="off">
+  </div>
+
+  <div class="chips" id="chips"></div>
+
+  <div class="toolbar">
+    <div class="count" id="count"></div>
+    <select id="sort">
+      <option value="def">Сначала из каталога</option>
+      <option value="asc">Цена: по возрастанию</option>
+      <option value="desc">Цена: по убыванию</option>
+      <option value="name">По названию</option>
+    </select>
+  </div>
+
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty"><b>Ничего не нашлось</b>Попробуйте другое слово или выберите «Все».</div>
+</div>
+
+<footer>
+  <div class="wrap f">
+    <div>DADPRINT · 3D-печать на заказ</div>
+    <div>Заказ и вопросы: <a href="https://t.me/dadpayne" target="_blank" rel="noopener">t.me/dadpayne</a></div>
+  </div>
+</footer>
+
+<div class="ov" id="ov">
+  <div class="modal" id="modal" role="dialog" aria-modal="true"></div>
+</div>
+
+<script>
+const PRODUCTS = [{"id": 1, "name": "Сфинкс 1.0", "cat": "Котики", "price": 25.0, "variants": ["26см - 25 BYN 34см - 40 BYN (С магнитами +5 рублей)"], "desc": "Цвет глаз по запросу.", "video": "", "link": "", "img": "p01.jpg", "badges": ["магнит"], "from": true}, {"id": 2, "name": "Сфинкс 2.0", "cat": "Котики", "price": 16.0, "variants": ["17см - 16 BYN (Размеры будут дополнятся) Цвет глаз по запросу."], "desc": "", "video": "https://t.me/dadprint/431", "link": "", "img": "p02.jpg", "badges": [], "from": false}, {"id": 3, "name": "Ориенталы", "cat": "Котики", "price": 13.0, "variants": ["17см - 13 BYN (Размеры будут дополнятся)"], "desc": "", "video": "https://t.me/dadprint/472", "link": "", "img": "p03.jpg", "badges": [], "from": false}, {"id": 4, "name": "Маленький сфинкс", "cat": "Котики", "price": 10.0, "variants": ["10 BYN (Брелок +2 рубля)"], "desc": "Цвет глаз по запросу.", "video": "", "link": "", "img": "p04.jpg", "badges": ["брелок"], "from": false}, {"id": 5, "name": "Доберман/Dobermann", "cat": "Собачки", "price": 20.0, "variants": ["20 BYN"], "desc": "", "video": "", "link": "", "img": "p05.jpg", "badges": [], "from": false}, {"id": 6, "name": "Джек-рассел-терьер/Jack Russell Terrier", "cat": "Собачки", "price": 10.0, "variants": ["10 BYN"], "desc": "", "video": "", "link": "", "img": "p06.jpg", "badges": [], "from": false}, {"id": 7, "name": "Мультяшный хорёк", "cat": "Хорьки", "price": 10.0, "variants": ["10 BYN"], "desc": "", "video": "", "link": "", "img": "p07.jpg", "badges": [], "from": false}, {"id": 8, "name": "Реалистичный Хорёк (брелок)", "cat": "Хорьки", "price": 9.0, "variants": ["9 BYN"], "desc": "", "video": "", "link": "", "img": "p08.jpg", "badges": ["брелок"], "from": false}, {"id": 9, "name": "Реалистичная речная Выдра (брелок)", "cat": "Выдры", "price": 9.0, "variants": ["С пустыми лапками — 9 BYN C рыбкой на магнитах — 11 BYN"], "desc": "", "video": "", "link": "", "img": "p09.jpg", "badges": ["брелок", "магнит"], "from": true}, {"id": 10, "name": "Реалистичная Лиса (брелок)", "cat": "Лисы", "price": 9.0, "variants": ["9 BYN"], "desc": "", "video": "", "link": "", "img": "p10.jpg", "badges": ["брелок"], "from": false}, {"id": 11, "name": "Лягушонок", "cat": "Лягушки", "price": 10.0, "variants": ["10 BYN"], "desc": "Можно сделать брелком", "video": "", "link": "", "img": "p11.jpg", "badges": [], "from": false}, {"id": 12, "name": "Змейка 24см", "cat": "Змеи", "price": 20.0, "variants": ["20 BYN"], "desc": "Случайный цвет глаз.", "video": "", "link": "", "img": "p12.jpg", "badges": [], "from": false}, {"id": 13, "name": "Кристальная змея", "cat": "Змеи", "price": 20.0, "variants": ["20 BYN"], "desc": "Случайный цвет глаз.", "video": "", "link": "", "img": "p13.jpg", "badges": [], "from": false}, {"id": 14, "name": "Гремучая змея 47см", "cat": "Змеи", "price": 45.0, "variants": ["45 BYN"], "desc": "Случайный цвет глаз.", "video": "", "link": "", "img": "p14.jpg", "badges": [], "from": false}, {"id": 15, "name": "Дракон с бантиком", "cat": "Драконы", "price": 45.0, "variants": ["45 BYN"], "desc": "", "video": "", "link": "", "img": "p15.jpg", "badges": [], "from": false}, {"id": 16, "name": "Геккон", "cat": "Ящерицы", "price": 10.0, "variants": ["10 BYN"], "desc": "", "video": "", "link": "", "img": "p16.jpg", "badges": [], "from": false}, {"id": 17, "name": "Хамелеон", "cat": "Ящерицы", "price": 30.0, "variants": ["30 BYN"], "desc": "", "video": "", "link": "", "img": "p17.jpg", "badges": [], "from": false}, {"id": 18, "name": "Яйцо с драконом", "cat": "Яйца с сюрпризом", "price": 30.0, "variants": ["Маленькое 30 BYN (все цвета кроме \"Блестящих\") Среднее 40 BYN (Любой цвет) Большое 50 BYN ( Любой цвет )"], "desc": "Случайный цвет глаз.", "video": "", "link": "", "img": "p18.jpg", "badges": [], "from": true}, {"id": 19, "name": "Яйцо со змейкой", "cat": "Яйца с сюрпризом", "price": 50.0, "variants": ["50 BYN"], "desc": "Цвет змейки можно подобрать из каталога цветов", "video": "", "link": "https://teletype.in/@dadpayne/E1ct3KveOS-", "img": "p19.jpg", "badges": [], "from": false}, {"id": 20, "name": "Небесный дракон", "cat": "Яйца с сюрпризом", "price": 49.0, "variants": ["49 BYN"], "desc": "", "video": "", "link": "", "img": "p20.jpg", "badges": [], "from": false}, {"id": 21, "name": "Дракошка-морожка", "cat": "Яйца с сюрпризом", "price": 45.0, "variants": ["45 BYN"], "desc": "", "video": "", "link": "", "img": "p21.jpg", "badges": [], "from": false}, {"id": 22, "name": "Грибные дракончики", "cat": "Яйца с сюрпризом", "price": 57.0, "variants": ["57 BYN"], "desc": "", "video": "", "link": "", "img": "p22.jpg", "badges": [], "from": false}, {"id": 23, "name": "Морской дракон", "cat": "Яйца с сюрпризом", "price": 47.0, "variants": ["47 BYN"], "desc": "", "video": "", "link": "", "img": "p23.jpg", "badges": [], "from": false}, {"id": 24, "name": "Новогодний дракоша", "cat": "Яйца с сюрпризом", "price": 30.0, "variants": ["30 BYN"], "desc": "", "video": "", "link": "", "img": "p24.jpg", "badges": [], "from": false}, {"id": 25, "name": "Улей с пчелками", "cat": "Яйца с сюрпризом", "price": 50.0, "variants": ["50 BYN (5 пчелок внутри) Можно добавить пчёлок (3.80 BYN шт.)"], "desc": "", "video": "", "link": "", "img": "p25.jpg", "badges": [], "from": true}, {"id": 26, "name": "Кот держатель для наушников", "cat": "Для дома", "price": 70.0, "variants": ["С креплением на стену — 70 BYN С подставкой на стол — 140 BYN"], "desc": "", "video": "", "link": "", "img": "p26.jpg", "badges": [], "from": true}, {"id": 27, "name": "Волк держатель для геймпада", "cat": "Для дома", "price": 70.0, "variants": ["70 BYN"], "desc": "", "video": "", "link": "", "img": "p27.jpg", "badges": [], "from": false}, {"id": 28, "name": "Клоун из фильма \"Ужасающий\"", "cat": "Брелочки", "price": 15.0, "variants": ["15 BYN"], "desc": "", "video": "", "link": "", "img": "p28.jpg", "badges": [], "from": false}, {"id": 29, "name": "Парные брелочки фурии", "cat": "Брелочки", "price": 15.0, "variants": ["15 BYN Цена за пару: 25 BYN"], "desc": "", "video": "", "link": "", "img": "p29.jpg", "badges": [], "from": true}, {"id": 30, "name": "Рачки парные брелки (с магнитами)", "cat": "Брелочки", "price": 20.0, "variants": ["20 BYN (за комплект)"], "desc": "", "video": "", "link": "", "img": "p30.jpg", "badges": ["магнит"], "from": false}, {"id": 31, "name": "Тубус-лабиринт", "cat": "Разные приблуды", "price": 35.0, "variants": ["35 BYN"], "desc": "", "video": "", "link": "", "img": "p31.jpg", "badges": [], "from": false}, {"id": 32, "name": "Бесконечный кубик", "cat": "Антистресс", "price": 20.0, "variants": ["20 BYN"], "desc": "", "video": "", "link": "", "img": "p32.jpg", "badges": [], "from": false}, {"id": 33, "name": "Спиннер", "cat": "Антистресс", "price": 20.0, "variants": ["20 BYN"], "desc": "", "video": "", "link": "", "img": "p33.jpg", "badges": [], "from": false}, {"id": 34, "name": "Сердце валентинка 13 см (Размер можно изменить)", "cat": "День Святого Валентина", "price": 50.0, "variants": ["50 BYN"], "desc": "", "video": "", "link": "", "img": "p34.jpg", "badges": [], "from": false}];
+const TG = 'https://t.me/dadpayne';
+
+const grid = document.getElementById('grid');
+const chips = document.getElementById('chips');
+const q = document.getElementById('q');
+const sort = document.getElementById('sort');
+const count = document.getElementById('count');
+const empty = document.getElementById('empty');
+const ov = document.getElementById('ov');
+const modal = document.getElementById('modal');
+
+let activeCat = 'Все';
+
+const cats = [...new Set(PRODUCTS.map(p => p.cat))];
+
+function priceLabel(p){
+  if (p.price == null) return 'цена по запросу';
+  return (p.from ? 'от ' : '') + p.price + ' BYN';
+}
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+function renderChips(){
+  const all = [{c:'Все', n:PRODUCTS.length}].concat(cats.map(c => ({c, n:PRODUCTS.filter(p => p.cat === c).length})));
+  chips.innerHTML = all.map(x =>
+    `<button class="chip${x.c === activeCat ? ' active' : ''}" data-c="${esc(x.c)}">${esc(x.c)}<span class="n">${x.n}</span></button>`
+  ).join('');
+}
+chips.addEventListener('click', e => {
+  const b = e.target.closest('.chip');
+  if (!b) return;
+  activeCat = b.dataset.c;
+  renderChips(); render();
+});
+
+function filtered(){
+  const term = q.value.trim().toLowerCase().replace(/ё/g,'е');
+  let list = PRODUCTS.filter(p => {
+    if (activeCat !== 'Все' && p.cat !== activeCat) return false;
+    if (!term) return true;
+    const hay = (p.name + ' ' + p.cat + ' ' + p.desc + ' ' + p.variants.join(' ')).toLowerCase().replace(/ё/g,'е');
+    return hay.includes(term);
+  });
+  const s = sort.value;
+  if (s === 'asc') list = list.slice().sort((a,b) => (a.price ?? 1e9) - (b.price ?? 1e9));
+  if (s === 'desc') list = list.slice().sort((a,b) => (b.price ?? -1) - (a.price ?? -1));
+  if (s === 'name') list = list.slice().sort((a,b) => a.name.localeCompare(b.name, 'ru'));
+  return list;
+}
+
+function render(){
+  const list = filtered();
+  grid.innerHTML = list.map(p => `
+    <article class="card" data-id="${p.id}">
+      <div class="ph">
+        <img loading="lazy" src="${p.img}" alt="${esc(p.name)}">
+        ${p.badges.length ? `<span class="badge">${esc(p.badges[0])}</span>` : ''}
+      </div>
+      <div class="b">
+        <div class="cat">${esc(p.cat)}</div>
+        <div class="nm">${esc(p.name)}</div>
+        <div class="pr">${priceLabel(p)}</div>
+      </div>
+    </article>`).join('');
+  count.textContent = `Показано ${list.length} из ${PRODUCTS.length}`;
+  empty.style.display = list.length ? 'none' : 'block';
+}
+
+grid.addEventListener('click', e => {
+  const c = e.target.closest('.card');
+  if (c) openCard(+c.dataset.id);
+});
+
+function variantParts(list){
+  const text = list.join(' ').replace(/\s+/g, ' ').trim();
+  const re = /(\d+(?:[.,]\d+)?)\s*BYN/gi;
+  const out = [];
+  let last = 0, m;
+  while ((m = re.exec(text))) {
+    const label = text.slice(last, m.index).replace(/[—\-–:,]+\s*$/, '').trim();
+    out.push({ label, price: m[0].replace(/\s+/g, ' ') });
+    last = re.lastIndex;
+  }
+  const tail = text.slice(last).replace(/^[\s—\-–,;.]+/, '').trim();
+  return { out, tail };
+}
+
+function openCard(id){
+  const p = PRODUCTS.find(x => x.id === id);
+  if (!p) return;
+  const { out, tail } = variantParts(p.variants.length ? p.variants : [p.name]);
+  const showList = out.length > 1 || !!tail || (out.length === 1 && out[0].label && !/^цена$/i.test(out[0].label));
+  const rows = !showList ? '' : out.map(v => `<div class="vrow"><span>${esc(v.label || 'Цена')}</span><b>${esc(v.price)}</b></div>`).join('')
+    + (tail ? `<div class="vrow"><span>${esc(tail)}</span></div>` : '');
+  const msg = encodeURIComponent(`Здравствуйте! Хочу заказать: ${p.name} (${priceLabel(p)}).`);
+  modal.innerHTML = `
+    <button class="close" aria-label="Закрыть">✕</button>
+    <div class="mimg"><img src="${p.img}" alt="${esc(p.name)}"></div>
+    <div class="info">
+      <div class="cat">${esc(p.cat)}</div>
+      <h2>${esc(p.name)}</h2>
+      <div class="price">${priceLabel(p)}</div>
+      ${rows ? `<div class="vlist">${rows}</div>` : ''}
+      ${p.desc ? `<div class="ds">${esc(p.desc)}</div>` : ''}
+      <div class="acts">
+        <a class="btn tg" href="${TG}?text=${msg}" target="_blank" rel="noopener">Заказать в Telegram</a>
+        ${p.video ? `<a class="btn ghost" href="${esc(p.video)}" target="_blank" rel="noopener">Видеообзор</a>` : ''}
+        ${p.link ? `<a class="btn ghost" href="${esc(p.link)}" target="_blank" rel="noopener">${p.link.includes('teletype') ? 'Каталог цветов' : 'Полезная ссылка'}</a>` : ''}
+      </div>
+    </div>`;
+  ov.classList.add('on');
+  document.body.style.overflow = 'hidden';
+}
+function closeCard(){ ov.classList.remove('on'); document.body.style.overflow = ''; }
+ov.addEventListener('click', e => { if (e.target === ov || e.target.closest('.close')) closeCard(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCard(); });
+
+q.addEventListener('input', render);
+sort.addEventListener('change', render);
+
+renderChips();
+render();
+</script>
+</body>
+</html>
