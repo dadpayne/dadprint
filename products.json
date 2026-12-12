@@ -521,20 +521,5 @@
   "img": "p34.jpg",
   "badges": [],
   "from": false
- },
- {
-  "id": 35,
-  "name": "Тест",
-  "cat": "Тест",
-  "price": 1,
-  "variants": [
-   "1 BYN"
-  ],
-  "desc": "Проверка админки",
-  "video": "",
-  "link": "",
-  "img": "",
-  "badges": [],
-  "from": false
  }
 ]
