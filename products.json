@@ -383,7 +383,8 @@
   "link": "",
   "img": "p25.jpg",
   "badges": [],
-  "from": true
+  "from": true,
+  "archived": true
  },
  {
   "id": 26,
