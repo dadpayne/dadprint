@@ -475,7 +475,8 @@
   "link": "",
   "img": "p31.jpg",
   "badges": [],
-  "from": false
+  "from": false,
+  "archived": true
  },
  {
   "id": 32,
