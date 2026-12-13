@@ -52,6 +52,9 @@ header{position:sticky; top:0; z-index:40; background:rgba(15,17,21,.82); backdr
   font-size:13px; cursor:pointer; transition:.15s; white-space:nowrap; font-family:inherit}
 .chip:hover{border-color:#3a414d}
 .chip.active{background:var(--accent); border-color:var(--accent); color:#14161a; font-weight:700}
+.chip.charity{border-color:rgba(87,196,148,.5); color:#9fe3c4}
+.chip.charity::before{content:'♥ '; opacity:.9}
+.chip.charity.active{background:#3fbf8f; border-color:#3fbf8f; color:#0d1a14}
 .chip .n{opacity:.55; margin-left:4px; font-size:12px}
 
 .toolbar{display:flex; align-items:center; gap:12px; flex-wrap:wrap; padding:2px 0 16px; color:var(--muted); font-size:13px}
@@ -66,8 +69,11 @@ select{appearance:none; background:var(--card) url("data:image/svg+xml;utf8,<svg
 .card .ph{position:relative; aspect-ratio:1/1; background:#0b0d10; overflow:hidden}
 .card .ph img{width:100%; height:100%; object-fit:cover; transition:transform .35s}
 .card:hover .ph img{transform:scale(1.045)}
-.badge{position:absolute; left:10px; top:10px; background:rgba(240,138,36,.94); color:#14161a; font-size:11px; font-weight:800;
-  letter-spacing:.03em; padding:4px 8px; border-radius:7px; text-transform:lowercase}
+.badges{position:absolute; left:10px; top:10px; display:flex; flex-direction:column; align-items:flex-start; gap:6px; z-index:1}
+.badge{background:rgba(240,138,36,.94); color:#14161a; font-size:11px; font-weight:800;
+  letter-spacing:.03em; padding:4px 8px; border-radius:7px; text-transform:lowercase; white-space:nowrap}
+.badge.charity{background:rgba(87,196,148,.95)}
+.badge.charity::before{content:'♥'; margin-right:5px; font-weight:700}
 .card .b{padding:12px 13px 14px; display:flex; flex-direction:column; gap:5px; flex:1}
 .card .cat{font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.08em}
 .card .nm{font-size:14px; line-height:1.3; font-weight:600; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
@@ -101,6 +107,8 @@ footer .adm:hover{color:var(--accent2)}
   background:rgba(15,17,21,.8); color:var(--text); font-size:18px; cursor:pointer; z-index:2}
 .modal .cat{font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.09em}
 .modal h2{margin:0; font-size:23px; line-height:1.25; letter-spacing:-.01em}
+.modal .mbadges{display:flex; flex-wrap:wrap; gap:6px; margin-top:-4px}
+.modal .mbadges .badge{font-size:12px; padding:5px 10px}
 .modal .price{font-size:20px; font-weight:800; color:var(--accent2)}
 .vlist{display:flex; flex-direction:column; gap:6px}
 .vrow{display:flex; justify-content:space-between; gap:16px; background:var(--card2); border:1px solid var(--line);
@@ -505,9 +513,10 @@ function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt
 
 function renderChips(){
   const all = [{c:'Все', n:PRODUCTS.length}].concat(cats.map(c => ({c, n:PRODUCTS.filter(p => p.cat === c).length})));
-  chips.innerHTML = all.map(x =>
-    `<button class="chip${x.c === activeCat ? ' active' : ''}" data-c="${esc(x.c)}">${esc(x.c)}<span class="n">${x.n}</span></button>`
-  ).join('');
+  chips.innerHTML = all.map(x => {
+    const cls = ['chip', x.c === activeCat ? 'active' : '', x.c === 'Благотворительность' ? 'charity' : ''].filter(Boolean).join(' ');
+    return `<button class="${cls}" data-c="${esc(x.c)}">${esc(x.c)}<span class="n">${x.n}</span></button>`;
+  }).join('');
 }
 chips.addEventListener('click', e => {
   const b = e.target.closest('.chip');
@@ -521,7 +530,7 @@ function filtered(){
   let list = PRODUCTS.filter(p => {
     if (activeCat !== 'Все' && p.cat !== activeCat) return false;
     if (!term) return true;
-    const hay = (p.name + ' ' + p.cat + ' ' + p.desc + ' ' + p.variants.join(' ')).toLowerCase().replace(/ё/g,'е');
+    const hay = (p.name + ' ' + p.cat + ' ' + p.desc + ' ' + p.variants.join(' ') + ' ' + (p.badges || []).join(' ')).toLowerCase().replace(/ё/g,'е');
     return hay.includes(term);
   });
   const s = sort.value;
@@ -537,7 +546,8 @@ function render(){
     <article class="card" data-id="${p.id}">
       <div class="ph">
         <img loading="lazy" src="${p.images[0] || p.img}" alt="${esc(p.name)}">
-        ${p.badges.length ? `<span class="badge">${esc(p.badges[0])}</span>` : ''}
+        ${p.badges && p.badges.length ? `<div class="badges">${p.badges.map(b =>
+          `<span class="badge${b === 'благотворительность' ? ' charity' : ''}">${esc(b)}</span>`).join('')}</div>` : ''}
       </div>
       <div class="b">
         <div class="cat">${esc(p.cat)}</div>
@@ -586,6 +596,8 @@ function openCard(id){
     <div class="info">
       <div class="cat">${esc(p.cat)}</div>
       <h2>${esc(p.name)}</h2>
+      ${p.badges && p.badges.length ? `<div class="mbadges">${p.badges.map(b =>
+        `<span class="badge${b === 'благотворительность' ? ' charity' : ''}">${esc(b)}</span>`).join('')}</div>` : ''}
       <div class="price">${priceLabel(p)}</div>
       ${rows ? `<div class="vlist">${rows}</div>` : ''}
       ${p.desc ? `<div class="ds">${esc(p.desc)}</div>` : ''}

@@ -160,6 +160,7 @@ textarea{min-height:76px;resize:vertical}
         <div class="chk">
           <label><input type="checkbox" id="f-brel"> брелок</label>
           <label><input type="checkbox" id="f-mag"> магнит</label>
+          <label><input type="checkbox" id="f-char"> благотворительность</label>
         </div>
       </div>
       <div class="field"><label>Ссылка на видео</label><input id="f-video" type="url" placeholder="https://t.me/..."></div>
@@ -410,6 +411,7 @@ function openEditor(i){
   $('f-desc').value = p.desc || '';
   $('f-brel').checked = (p.badges || []).includes('брелок');
   $('f-mag').checked = (p.badges || []).includes('магнит');
+  $('f-char').checked = (p.badges || []).includes('благотворительность');
   $('f-video').value = p.video || '';
   $('f-link').value = p.link || '';
   photos = (p.images && p.images.length ? p.images : (p.img ? [p.img] : []))
@@ -420,12 +422,17 @@ function openEditor(i){
   $('fhint').textContent = 'JPG или PNG, до 6 фото. Первое фото — обложка, нажмите на другое, чтобы сделать его главным.';
 
   const cats = [...new Set(products.map(x => x.cat))];
+  if (!cats.includes('Благотворительность')) cats.push('Благотворительность');
   $('cats').innerHTML = cats.map(c => `<option value="${esc(c)}">`).join('');
 
   ov.classList.add('on');
 }
 
 function closeEditor(){ ov.classList.remove('on'); }
+
+$('f-cat').addEventListener('input', () => {
+  if ($('f-cat').value.trim() === 'Благотворительность') $('f-char').checked = true;
+});
 
 function renderPhotos(){
   $('photos').innerHTML = photos.map((ph, i) => `
@@ -490,6 +497,7 @@ $('save').addEventListener('click', async () => {
     const badges = [];
     if ($('f-brel').checked) badges.push('брелок');
     if ($('f-mag').checked) badges.push('магнит');
+    if ($('f-char').checked || cat === 'Благотворительность') badges.push('благотворительность');
 
     const obj = {
       id: editIndex >= 0 ? products[editIndex].id : (products.reduce((m, p) => Math.max(m, p.id || 0), 0) + 1),
