@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0f1115">
-<title>DADPRINT — каталог 3D-фигурок</title>
-<meta name="description" content="Каталог 3D-печати DADPRINT: фигурки, брелоки, держатели. Цены в BYN, заказ в Telegram.">
+<title>DADPRINT — 3D-печать фигурок и инженерных деталей</title>
+<meta name="description" content="DADPRINT: каталог 3D-фигурок и инженерные работы — детали на заказ, 3D-сканирование, реверс-инжиниринг. Заказ в Telegram.">
 <style>
 :root{
   --bg:#0f1115; --card:#191c22; --card2:#20242c; --line:#2a2f39;
@@ -22,22 +22,17 @@ a{color:var(--accent2); text-decoration:none}
 img{display:block; max-width:100%}
 
 .wrap{max-width:1180px; margin:0 auto; padding:0 18px}
+.hide{display:none !important}
 
 header{position:sticky; top:0; z-index:40; background:rgba(15,17,21,.82); backdrop-filter:blur(14px); border-bottom:1px solid var(--line)}
 .head{display:flex; align-items:center; gap:14px; padding:14px 0}
-.brand{display:flex; align-items:center; gap:12px; min-width:0}
+.brand{display:flex; align-items:center; gap:12px; min-width:0; color:var(--text)}
 .brand img{width:46px; height:46px; border-radius:12px; object-fit:cover; background:#0b0d10; box-shadow:0 0 0 1px var(--line)}
 .brand b{display:block; font-size:18px; letter-spacing:.14em; line-height:1.1}
 .brand small{display:block; color:var(--muted); font-size:12px; letter-spacing:.04em}
 .head .tg{margin-left:auto; display:inline-flex; align-items:center; gap:8px; background:var(--accent); color:#14161a; font-weight:700;
   padding:10px 16px; border-radius:12px; font-size:14px; white-space:nowrap; transition:.15s}
 .head .tg:hover{background:var(--accent2)}
-.headnav{margin-left:auto; display:flex; align-items:center; gap:10px}
-.headnav .tg{margin-left:0}
-.hn{border:1px solid var(--line); background:var(--card); color:var(--text); padding:10px 14px; border-radius:12px;
-  font-size:13.5px; font-weight:600; white-space:nowrap; transition:.15s}
-.hn:hover{border-color:#3a414d}
-.hn .short{display:none}
 
 .hero{padding:30px 0 10px}
 .hero h1{font-size:clamp(24px,4vw,36px); margin:0 0 8px; letter-spacing:-.02em}
@@ -119,21 +114,125 @@ footer .f{display:flex; justify-content:space-between; gap:18px; flex-wrap:wrap}
 .btn.ghost{background:var(--card2); color:var(--text); border:1px solid var(--line); font-weight:600; font-size:13.5px; padding:11px}
 .btn.ghost:hover{border-color:#3a414d}
 
+/* ---------- выбор раздела ---------- */
+.eyebrow{font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent2); margin-bottom:12px}
+.chooser-hero{padding:44px 0 0}
+.chooser-hero h1{font-size:clamp(26px,4.4vw,40px); margin:0 0 10px; letter-spacing:-.025em}
+.chooser-hero p{color:var(--muted); margin:0; max-width:640px}
+.tiles{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:24px 0 8px; padding-bottom:44px}
+.tile{position:relative; border:1px solid var(--line); border-radius:20px; overflow:hidden; background:var(--card);
+  color:var(--text); min-height:300px; display:flex; flex-direction:column; justify-content:flex-end;
+  transition:transform .18s, border-color .18s, box-shadow .18s}
+.tile:hover{transform:translateY(-3px); border-color:#3a414d; box-shadow:0 16px 36px rgba(0,0,0,.4)}
+.tile .bg{position:absolute; inset:0; background-size:cover; background-position:center; opacity:.55; transition:transform .4s}
+.tile:hover .bg{transform:scale(1.04)}
+.tile .shade{position:absolute; inset:0; background:linear-gradient(180deg, rgba(15,17,21,.1), rgba(15,17,21,.93) 70%)}
+.tile.eng .bg{opacity:1; background:
+  radial-gradient(520px 280px at 72% 18%, rgba(240,138,36,.2), transparent 62%),
+  linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px) 0 0/26px 26px,
+  linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px) 0 0/26px 26px,
+  #12151b}
+.tile .in{position:relative; padding:22px}
+.tile .kick{display:block; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent2); margin-bottom:7px}
+.tile h2{font-size:23px; margin:0 0 8px; letter-spacing:-.015em; line-height:1.2}
+.tile p{margin:0 0 14px; color:#c6ccd6; font-size:13.5px; max-width:440px}
+.tile .go{font-weight:700; color:var(--accent2); font-size:14px}
+
+.segrow{display:flex; align-items:center; gap:12px; padding:22px 0 0; flex-wrap:wrap}
+.seg{display:inline-flex; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:4px; gap:4px}
+.seg button{border:0; background:transparent; color:var(--muted); font:inherit; font-size:13.5px; font-weight:600;
+  padding:9px 14px; border-radius:9px; cursor:pointer; transition:.15s}
+.seg button:hover{color:var(--text)}
+.seg .only-m{display:none}
+.back{margin-left:auto; font-size:13px; color:var(--muted); padding:4px 0}
+.back:hover{color:var(--text)}
+.seg button.on{background:var(--card2); color:var(--text)}
+
+/* ---------- инженерный раздел ---------- */
+section{padding:34px 0 6px}
+.lead{color:var(--muted); margin:0 0 18px; max-width:720px}
+h2{font-size:clamp(20px,2.6vw,27px); margin:0 0 8px; letter-spacing:-.015em}
+.svc{display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
+.scard{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:22px}
+.scard .ic{width:44px; height:44px; border-radius:11px; background:rgba(240,138,36,.1); border:1px solid rgba(240,138,36,.25);
+  display:flex; align-items:center; justify-content:center; margin-bottom:14px; color:var(--accent2)}
+.scard h3{font-size:16.5px; margin:0 0 8px; letter-spacing:-.01em}
+.scard p{color:var(--muted); font-size:13.5px; margin:0 0 12px}
+.scard ul{margin:0; padding-left:18px; color:#c6ccd6; font-size:13.5px; display:flex; flex-direction:column; gap:6px}
+.scard li::marker{color:var(--accent)}
+.tags{display:flex; flex-wrap:wrap; gap:8px}
+.tags span{border:1px solid var(--line); background:var(--card); color:var(--text); padding:9px 14px; border-radius:999px; font-size:13px}
+.steps{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; counter-reset:s}
+.step{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; counter-increment:s}
+.step::before{content:"0" counter(s); display:block; font-weight:800; color:var(--accent2); font-size:13px; letter-spacing:.08em; margin-bottom:8px}
+.step b{display:block; font-size:14.5px; margin-bottom:6px}
+.step p{margin:0; color:var(--muted); font-size:13px; line-height:1.5}
+.specs{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+.srow{display:flex; gap:14px; justify-content:space-between; background:var(--card); border:1px solid var(--line);
+  border-radius:12px; padding:13px 15px; font-size:13.5px}
+.srow span{color:var(--muted)}
+.srow b{text-align:right; font-weight:600}
+.works{display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
+.wcard{background:var(--card); border:1px solid var(--line); border-radius:16px; overflow:hidden}
+.wcard .im{aspect-ratio:16/10; background:#0b0d10; overflow:hidden}
+.wcard .im img{width:100%; height:100%; object-fit:cover}
+.wcard .im .ph{width:100%; height:100%; display:flex; align-items:center; justify-content:center;
+  color:#4d5563; font-size:12px; letter-spacing:.08em; text-transform:uppercase}
+.wcard .wb{padding:16px}
+.wcard .tag{display:inline-block; font-size:10.5px; letter-spacing:.09em; text-transform:uppercase; color:var(--accent2);
+  border:1px solid rgba(240,138,36,.3); background:rgba(240,138,36,.08); padding:3px 7px; border-radius:6px; margin-bottom:8px}
+.wcard h3{font-size:15px; margin:0 0 6px}
+.wcard p{margin:0; color:var(--muted); font-size:13px; line-height:1.5}
+.wcard .res{margin-top:10px; padding-top:10px; border-top:1px solid var(--line); color:#c6ccd6; font-size:12.5px}
+.wcard .res b{color:var(--accent2); font-weight:600}
+details{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin-bottom:8px}
+details summary{cursor:pointer; font-weight:600; font-size:14.5px; list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+"; float:right; color:var(--accent2); font-weight:800}
+details[open] summary::after{content:"–"}
+details p{margin:10px 0 0; color:var(--muted); font-size:13.5px; line-height:1.55}
+.cta{margin:34px 0 40px; background:linear-gradient(120deg, rgba(240,138,36,.14), rgba(240,138,36,.03));
+  border:1px solid rgba(240,138,36,.3); border-radius:20px; padding:26px; display:flex; gap:18px; align-items:center; flex-wrap:wrap}
+.cta .t{flex:1; min-width:240px}
+.cta h2{margin:0 0 6px; font-size:22px}
+.cta p{margin:0; color:#c6ccd6; font-size:14px}
+.cta .btn{white-space:nowrap}
+.engacts{display:flex; flex-wrap:wrap; gap:10px; margin-top:22px}
+.engacts .btn{padding:13px 20px}
+
+@media (max-width:980px){
+  .svc{grid-template-columns:1fr}
+  .works{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr}
+}
 @media (max-width:760px){
   .wrap{padding:0 14px}
   .brand img{width:40px; height:40px}
   .brand b{font-size:15px; letter-spacing:.1em}
   .brand small{display:none}
   .head .tg{padding:9px 12px; font-size:13px}
-  .headnav{gap:7px}
-  .hn{padding:9px 10px; font-size:12.5px}
-  .hn .long{display:none}
-  .hn .short{display:inline}
   .hero{padding:22px 0 4px}
   .grid{grid-template-columns:repeat(2,1fr); gap:11px}
   .card .b{padding:10px 10px 12px}
   .card .nm{font-size:13px}
   .card .pr{font-size:14px}
+  .chooser-hero{padding:28px 0 0}
+  .tiles{grid-template-columns:1fr; gap:12px; padding-bottom:26px; margin-top:18px}
+  .tile{min-height:228px}
+  .tile h2{font-size:20px}
+  .tile .in{padding:18px}
+  .segrow{padding:16px 0 0; row-gap:8px}
+  .seg{width:100%}
+  .seg button{flex:1; padding:9px 8px; font-size:12.5px}
+  .seg .only-d{display:none}
+  .seg .only-m{display:inline}
+  .back{margin-left:0; font-size:12.5px}
+  .svc{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .specs{grid-template-columns:1fr}
+  .works{grid-template-columns:1fr}
+  .cta{padding:20px; margin-bottom:30px}
+  .cta h2{font-size:19px}
   .modal{grid-template-columns:1fr; width:100%}
   .modal .mimg{max-height:none; padding:6px 6px 0}
   .modal .mimg > img{max-height:38vh}
@@ -149,18 +248,52 @@ footer .f{display:flex; justify-content:space-between; gap:18px; flex-wrap:wrap}
 
 <header>
   <div class="wrap head">
-    <div class="brand">
+    <a class="brand" href="./">
       <img src="logo.png" alt="DADPRINT">
-      <div><b>DADPRINT</b><small>3D-печать фигурок и игрушек</small></div>
-    </div>
-    <nav class="headnav">
-      <a class="hn" href="engineering.html"><span class="long">Инженерные работы</span><span class="short">Инженерия</span></a>
-      <a class="tg" href="https://t.me/dadpayne" target="_blank" rel="noopener">Telegram</a>
-    </nav>
+      <span><b>DADPRINT</b><small>3D-печать фигурок и инженерных деталей</small></span>
+    </a>
+    <a class="tg" href="https://t.me/dadpayne" target="_blank" rel="noopener">Telegram</a>
   </div>
 </header>
 
-<div class="wrap">
+<div class="wrap" id="chooser">
+  <div class="chooser-hero">
+    <div class="eyebrow">DADPRINT · 3D-печать на заказ</div>
+    <h1>Что вам нужно?</h1>
+    <p>Готовые фигурки из каталога или инженерная работа под задачу: детали, сканирование, реверс-инжиниринг.</p>
+  </div>
+  <div class="tiles">
+    <a class="tile fig" href="#fig">
+      <span class="bg" style="background-image:url('p01.jpg')"></span>
+      <span class="shade"></span>
+      <span class="in">
+        <span class="kick">Каталог</span>
+        <h2>Фигурки и игрушки</h2>
+        <p>Котики, драконы, брелоки и держатели. Цены в BYN, заказ в Telegram.</p>
+        <span class="go">Смотреть каталог →</span>
+      </span>
+    </a>
+    <a class="tile eng" href="#eng">
+      <span class="bg"></span>
+      <span class="shade"></span>
+      <span class="in">
+        <span class="kick">Инженерные работы</span>
+        <h2>Детали, сканирование, реверс-инжиниринг</h2>
+        <p>Печать по чертежу или образцу, оцифровка деталей, восстановление CAD-модели.</p>
+        <span class="go">Обсудить задачу →</span>
+      </span>
+    </a>
+  </div>
+</div>
+
+<div class="wrap hide" id="figView">
+  <div class="segrow">
+    <div class="seg">
+      <button class="on" data-m="fig">Фигурки</button>
+      <button data-m="eng"><span class="only-d">Инженерные работы</span><span class="only-m">Инженерия</span></button>
+    </div>
+    <a class="back" href="./">← Выбор раздела</a>
+  </div>
   <div class="hero">
     <h1>Фигурки, которые печатаем сами</h1>
     <p>Котики, драконы, змеи, брелоки и держатели. Всё из фотографий ниже — можно заказать в любом цвете.</p>
@@ -186,6 +319,151 @@ footer .f{display:flex; justify-content:space-between; gap:18px; flex-wrap:wrap}
 
   <div class="grid" id="grid"></div>
   <div class="empty" id="empty"><b>Ничего не нашлось</b>Попробуйте другое слово или выберите «Все».</div>
+</div>
+
+<div class="wrap hide" id="engView">
+  <div class="segrow">
+    <div class="seg">
+      <button data-m="fig">Фигурки</button>
+      <button class="on" data-m="eng"><span class="only-d">Инженерные работы</span><span class="only-m">Инженерия</span></button>
+    </div>
+    <a class="back" href="./">← Выбор раздела</a>
+  </div>
+
+  <div class="hero">
+    <div class="eyebrow">Инженерные работы · Беларусь</div>
+    <h1>Печатаем детали, оцифровываем и восстанавливаем геометрию</h1>
+    <p>Техническая 3D-печать по чертежу, образцу или скану. Снимаем размеры с деталей, делаем CAD-модель и печатаем замену — от единичного прототипа до небольшой серии.</p>
+    <div class="meta">
+      <span>Детали и корпуса</span>
+      <span>3D-сканирование</span>
+      <span>Реверс-инжиниринг</span>
+      <span>Стоимость — по запросу</span>
+    </div>
+    <div class="engacts">
+      <a class="btn tg js-tg" href="https://t.me/dadpayne" target="_blank" rel="noopener">Обсудить задачу в Telegram</a>
+      <a class="btn ghost" href="#services">Что мы делаем</a>
+    </div>
+  </div>
+
+  <section id="services">
+    <h2>Три направления</h2>
+    <p class="lead">Можно заказать что-то одно или весь путь целиком: от сломанной детали до готового изделия.</p>
+    <div class="svc">
+      <div class="scard">
+        <div class="ic">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 3v9m0 0l8-4.5M12 12L4 7.5"/></svg>
+        </div>
+        <h3>Техническая 3D-печать</h3>
+        <p>Функциональные детали, где важны прочность и точность, а не только внешний вид.</p>
+        <ul>
+          <li>Корпуса, панели, кронштейны</li>
+          <li>Шестерни, втулки, вкладыши</li>
+          <li>Оснастка, кондукторы, шаблоны</li>
+          <li>Прототипы и мелкая серия</li>
+        </ul>
+      </div>
+      <div class="scard">
+        <div class="ic">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 011-1h3M20 8V5a1 1 0 00-1-1h-3M4 16v3a1 1 0 001 1h3M20 16v3a1 1 0 01-1 1h-3"/><path d="M4 12h16"/></svg>
+        </div>
+        <h3>3D-сканирование</h3>
+        <p>Оцифровка реальных объектов, когда чертежей нет или нужно проверить геометрию.</p>
+        <ul>
+          <li>Скан деталей и корпусов</li>
+          <li>Контроль после печати или износа</li>
+          <li>Подготовка к восстановлению модели</li>
+          <li>Форматы STL, PLY, OBJ</li>
+        </ul>
+      </div>
+      <div class="scard">
+        <div class="ic">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 10-2.3 5.7"/><path d="M20 5v7h-7"/></svg>
+        </div>
+        <h3>Реверс-инжиниринг</h3>
+        <p>Восстанавливаем CAD-модель по образцу, скану или эскизу — с поправкой на реальные допуски.</p>
+        <ul>
+          <li>Обмер и построение модели</li>
+          <li>STEP/STL для печати и станков</li>
+          <li>Доработка посадок и креплений</li>
+          <li>Замена снятых с производства деталей</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Что можем напечатать</h2>
+    <p class="lead">Если детали нет в списке — это не значит, что мы её не сделаем. Опишите задачу, предложим решение.</p>
+    <div class="tags">
+      <span>Корпуса и панели</span>
+      <span>Кронштейны и держатели</span>
+      <span>Шестерни и втулки</span>
+      <span>Заглушки и переходники</span>
+      <span>Оснастка и кондукторы</span>
+      <span>Прототипы</span>
+      <span>Замена сломанных деталей</span>
+      <span>Макеты и модели для литья</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>Как проходит работа</h2>
+    <p class="lead">Понятный процесс без сюрпризов: сначала оцениваем задачу и называем стоимость.</p>
+    <div class="steps">
+      <div class="step"><b>Задача</b><p>Присылаете фото, чертёж или саму деталь. Уточняем назначение, нагрузку и условия.</p></div>
+      <div class="step"><b>Модель или скан</b><p>Строим CAD по размерам либо оцифровываем образец и готовим файл к печати.</p></div>
+      <div class="step"><b>Согласование</b><p>Показываем модель и стоимость, при необходимости правим посадки и толщины.</p></div>
+      <div class="step"><b>Печать и передача</b><p>Печатаем, проверяем геометрию и передаём готовую деталь удобным способом.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Материалы и точность</h2>
+    <p class="lead">Материал подбираем под нагрузку, температуру и внешний вид. Точность и габариты обсуждаем под конкретную деталь.</p>
+    <div class="specs">
+      <div class="srow"><span>Технологии</span><b>FDM и фотополимер</b></div>
+      <div class="srow"><span>Материалы</span><b>PETG, ABS, ASA, TPU, нейлон</b></div>
+      <div class="srow"><span>Точность</span><b>десятые доли мм</b></div>
+      <div class="srow"><span>Габариты</span><b>под задачу</b></div>
+      <div class="srow"><span>Постобработка</span><b>по необходимости</b></div>
+      <div class="srow"><span>Стоимость</span><b>по запросу</b></div>
+    </div>
+  </section>
+
+  <section id="worksSec" class="hide">
+    <h2>Примеры работ</h2>
+    <p class="lead">Задачи, которые уже прошли через печать, скан или восстановление модели.</p>
+    <div class="works" id="worksList"></div>
+  </section>
+
+  <section>
+    <h2>Частые вопросы</h2>
+    <details>
+      <summary>Нужен ли готовый чертёж?</summary>
+      <p>Нет. Достаточно фото с размерами, эскиза или самой детали. Если есть чертёж в PDF, STEP или DXF — отлично, это ускорит работу.</p>
+    </details>
+    <details>
+      <summary>Можно ли сделать деталь по образцу?</summary>
+      <p>Да. Оцифровываем образец, строим модель, при необходимости усиливаем слабые места и печатаем замену. Если деталь изношена, восстановим геометрию по сохранившимся участкам.</p>
+    </details>
+    <details>
+      <summary>Сколько стоит?</summary>
+      <p>Стоимость зависит от объёма, материала, точности и постобработки. Опишите задачу в Telegram — назовём цену до начала работы.</p>
+    </details>
+    <details>
+      <summary>Как получить готовую деталь?</summary>
+      <p>Отправляем по Беларуси. Также можно забрать лично — удобный вариант согласуем в переписке.</p>
+    </details>
+  </section>
+
+  <div class="cta">
+    <div class="t">
+      <h2>Опишите задачу</h2>
+      <p>Пришлите фото, размеры или файл — скажем, что реально сделать, и назовём стоимость.</p>
+    </div>
+    <a class="btn tg js-tg" href="https://t.me/dadpayne" target="_blank" rel="noopener">Написать в Telegram</a>
+  </div>
 </div>
 
 <footer>
@@ -352,6 +630,56 @@ async function boot(){
     grid.innerHTML = '<div class="empty" style="display:block"><b>Не удалось загрузить каталог</b>' + esc(String(e.message || e)) + '</div>';
   }
 }
+/* ---------- разделы ---------- */
+const chooser = document.getElementById('chooser');
+const figView = document.getElementById('figView');
+const engView = document.getElementById('engView');
+const ENG_TEXT = encodeURIComponent('Здравствуйте! Задача по инженерной работе: ');
+document.querySelectorAll('#engView .js-tg').forEach(a => { a.href = TG + '?text=' + ENG_TEXT; });
+
+let worksLoaded = false;
+async function loadWorks(){
+  if (worksLoaded) return;
+  worksLoaded = true;
+  try {
+    const r = await fetch('works.json', { cache: 'no-store' });
+    if (!r.ok) return;
+    const list = await r.json();
+    if (!Array.isArray(list) || !list.length) return;
+    document.getElementById('worksSec').classList.remove('hide');
+    document.getElementById('worksList').innerHTML = list.map(w => `
+      <article class="wcard">
+        <div class="im">${w.images && w.images.length
+          ? `<img loading="lazy" src="${esc(w.images[0])}" alt="">`
+          : `<div class="ph">${esc(w.service || 'Работа')}</div>`}</div>
+        <div class="wb">
+          <span class="tag">${esc(w.service || 'Работа')}</span>
+          <h3>${esc(w.title)}</h3>
+          ${w.task ? `<p>${esc(w.task)}</p>` : ''}
+          ${w.result ? `<div class="res"><b>Результат:</b> ${esc(w.result)}</div>` : ''}
+        </div>
+      </article>`).join('');
+  } catch (e) { worksLoaded = false; }
+}
+
+function setMode(m){
+  chooser.classList.toggle('hide', !!m);
+  figView.classList.toggle('hide', m !== 'fig');
+  engView.classList.toggle('hide', m !== 'eng');
+  document.querySelectorAll('.seg button').forEach(b => b.classList.toggle('on', b.dataset.m === m));
+  if (m === 'eng') loadWorks();
+  if (history.replaceState) history.replaceState(null, '', m ? '#' + m : location.pathname + location.search);
+  window.scrollTo(0, 0);
+}
+function applyHash(){
+  const h = location.hash.replace('#', '');
+  if (h === 'fig' || h === 'eng') setMode(h);
+  else if (!h) setMode('');
+}
+document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => setMode(b.dataset.m)));
+window.addEventListener('hashchange', applyHash);
+applyHash();
+
 boot();
 </script>
 </body>
