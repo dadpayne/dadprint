@@ -43,13 +43,19 @@
   "cat": "Котики",
   "price": 13,
   "variants": [
-   "17см - 13 BYN (Размеры будут дополнятся)"
+   "17см — 13 BYN",
+   "(Размеры будут дополнятся)"
   ],
   "desc": "",
   "video": "https://t.me/dadprint/472",
   "link": "",
   "img": "p03.jpg",
-  "badges": [],
+  "images": [
+   "p03.jpg"
+  ],
+  "badges": [
+   "благотворительность"
+  ],
   "from": false
  },
  {
