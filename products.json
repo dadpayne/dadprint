@@ -107,7 +107,12 @@
   "video": "",
   "link": "",
   "img": "p06.jpg",
-  "badges": [],
+  "images": [
+   "p06.jpg"
+  ],
+  "badges": [
+   "благотворительность"
+  ],
   "from": false
  },
  {
