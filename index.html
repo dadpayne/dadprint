@@ -79,6 +79,8 @@ select{appearance:none; background:var(--card) url("data:image/svg+xml;utf8,<svg
 
 footer{border-top:1px solid var(--line); padding:28px 0 40px; color:var(--muted); font-size:13px}
 footer .f{display:flex; justify-content:space-between; gap:18px; flex-wrap:wrap}
+footer .adm{color:#6b7280; font-size:12px; padding:2px 0}
+footer .adm:hover{color:var(--accent2)}
 
 /* modal */
 .ov{position:fixed; inset:0; background:rgba(6,8,11,.72); backdrop-filter:blur(6px); z-index:60; display:none;
@@ -167,7 +169,7 @@ h2{font-size:clamp(20px,2.6vw,27px); margin:0 0 8px; letter-spacing:-.015em}
 .step::before{content:"0" counter(s); display:block; font-weight:800; color:var(--accent2); font-size:13px; letter-spacing:.08em; margin-bottom:8px}
 .step b{display:block; font-size:14.5px; margin-bottom:6px}
 .step p{margin:0; color:var(--muted); font-size:13px; line-height:1.5}
-.specs{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+.specs{display:grid; grid-template-columns:1fr 1fr; gap:12px; align-items:start}
 .srow{display:flex; gap:14px; justify-content:space-between; background:var(--card); border:1px solid var(--line);
   border-radius:12px; padding:13px 15px; font-size:13.5px}
 .srow span{color:var(--muted)}
@@ -422,8 +424,8 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13.5px; line-height:1.5
     <h2>Материалы и точность</h2>
     <p class="lead">Материал подбираем под нагрузку, температуру и внешний вид. Точность и габариты обсуждаем под конкретную деталь.</p>
     <div class="specs">
-      <div class="srow"><span>Технологии</span><b>FDM и фотополимер</b></div>
-      <div class="srow"><span>Материалы</span><b>PETG, ABS, ASA, TPU, нейлон</b></div>
+      <div class="srow"><span>Технологии</span><b>FDM</b></div>
+      <div class="srow"><span>Материалы</span><b>PETG, ABS, ASA, TPU, нейлон, поликарбонат, полипропилен и сополимеры</b></div>
       <div class="srow"><span>Точность</span><b>десятые доли мм</b></div>
       <div class="srow"><span>Габариты</span><b>под задачу</b></div>
       <div class="srow"><span>Постобработка</span><b>по необходимости</b></div>
@@ -470,6 +472,7 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13.5px; line-height:1.5
   <div class="wrap f">
     <div>DADPRINT · 3D-печать на заказ</div>
     <div>Заказ и вопросы: <a href="https://t.me/dadpayne" target="_blank" rel="noopener">t.me/dadpayne</a></div>
+    <a class="adm" href="admin.html">Админка</a>
   </div>
 </footer>
 
