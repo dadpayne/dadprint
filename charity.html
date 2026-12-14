@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0f1115">
 <title>DADPRINT — благотворительность и открытый отчёт</title>
-<meta name="description" content="Открытый отчёт DADPRINT: с каждой проданной фигурки часть суммы уходит в благотворительную организацию.">
+<meta name="description" content="Открытый отчёт DADPRINT: с каждой проданной фигурки часть суммы уходит в МБОО помощи животным «ЗООшанс».">
 <style>
 :root{
   --bg:#0f1115; --card:#191c22; --card2:#20242c; --line:#2a2f39;
@@ -45,7 +45,14 @@ header{position:sticky; top:0; z-index:40; background:rgba(15,17,21,.82); backdr
 .stat.main b{color:var(--mint)}
 .stat span{display:block; color:var(--muted); font-size:12.5px; margin-top:6px}
 
-.report{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden}
+.org{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:18px 18px 16px; margin:0 0 14px;
+  display:grid; grid-template-columns:1fr auto; gap:14px; align-items:center}
+.org h2{margin:0 0 6px; font-size:12.5px; color:var(--mint); font-weight:600; letter-spacing:.04em; text-transform:uppercase}
+.org .on{font-size:16.5px; font-weight:700; line-height:1.35; max-width:640px}
+.org .od{color:var(--muted); font-size:13.5px; margin-top:7px; max-width:660px}
+.org .btn{white-space:nowrap}
+
+.report{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; margin-top:14px}
 .rhead{display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:16px 18px; border-bottom:1px solid var(--line)}
 .rhead h2{margin:0; font-size:16px; margin-right:auto}
 .btn{border:1px solid var(--line); background:var(--card2); color:var(--text); padding:9px 13px; border-radius:10px;
@@ -81,6 +88,8 @@ footer .f{display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap}
   .mrow .am{grid-column:2; grid-row:1}
   .mrow .st{grid-column:2; grid-row:2; justify-self:end}
   .head .tg{padding:9px 13px}
+  .org{grid-template-columns:1fr; padding:16px}
+  .org .on{font-size:15.5px}
 }
 </style>
 </head>
@@ -108,6 +117,15 @@ footer .f{display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap}
     <div class="stat"><b id="tAll">—</b><span>всего собрано</span></div>
     <div class="stat"><b id="tItems">—</b><span>фигурок продано</span></div>
   </div>
+
+  <section class="org" aria-labelledby="orgTitle">
+    <div>
+      <h2 id="orgTitle">Кому помогаем</h2>
+      <div class="on" id="orgName">Международное благотворительное общественное объединение помощи животным «ЗООшанс»</div>
+      <div class="od">Помощь идёт на корма, лекарства и ветеринарные товары, лечение и стерилизацию животных, передержку и обустройство вольеров. Перечисляем ежемесячно одним платежом — по договору безвозмездной (спонсорской) помощи от 19.08.2026.</div>
+    </div>
+    <a class="btn" href="https://zooshans.by/" target="_blank" rel="noopener">zooshans.by →</a>
+  </section>
 
   <div class="report">
     <div class="rhead">
@@ -137,6 +155,8 @@ footer .f{display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap}
 
 <script>
 const MONTHS_NOM = ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+const ORG_SHORT = 'ЗООшанс';
+const ORG_FULL = 'Международное благотворительное общественное объединение помощи животным «ЗООшанс»';
 const $ = id => document.getElementById(id);
 let DATA = null;
 
@@ -147,10 +167,22 @@ function monthTitle(m){ const [y, mm] = m.split('-').map(Number); return MONTHS_
 function tierText(d){
   const t = (d && d.tiers) || null;
   if (t && Number(t.threshold) > 0) {
-    return `фигурки дешевле ${fmt(t.threshold)} BYN — ${fmt(t.low)} BYN, от ${fmt(t.threshold)} BYN — ${fmt(t.high)} BYN`;
+    return `фигурки ценой до ${fmt(t.threshold)} BYN включительно — ${fmt(t.low)} BYN, дороже ${fmt(t.threshold)} BYN — ${fmt(t.high)} BYN`;
   }
   const per = Number(d && d.perItem) || 0;
   return per > 0 ? `с каждой фигурки — ${fmt(per)} BYN` : '';
+}
+function quoteName(s){
+  s = String(s || '').trim();
+  if (!s) return '';
+  return /[«»]/.test(s) ? s : `«${s}»`;
+}
+function orgNames(d){
+  const short = String((d && d.org) || '').trim();
+  const full = String((d && d.orgFull) || '').trim();
+  if (!short && !full) return { short: '«' + ORG_SHORT + '»', full: ORG_FULL };
+  const base = short || (full.replace(/^.*«(.+)»\s*$/, '$1') || full);
+  return { short: quoteName(base), full: full || quoteName(base) };
 }
 function dateHuman(iso){ if (!iso) return ''; const [y, m, d] = iso.split('-'); return `${d}.${m}.${y}`; }
 function toast(msg){
@@ -161,14 +193,15 @@ function toast(msg){
 
 function render(){
   const d = DATA || {};
-  const org = (d.org || '').trim() || 'благотворительную организацию';
+  const org = orgNames(d);
   const rule = tierText(d);
   const totals = d.totals || { items: 0, amount: 0, paid: 0 };
   const months = d.months || [];
 
+  $('orgName').textContent = org.full;
   $('lead').innerHTML = rule
-    ? `С каждой проданной фигурки DADPRINT перечисляет в ${esc(org)}: <b>${rule}</b>. Здесь всё открыто — сколько собрано, сколько уже переведено и за какие месяцы.`
-    : `DADPRINT перечисляет часть выручки с проданных фигурок в ${esc(org)}. Здесь всё открыто: сколько собрано и сколько уже переведено.`;
+    ? `С каждой проданной фигурки DADPRINT перечисляет в ${esc(org.full)}: <b>${rule}</b>. Помощь уходит ежемесячно; здесь открыто — сколько собрано, сколько уже переведено и за какие месяцы.`
+    : `DADPRINT перечисляет часть выручки с проданных фигурок в ${esc(org.full)}. Здесь всё открыто: сколько собрано и сколько уже переведено.`;
 
   $('tPaid').textContent = fmt(totals.paid || 0) + ' BYN';
   $('tAll').textContent = fmt(totals.amount || 0) + ' BYN';
@@ -200,7 +233,7 @@ function render(){
 
 function postText(){
   const d = DATA || {};
-  const org = (d.org || '').trim() || 'благотворительную организацию';
+  const org = orgNames(d).short;
   const months = d.months || [];
   const totals = d.totals || {};
   const latest = months[0];

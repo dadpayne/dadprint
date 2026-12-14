@@ -213,25 +213,29 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
       <h2>Настройки</h2>
       <div class="grid3">
         <div class="field">
-          <label for="f-thr">Порог цены, BYN</label>
+          <label for="f-thr">Порог цены (включительно), BYN</label>
           <input id="f-thr" type="number" min="0" step="1" inputmode="decimal">
         </div>
         <div class="field">
-          <label for="f-low">Дешевле порога, BYN</label>
+          <label for="f-low">Цена до порога включительно, BYN</label>
           <input id="f-low" type="number" min="0" step="0.01" inputmode="decimal">
         </div>
         <div class="field">
-          <label for="f-high">От порога и дороже, BYN</label>
+          <label for="f-high">Дороже порога, BYN</label>
           <input id="f-high" type="number" min="0" step="0.01" inputmode="decimal">
         </div>
       </div>
       <div class="field">
-        <label for="f-org">Кому перечисляем</label>
-        <input id="f-org" type="text" placeholder="например: приют «Добрые лапы»">
+        <label for="f-org">Короткое название организации</label>
+        <input id="f-org" type="text" placeholder="например: ЗООшанс">
+      </div>
+      <div class="field">
+        <label for="f-orgfull">Полное название — для страницы отчёта</label>
+        <input id="f-orgfull" type="text" placeholder="полное наименование по договору">
       </div>
       <button class="btn" id="saveSettings">Сохранить настройки</button>
       <div class="hint" id="rateHint2"></div>
-      <div class="hint">Новое правило действует только для новых продаж — прошлые считаются по сумме на момент продажи. Название организации видно на публичной странице отчёта.</div>
+      <div class="hint">Новое правило действует только для новых продаж — прошлые считаются по сумме на момент продажи. Название организации и правило видны на публичной странице отчёта.</div>
       <div class="hint">Сами продажи хранятся в закрытом репозитории <b>dadprint-data</b> — на сайте и в публичном репозитории их нет, публикуются только итоговые суммы отчислений.</div>
     </div>
 
@@ -246,6 +250,8 @@ const DATA = { owner: 'dadpayne', repo: 'dadprint-data', branch: 'main' };
 const LS = 'dadprint_gh_token';
 const DEMO = new URLSearchParams(location.search).has('demo');
 const REPORT_URL = 'https://dadpayne.github.io/dadprint/charity.html';
+const ORG_DEFAULT = 'ЗООшанс';
+const ORG_FULL_DEFAULT = 'Международное благотворительное общественное объединение помощи животным «ЗООшанс»';
 const MONTHS_GEN = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
 const MONTHS_NOM = ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
 
@@ -253,7 +259,7 @@ let token = '';
 let products = [];
 let pickItems = [];
 let pickedProduct = null;
-let data = { tiers: { threshold: 20, low: 1, high: 2 }, org: '', currency: 'BYN', sales: [] };
+let data = { tiers: { threshold: 20, low: 1, high: 2 }, org: ORG_DEFAULT, orgFull: ORG_FULL_DEFAULT, currency: 'BYN', sales: [] };
 let charity = { months: [], totals: {}, tiers: { threshold: 20, low: 1, high: 2 } };
 let curMonth = '';
 
@@ -286,12 +292,13 @@ function round2(x){ return Math.round(x * 100) / 100; }
 function fmt(x){ return (Math.round(x * 100) / 100).toLocaleString('ru-RU', {maximumFractionDigits: 2}); }
 function tierRate(price){
   const t = data.tiers || { threshold: 20, low: 1, high: 2 };
-  return (Number(price) || 0) < Number(t.threshold) ? Number(t.low) || 0 : Number(t.high) || 0;
+  // по договору: цена до порога включительно — низкая ставка, дороже порога — высокая
+  return (Number(price) || 0) <= Number(t.threshold) ? Number(t.low) || 0 : Number(t.high) || 0;
 }
 function tierText(){
   const t = data.tiers || { threshold: 20, low: 1, high: 2 };
   const thr = Number(t.threshold) || 0;
-  return `фигурки дешевле ${fmt(thr)} BYN — ${fmt(t.low)} BYN, от ${fmt(thr)} BYN — ${fmt(t.high)} BYN`;
+  return `фигурки ценой до ${fmt(thr)} BYN включительно — ${fmt(t.low)} BYN, дороже ${fmt(thr)} BYN — ${fmt(t.high)} BYN`;
 }
 function plural(n, a, b, c){ const n10 = n % 10, n100 = n % 100; if (n10 === 1 && n100 !== 11) return a; if (n10 >= 2 && n10 <= 4 && (n100 < 12 || n100 > 14)) return b; return c; }
 function monthTitle(m){ const [y, mm] = m.split('-').map(Number); return MONTHS_NOM[mm - 1] + ' ' + y; }
@@ -377,7 +384,7 @@ function buildCharity(){
       low: Number(data.tiers && data.tiers.low) || 0,
       high: Number(data.tiers && data.tiers.high) || 0
     },
-    org: data.org || '', months, totals
+    org: data.org || '', orgFull: data.orgFull || '', months, totals
   };
 }
 async function saveAll(message){
@@ -464,10 +471,12 @@ function render(){
   $('rateHint').textContent = `В благотворительность: ${tierText()}.`;
   $('rateHint2').textContent = `Сейчас: ${tierText()}.`;
   const tcfg = data.tiers || {};
-  $('f-thr').value = tcfg.threshold ?? 20;
-  $('f-low').value = tcfg.low ?? 1;
-  $('f-high').value = tcfg.high ?? 2;
-  $('f-org').value = data.org || '';
+  const setVal = (id, v) => { const el = $(id); if (document.activeElement !== el) el.value = v; };
+  setVal('f-thr', tcfg.threshold ?? 20);
+  setVal('f-low', tcfg.low ?? 1);
+  setVal('f-high', tcfg.high ?? 2);
+  setVal('f-org', data.org || '');
+  setVal('f-orgfull', data.orgFull || '');
   $('prevM').disabled = false;
   $('nextM').disabled = false;
 }
@@ -570,7 +579,8 @@ function renderProducts(){
 }
 function postText(){
   const t = monthTotals(curMonth);
-  const org = (data.org || '').trim() || 'благотворительную организацию';
+  const orgRaw = (data.org || '').trim() || ORG_DEFAULT;
+  const org = /[«»]/.test(orgRaw) ? orgRaw : `«${orgRaw}»`;
   const itemsTxt = `${t.items} ${plural(t.items, 'фигурка', 'фигурки', 'фигурок')}`;
   const amountTxt = `${fmt(t.amount)} BYN`;
   const lines = ['♥ DADPRINT и благотворительность', ''];
@@ -677,6 +687,7 @@ async function saveSettings(){
   const prevData = JSON.stringify(data);
   data.tiers = { threshold: round2(threshold), low: round2(low), high: round2(high) };
   data.org = $('f-org').value.trim();
+  data.orgFull = $('f-orgfull').value.trim();
   const btn = $('saveSettings');
   btn.disabled = true;
   try {
@@ -720,10 +731,12 @@ async function loadAll(){
   if (!DEMO) { await ensureRepo(SITE); await ensureRepo(DATA); }
   products = await getFile(SITE, 'products.json') || [];
   const s = await getFile(DATA, 'sales.json');
-  const def = { tiers: { threshold: 20, low: 1, high: 2 }, org: '', currency: 'BYN', sales: [] };
+  const def = { tiers: { threshold: 20, low: 1, high: 2 }, org: ORG_DEFAULT, orgFull: ORG_FULL_DEFAULT, currency: 'BYN', sales: [] };
   data = s ? Object.assign(def, s) : def;
   if (!Array.isArray(data.sales)) data.sales = [];
   data.tiers = Object.assign({ threshold: 20, low: 1, high: 2 }, data.tiers || {});
+  if (!data.org) data.org = ORG_DEFAULT;
+  if (!data.orgFull) data.orgFull = ORG_FULL_DEFAULT;
   charity = await getFile(SITE, 'charity.json') || { months: [], totals: {} };
   if (!curMonth) curMonth = thisMonth();
 }

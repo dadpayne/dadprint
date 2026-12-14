@@ -504,11 +504,21 @@ const empty = document.getElementById('empty');
 const ov = document.getElementById('ov');
 const modal = document.getElementById('modal');
 
-const CHARITY_TIP = 'С продажи этой фигурки часть суммы уходит в благотворительную организацию. Подробнее — в открытом отчёте.';
+const CHARITY_ORG_DEFAULT = '«ЗООшанс»';
+let CHARITY_ORG = CHARITY_ORG_DEFAULT;
 let CHARITY = { threshold: 20, low: 1, high: 2 };
+function charityOrgName(s){
+  s = String(s || '').trim();
+  if (!s) return CHARITY_ORG_DEFAULT;
+  return /[«»]/.test(s) ? s : `«${s}»`;
+}
+function charityTip(){
+  return `С продажи этой фигурки часть суммы уходит в ${CHARITY_ORG} — помощь животным. Подробнее — в открытом отчёте.`;
+}
 function charityAmount(price){
   if (price == null) return null;
-  return price < CHARITY.threshold ? CHARITY.low : CHARITY.high;
+  // по договору: цена до порога включительно — низкая ставка, дороже порога — высокая
+  return price <= CHARITY.threshold ? CHARITY.low : CHARITY.high;
 }
 
 let activeCat = 'Все';
@@ -525,7 +535,7 @@ function renderChips(){
   const all = [{c:'Все', n:PRODUCTS.length}].concat(cats.map(c => ({c, n:PRODUCTS.filter(p => p.cat === c).length})));
   chips.innerHTML = all.map(x => {
     const cls = ['chip', x.c === activeCat ? 'active' : '', x.c === 'Благотворительность' ? 'charity' : ''].filter(Boolean).join(' ');
-    const tip = x.c === 'Благотворительность' ? ` title="${CHARITY_TIP}"` : '';
+    const tip = x.c === 'Благотворительность' ? ` title="${charityTip()}"` : '';
     return `<button class="${cls}" data-c="${esc(x.c)}"${tip}>${esc(x.c)}<span class="n">${x.n}</span></button>`;
   }).join('');
 }
@@ -558,7 +568,7 @@ function render(){
       <div class="ph">
         <img loading="lazy" src="${p.images[0] || p.img}" alt="${esc(p.name)}">
         ${p.badges && p.badges.length ? `<div class="badges">${p.badges.map(b =>
-          `<span class="badge${b === 'благотворительность' ? ' charity' : ''}"${b === 'благотворительность' ? ` title="${CHARITY_TIP}"` : ''}>${esc(b)}</span>`).join('')}</div>` : ''}
+          `<span class="badge${b === 'благотворительность' ? ' charity' : ''}"${b === 'благотворительность' ? ` title="${charityTip()}"` : ''}>${esc(b)}</span>`).join('')}</div>` : ''}
       </div>
       <div class="b">
         <div class="cat">${esc(p.cat)}</div>
@@ -610,13 +620,13 @@ function openCard(id){
       <div class="cat">${esc(p.cat)}</div>
       <h2>${esc(p.name)}</h2>
       ${p.badges && p.badges.length ? `<div class="mbadges">${p.badges.map(b =>
-        `<span class="badge${b === 'благотворительность' ? ' charity' : ''}"${b === 'благотворительность' ? ` title="${CHARITY_TIP}"` : ''}>${esc(b)}</span>`).join('')}</div>` : ''}
+        `<span class="badge${b === 'благотворительность' ? ' charity' : ''}"${b === 'благотворительность' ? ` title="${charityTip()}"` : ''}>${esc(b)}</span>`).join('')}</div>` : ''}
       <div class="price">${priceLabel(p)}</div>
       ${rows ? `<div class="vlist">${rows}</div>` : ''}
       ${p.desc ? `<div class="ds">${esc(p.desc)}</div>` : ''}
       ${isCharity ? `<div class="charity-note"><span class="h">♥</span><span>${don != null
-        ? `С этой фигурки <b>${don} BYN</b> уйдёт в благотворительную организацию.`
-        : 'Часть суммы с этой фигурки уходит в благотворительную организацию.'}
+        ? `С этой фигурки <b>${don} BYN</b> уйдёт в ${CHARITY_ORG} — помощь животным.`
+        : `С этой фигурки часть суммы уходит в ${CHARITY_ORG} — помощь животным.`}
         <a href="charity.html">Отчёт →</a></span></div>` : ''}
       <div class="acts">
         <a class="btn tg" href="${TG}?text=${msg}" target="_blank" rel="noopener">Заказать в Telegram</a>
@@ -644,7 +654,11 @@ sort.addEventListener('change', render);
 async function boot(){
   fetch('charity.json', { cache: 'no-store' })
     .then(r => r.ok ? r.json() : null)
-    .then(j => { if (j && j.tiers) CHARITY = j.tiers; })
+    .then(j => {
+      if (!j) return;
+      if (j.tiers) CHARITY = j.tiers;
+      if (j.org) CHARITY_ORG = charityOrgName(j.org);
+    })
     .catch(() => {});
   try {
     const r = await fetch('products.json', { cache: 'no-store' });
