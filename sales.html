@@ -109,7 +109,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
 
   <section id="setup" class="card">
     <h1>Подключение к GitHub</h1>
-    <p class="muted">Вставьте тот же ключ, что и для админки каталога — он уже даёт доступ к репозиторию. Ключ хранится только в этом браузере.</p>
+    <p class="muted">Вставьте тот же ключ, что и для админки каталога. Он должен иметь доступ к двум репозиториям: <b>dadprint</b> (каталог) и <b>dadprint-data</b> (закрытые продажи). Ключ хранится только в этом браузере.</p>
     <div class="field">
       <label for="token">Ключ доступа</label>
       <input id="token" type="password" placeholder="github_pat_..." autocomplete="off" spellcheck="false">
@@ -601,7 +601,18 @@ async function copyPost(){
 }
 
 /* ---------- подключение ---------- */
+async function ensureRepo(where){
+  const r = await fetch(repoBase(where), {
+    headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' }, cache: 'no-store'
+  });
+  if (r.status === 404) throw new Error(where.repo === DATA.repo
+    ? 'Ключ не имеет доступа к закрытому репозиторию dadprint-data — добавьте его в настройках ключа на GitHub'
+    : 'Нет доступа к репозиторию dadprint');
+  if (r.status === 401) throw new Error('Ключ не подошёл или истёк');
+  if (!r.ok) throw new Error(`GitHub ответил ${r.status}`);
+}
 async function loadAll(){
+  if (!DEMO) { await ensureRepo(SITE); await ensureRepo(DATA); }
   products = await getFile(SITE, 'products.json') || [];
   const s = await getFile(DATA, 'sales.json');
   const def = { tiers: { threshold: 20, low: 1, high: 2 }, org: '', currency: 'BYN', sales: [] };
