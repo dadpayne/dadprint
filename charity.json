@@ -7,18 +7,10 @@
   "high": 2
  },
  "org": "",
- "months": [
-  {
-   "m": "2026-12",
-   "items": 1,
-   "amount": 2,
-   "paid": false,
-   "paidDate": ""
-  }
- ],
+ "months": [],
  "totals": {
-  "items": 1,
-  "amount": 2,
+  "items": 0,
+  "amount": 0,
   "paid": 0
  }
 }
