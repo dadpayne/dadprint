@@ -192,6 +192,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
       <button class="btn" id="saveSettings">Сохранить настройки</button>
       <div class="hint" id="rateHint2"></div>
       <div class="hint">Новое правило действует только для новых продаж — прошлые считаются по сумме на момент продажи. Название организации видно на публичной странице отчёта.</div>
+      <div class="hint">Сами продажи хранятся в закрытом репозитории <b>dadprint-data</b> — на сайте и в публичном репозитории их нет, публикуются только итоговые суммы отчислений.</div>
     </div>
 
   </section>
@@ -200,9 +201,8 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
 <div id="toast"></div>
 
 <script>
-const OWNER = 'dadpayne', REPO = 'dadprint', BRANCH = 'main';
-const API = `https://api.github.com/repos/${OWNER}/${REPO}/contents`;
-const GIT = `https://api.github.com/repos/${OWNER}/${REPO}/git`;
+const SITE = { owner: 'dadpayne', repo: 'dadprint', branch: 'main' };
+const DATA = { owner: 'dadpayne', repo: 'dadprint-data', branch: 'main' };
 const LS = 'dadprint_gh_token';
 const DEMO = new URLSearchParams(location.search).has('demo');
 const REPORT_URL = 'https://dadpayne.github.io/dadprint/charity.html';
@@ -257,27 +257,25 @@ function monthGen(m){ const [y, mm] = m.split('-').map(Number); return MONTHS_GE
 function dateHuman(iso){ if (!iso) return ''; const [y, m, d] = iso.split('-'); return `${d}.${m}.${y}`; }
 
 /* ---------- GitHub ---------- */
-async function apiGet(pathAndQuery){
-  const r = await fetch(`${API}/${pathAndQuery}`, {
-    headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' }, cache: 'no-store'
-  });
-  if (!r.ok) throw new Error(r.status === 401 ? 'Ключ не подошёл или истёк' : `GitHub ответил ${r.status}`);
-  return r.json();
-}
-async function ghFetch(path, opts = {}){
-  const r = await fetch(GIT + path, Object.assign({
-    headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' }
+function repoBase(where){ return `https://api.github.com/repos/${where.owner}/${where.repo}`; }
+async function ghFetch(where, path, opts = {}){
+  const r = await fetch(repoBase(where) + '/git' + path, Object.assign({
+    headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' },
+    cache: 'no-store'
   }, opts));
   const j = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(j.message || `GitHub ответил ${r.status}`);
+  if (!r.ok) {
+    if (r.status === 404 && where.repo === DATA.repo) throw new Error('Нет доступа к закрытому репозиторию dadprint-data — проверьте ключ');
+    throw new Error(j.message || `GitHub ответил ${r.status}`);
+  }
   return j;
 }
-async function getFile(path){
+async function getFile(where, path){
   if (DEMO) {
     const r = await fetch(path + '?t=' + Date.now(), { cache: 'no-store' });
     return r.ok ? r.json() : null;
   }
-  const r = await fetch(`${API}/${path}?ref=${BRANCH}&t=${Date.now()}`, {
+  const r = await fetch(`${repoBase(where)}/contents/${path}?ref=${where.branch}&t=${Date.now()}`, {
     headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' }, cache: 'no-store'
   });
   if (r.status === 404) return null;
@@ -285,19 +283,30 @@ async function getFile(path){
   const j = await r.json();
   return JSON.parse(fromB64utf8(j.content));
 }
-async function commitFiles(files, message){
+async function commitFiles(where, files, message){
   if (DEMO) return;
-  const ref = await ghFetch(`/ref/heads/${BRANCH}`);
-  const head = ref.object.sha;
-  const base = await ghFetch(`/commits/${head}`);
-  const tree = [];
-  for (const f of files) {
-    const b = await ghFetch('/blobs', { method: 'POST', body: JSON.stringify({ content: b64utf8(f.content), encoding: 'base64' }) });
-    tree.push({ path: f.path, mode: '100644', type: 'blob', sha: b.sha });
+  let lastErr;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const ref = await ghFetch(where, `/ref/heads/${where.branch}`);
+      const head = ref.object.sha;
+      const base = await ghFetch(where, `/commits/${head}`);
+      const tree = [];
+      for (const f of files) {
+        const b = await ghFetch(where, '/blobs', { method: 'POST', body: JSON.stringify({ content: b64utf8(f.content), encoding: 'base64' }) });
+        tree.push({ path: f.path, mode: '100644', type: 'blob', sha: b.sha });
+      }
+      const newTree = await ghFetch(where, '/trees', { method: 'POST', body: JSON.stringify({ base_tree: base.tree.sha, tree }) });
+      const nc = await ghFetch(where, '/commits', { method: 'POST', body: JSON.stringify({ message, tree: newTree.sha, parents: [head] }) });
+      await ghFetch(where, `/refs/heads/${where.branch}`, { method: 'PATCH', body: JSON.stringify({ sha: nc.sha, force: false }) });
+      return;
+    } catch (err) {
+      lastErr = err;
+      if (!/fast.?forward/i.test(err.message || '')) throw err;
+      await new Promise(r => setTimeout(r, 700));
+    }
   }
-  const newTree = await ghFetch('/trees', { method: 'POST', body: JSON.stringify({ base_tree: base.tree.sha, tree }) });
-  const nc = await ghFetch('/commits', { method: 'POST', body: JSON.stringify({ message, tree: newTree.sha, parents: [head] }) });
-  await ghFetch(`/refs/heads/${BRANCH}`, { method: 'PATCH', body: JSON.stringify({ sha: nc.sha }) });
+  throw lastErr;
 }
 
 /* ---------- данные ---------- */
@@ -332,14 +341,17 @@ function buildCharity(){
 async function saveAll(message){
   charity = buildCharity();
   if (DEMO) return;
-  await commitFiles([
-    { path: 'sales.json', content: JSON.stringify(data, null, 1) },
-    { path: 'charity.json', content: JSON.stringify(charity, null, 1) }
+  // продажи — только в закрытый репозиторий; на публичный сайт — лишь итоговые суммы
+  await commitFiles(DATA, [
+    { path: 'sales.json', content: JSON.stringify(data, null, 1) }
   ], message);
+  await commitFiles(SITE, [
+    { path: 'charity.json', content: JSON.stringify(charity, null, 1) }
+  ], message + ' · отчёт');
 }
 async function saveCharity(message){
   if (DEMO) return;
-  await commitFiles([{ path: 'charity.json', content: JSON.stringify(charity, null, 1) }], message);
+  await commitFiles(SITE, [{ path: 'charity.json', content: JSON.stringify(charity, null, 1) }], message);
 }
 
 /* ---------- отрисовка ---------- */
@@ -590,13 +602,13 @@ async function copyPost(){
 
 /* ---------- подключение ---------- */
 async function loadAll(){
-  products = await getFile('products.json') || [];
-  const s = await getFile('sales.json');
+  products = await getFile(SITE, 'products.json') || [];
+  const s = await getFile(DATA, 'sales.json');
   const def = { tiers: { threshold: 20, low: 1, high: 2 }, org: '', currency: 'BYN', sales: [] };
   data = s ? Object.assign(def, s) : def;
   if (!Array.isArray(data.sales)) data.sales = [];
   data.tiers = Object.assign({ threshold: 20, low: 1, high: 2 }, data.tiers || {});
-  charity = await getFile('charity.json') || { months: [], totals: {} };
+  charity = await getFile(SITE, 'charity.json') || { months: [], totals: {} };
   if (!curMonth) curMonth = thisMonth();
 }
 async function connect(t){
