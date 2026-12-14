@@ -51,6 +51,35 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
 .grid3{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:10px}
 .grid3 .field{margin:6px 0}
 
+/* выбор фигурки с миниатюрами */
+.picker{position:relative}
+.pick-btn{width:100%;display:flex;align-items:center;gap:10px;background:var(--card2);border:1px solid var(--line);
+  border-radius:10px;color:var(--text);font:inherit;font-size:15px;padding:8px 10px;cursor:pointer;text-align:left;transition:.15s}
+.pick-btn:hover{border-color:#3a414d}
+.pick-btn:focus-visible,.pick-btn.open{border-color:var(--accent);box-shadow:0 0 0 3px rgba(240,138,36,.12);outline:none}
+.pick-thumb{flex:0 0 auto;width:44px;height:44px;border-radius:9px;background:#0b0d10;border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;overflow:hidden;color:var(--muted);font-weight:700;font-size:16px}
+.pick-thumb img{width:100%;height:100%;object-fit:cover}
+.pick-txt{min-width:0;flex:1;display:flex;flex-direction:column}
+.pick-txt b{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pick-txt small{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pick-caret{flex:0 0 auto;color:var(--muted);font-size:12px}
+.pick-panel{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:40;background:#15181e;border:1px solid #333a45;
+  border-radius:12px;box-shadow:0 18px 40px rgba(0,0,0,.55);padding:8px;max-height:min(58vh,420px);display:flex;flex-direction:column}
+.pick-q{flex:0 0 auto;margin-bottom:6px;font-size:14px;padding:9px 10px}
+.pick-list{overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:2px;padding-right:2px}
+.pick-item{display:flex;align-items:center;gap:10px;width:100%;background:transparent;border:1px solid transparent;
+  border-radius:9px;color:var(--text);font:inherit;text-align:left;padding:6px 8px;cursor:pointer}
+.pick-item:hover,.pick-item.act{background:#20242c;border-color:#2f3540}
+.pick-item.sel{border-color:rgba(240,138,36,.55);background:rgba(240,138,36,.08)}
+.pick-item img,.pick-item .ph{flex:0 0 auto;width:38px;height:38px;border-radius:8px;object-fit:cover;background:#0b0d10;border:1px solid var(--line)}
+.pick-item .ph{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:14px;font-weight:700}
+.pick-item .pi{min-width:0;flex:1}
+.pick-item .pi b{display:block;font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pick-item .pi small{display:block;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pick-item .pp{flex:0 0 auto;font-size:12.5px;color:var(--mint);font-weight:700;white-space:nowrap}
+.pick-empty{padding:14px 10px;text-align:center;color:var(--muted);font-size:13px}
+
 .sumcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px 20px;margin-bottom:14px;
   background-image:radial-gradient(500px 200px at 0% 0%, rgba(108,201,165,.08), transparent 70%)}
 .mnav{display:flex;align-items:center;gap:8px;margin-bottom:14px}
@@ -142,8 +171,19 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
       <h2>Добавить продажу</h2>
       <form id="addForm" autocomplete="off">
         <div class="field">
-          <label for="f-prod">Фигурка *</label>
-          <select id="f-prod"></select>
+          <label for="pickBtn">Фигурка *</label>
+          <div class="picker" id="picker">
+            <button type="button" class="pick-btn" id="pickBtn" aria-haspopup="listbox" aria-expanded="false">
+              <span class="pick-thumb" id="pickThumb"></span>
+              <span class="pick-txt"><b id="pickName">— выберите фигурку —</b><small id="pickMeta">нажмите, чтобы выбрать</small></span>
+              <span class="pick-caret">▾</span>
+            </button>
+            <div class="pick-panel hide" id="pickPanel">
+              <input class="pick-q" id="pickQ" type="text" placeholder="Поиск по названию…" autocomplete="off">
+              <div class="pick-list" id="pickList" role="listbox"></div>
+            </div>
+          </div>
+          <select id="f-prod" class="hide" tabindex="-1" aria-hidden="true"></select>
         </div>
         <div class="field hide" id="variantRow">
           <label>Вариант</label>
@@ -211,6 +251,8 @@ const MONTHS_NOM = ['Январь','Февраль','Март','Апрель','�
 
 let token = '';
 let products = [];
+let pickItems = [];
+let pickedProduct = null;
 let data = { tiers: { threshold: 20, low: 1, high: 2 }, org: '', currency: 'BYN', sales: [] };
 let charity = { months: [], totals: {}, tiers: { threshold: 20, low: 1, high: 2 } };
 let curMonth = '';
@@ -447,21 +489,84 @@ function renderVariantButtons(p){
   box.innerHTML = vs.map(v =>
     `<button type="button" class="btn sm" data-vp="${v.price}">${esc(v.label || 'цена')} · ${fmt(v.price)} BYN</button>`).join('');
 }
+function prodSrc(p){ return p ? ((p.images && p.images[0]) || p.img || '') : ''; }
+function prodInitial(p){ return esc(String((p && p.name) || '?').trim().charAt(0).toUpperCase() || '?'); }
+function setPickUI(p){
+  const th = $('pickThumb');
+  const src = prodSrc(p);
+  th.innerHTML = src ? `<img src="${esc(src)}" alt="">` : `<span>${p ? prodInitial(p) : '?'}</span>`;
+  $('pickName').textContent = p ? p.name : '— выберите фигурку —';
+  $('pickMeta').textContent = p
+    ? [p.cat, p.price != null ? fmt(p.price) + ' BYN' : 'цена по запросу'].filter(Boolean).join(' · ')
+    : 'нажмите, чтобы выбрать';
+}
+function renderPickList(q){
+  const box = $('pickList');
+  const norm = s => String(s || '').toLowerCase().replace(/ё/g, 'е');
+  const needle = norm(q).trim();
+  const list = needle
+    ? pickItems.filter(p => norm([p.name, p.cat, (p.badges || []).join(' ')].join(' ')).includes(needle))
+    : pickItems;
+  if (!list.length) { box.innerHTML = '<div class="pick-empty">Ничего не нашлось</div>'; return; }
+  const cur = $('f-prod').value;
+  box.innerHTML = list.map(p => {
+    const id = String(p.id ?? p.name);
+    const src = prodSrc(p);
+    const thumb = src
+      ? `<img src="${esc(src)}" alt="" loading="lazy">`
+      : `<span class="ph">${prodInitial(p)}</span>`;
+    const meta = [p.cat, (p.badges || []).includes('благотворительность') ? '♥ благотворительность' : ''].filter(Boolean).join(' · ');
+    return `<button type="button" class="pick-item${id === cur ? ' sel' : ''}" data-pid="${esc(id)}" role="option">
+      ${thumb}
+      <span class="pi"><b>${esc(p.name)}</b><small>${esc(meta || ' ')}</small></span>
+      <span class="pp">${p.price != null ? fmt(p.price) + ' BYN' : 'по запросу'}</span>
+    </button>`;
+  }).join('');
+}
+function openPick(open){
+  $('pickPanel').classList.toggle('hide', !open);
+  $('pickBtn').classList.toggle('open', open);
+  $('pickBtn').setAttribute('aria-expanded', open ? 'true' : 'false');
+  if (open) {
+    $('pickQ').value = '';
+    renderPickList('');
+    setTimeout(() => $('pickQ').focus(), 30);
+  }
+}
+function chooseProduct(id){
+  $('f-prod').value = id;
+  $('f-prod').dispatchEvent(new Event('change'));
+  openPick(false);
+  $('pickBtn').focus();
+}
+function markVariant(){
+  const v = String(Number($('f-price').value) || 0);
+  $('variantBtns').querySelectorAll('.btn').forEach(x => x.classList.toggle('primary', x.getAttribute('data-vp') === v));
+}
 function pickProduct(p){
-  if (!p) { $('variantRow').classList.add('hide'); $('variantBtns').innerHTML = ''; return; }
+  pickedProduct = p || null;
+  if (!p) {
+    setPickUI(null);
+    $('variantRow').classList.add('hide'); $('variantBtns').innerHTML = '';
+    return;
+  }
+  setPickUI(p);
   const vs = parseVariants(p);
   renderVariantButtons(p);
   if (p.price != null) $('f-price').value = p.price;
   else if (vs.length) $('f-price').value = vs[0].price;
+  else $('f-price').value = '';
+  markVariant();
 }
 function renderProducts(){
   const sel = $('f-prod');
-  const items = products.filter(p => !p.archived).sort((a, b) => String(a.name).localeCompare(String(b.name), 'ru'));
-  sel.innerHTML = '<option value="">— выберите фигурку —</option>' + items.map(p => {
+  pickItems = products.filter(p => !p.archived).sort((a, b) => String(a.name).localeCompare(String(b.name), 'ru'));
+  sel.innerHTML = '<option value="">— выберите фигурку —</option>' + pickItems.map(p => {
     const id = String(p.id ?? p.name);
     const price = p.price != null ? ` · ${p.price} BYN` : '';
     return `<option value="${esc(id)}">${esc(p.name)}${esc(price)}</option>`;
   }).join('');
+  setPickUI(null);
 }
 function postText(){
   const t = monthTotals(curMonth);
@@ -658,12 +763,44 @@ $('f-prod').addEventListener('change', () => {
   const p = products.find(x => String(x.id ?? x.name) === pid);
   pickProduct(p);
 });
+$('pickBtn').addEventListener('click', () => openPick($('pickPanel').classList.contains('hide')));
+$('pickQ').addEventListener('input', e => renderPickList(e.target.value));
+$('pickList').addEventListener('click', e => {
+  const it = e.target.closest('[data-pid]');
+  if (it) chooseProduct(it.getAttribute('data-pid'));
+});
+$('pickQ').addEventListener('keydown', e => {
+  const items = [...$('pickList').querySelectorAll('.pick-item')];
+  if (e.key === 'Escape') { openPick(false); $('pickBtn').focus(); return; }
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    e.preventDefault();
+    if (!items.length) return;
+    const cur = items.findIndex(x => x.classList.contains('act'));
+    const n = e.key === 'ArrowDown' ? (cur + 1) % items.length : (cur <= 0 ? items.length - 1 : cur - 1);
+    items.forEach((x, k) => x.classList.toggle('act', k === n));
+    items[n].scrollIntoView({ block: 'nearest' });
+    return;
+  }
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    const act = items.find(x => x.classList.contains('act')) || items[0];
+    if (act) chooseProduct(act.getAttribute('data-pid'));
+  }
+});
+$('pickBtn').addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPick(true); }
+});
+document.addEventListener('click', e => {
+  if (!e.target.closest('#picker')) openPick(false);
+});
 $('variantBtns').addEventListener('click', e => {
   const b = e.target.closest('[data-vp]');
   if (!b) return;
   $('f-price').value = b.getAttribute('data-vp');
-  $('variantBtns').querySelectorAll('.btn').forEach(x => x.classList.toggle('primary', x === b));
+  markVariant();
+  if (pickedProduct) $('pickMeta').textContent = [pickedProduct.cat, b.textContent.trim()].filter(Boolean).join(' · ');
 });
+$('f-price').addEventListener('input', markVariant);
 $('list').addEventListener('click', e => {
   const b = e.target.closest('[data-del]');
   if (b) delSale(b.getAttribute('data-del'));
