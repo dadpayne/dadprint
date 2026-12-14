@@ -1,0 +1,16 @@
+{
+ "updated": "2026-12-14",
+ "currency": "BYN",
+ "tiers": {
+  "threshold": 20,
+  "low": 1,
+  "high": 2
+ },
+ "org": "",
+ "months": [],
+ "totals": {
+  "items": 0,
+  "amount": 0,
+  "paid": 0
+ }
+}

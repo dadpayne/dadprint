@@ -71,8 +71,12 @@ select{appearance:none; background:var(--card) url("data:image/svg+xml;utf8,<svg
 .badges{position:absolute; left:10px; top:10px; display:flex; flex-direction:column; align-items:flex-start; gap:6px; z-index:1}
 .badge{background:rgba(240,138,36,.94); color:#14161a; font-size:11px; font-weight:800;
   letter-spacing:.03em; padding:4px 8px; border-radius:7px; text-transform:lowercase; white-space:nowrap}
-.badge.charity{background:rgba(19,26,23,.82); color:#d7ded9; border:1px solid rgba(108,201,165,.42)}
+.badge.charity{background:rgba(19,26,23,.82); color:#d7ded9; border:1px solid rgba(108,201,165,.42); cursor:help}
 .badge.charity::before{content:'♥'; margin-right:5px; font-weight:700; color:#6cc9a5}
+.charity-note{display:flex; gap:9px; align-items:flex-start; margin:14px 0 2px; padding:12px 14px; border-radius:12px;
+  background:rgba(19,26,23,.6); border:1px solid rgba(108,201,165,.32); color:#cfe9dd; font-size:13px; line-height:1.5}
+.charity-note .h{color:#6cc9a5; font-weight:700; flex:0 0 auto}
+.charity-note a{color:#8fdcc0; white-space:nowrap; border-bottom:1px solid rgba(143,220,192,.35)}
 .card .b{padding:12px 13px 14px; display:flex; flex-direction:column; gap:5px; flex:1}
 .card .cat{font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.08em}
 .card .nm{font-size:14px; line-height:1.3; font-weight:600; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
@@ -479,7 +483,7 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13.5px; line-height:1.5
   <div class="wrap f">
     <div>DADPRINT · 3D-печать на заказ</div>
     <div>Заказ и вопросы: <a href="https://t.me/dadpayne" target="_blank" rel="noopener">t.me/dadpayne</a></div>
-    <a class="adm" href="admin.html">Админка</a>
+    <span style="display:flex;gap:16px;align-items:center"><a class="adm" href="charity.html" style="color:#8fdcc0">♥ Благотворительность</a><a class="adm" href="admin.html">Админка</a></span>
   </div>
 </footer>
 
@@ -500,6 +504,13 @@ const empty = document.getElementById('empty');
 const ov = document.getElementById('ov');
 const modal = document.getElementById('modal');
 
+const CHARITY_TIP = 'С продажи этой фигурки часть суммы уходит в благотворительную организацию. Подробнее — в открытом отчёте.';
+let CHARITY = { threshold: 20, low: 1, high: 2 };
+function charityAmount(price){
+  if (price == null) return null;
+  return price < CHARITY.threshold ? CHARITY.low : CHARITY.high;
+}
+
 let activeCat = 'Все';
 
 let cats = [];
@@ -514,7 +525,8 @@ function renderChips(){
   const all = [{c:'Все', n:PRODUCTS.length}].concat(cats.map(c => ({c, n:PRODUCTS.filter(p => p.cat === c).length})));
   chips.innerHTML = all.map(x => {
     const cls = ['chip', x.c === activeCat ? 'active' : '', x.c === 'Благотворительность' ? 'charity' : ''].filter(Boolean).join(' ');
-    return `<button class="${cls}" data-c="${esc(x.c)}">${esc(x.c)}<span class="n">${x.n}</span></button>`;
+    const tip = x.c === 'Благотворительность' ? ` title="${CHARITY_TIP}"` : '';
+    return `<button class="${cls}" data-c="${esc(x.c)}"${tip}>${esc(x.c)}<span class="n">${x.n}</span></button>`;
   }).join('');
 }
 chips.addEventListener('click', e => {
@@ -546,7 +558,7 @@ function render(){
       <div class="ph">
         <img loading="lazy" src="${p.images[0] || p.img}" alt="${esc(p.name)}">
         ${p.badges && p.badges.length ? `<div class="badges">${p.badges.map(b =>
-          `<span class="badge${b === 'благотворительность' ? ' charity' : ''}">${esc(b)}</span>`).join('')}</div>` : ''}
+          `<span class="badge${b === 'благотворительность' ? ' charity' : ''}"${b === 'благотворительность' ? ` title="${CHARITY_TIP}"` : ''}>${esc(b)}</span>`).join('')}</div>` : ''}
       </div>
       <div class="b">
         <div class="cat">${esc(p.cat)}</div>
@@ -585,6 +597,8 @@ function openCard(id){
   const rows = !showList ? '' : out.map(v => `<div class="vrow"><span>${esc(v.label || 'Цена')}</span><b>${esc(v.price)}</b></div>`).join('')
     + (tail ? `<div class="vrow"><span>${esc(tail)}</span></div>` : '');
   const msg = encodeURIComponent(`Здравствуйте! Хочу заказать: ${p.name} (${priceLabel(p)}).`);
+  const isCharity = (p.badges || []).includes('благотворительность');
+  const don = isCharity ? charityAmount(p.price) : null;
   modal.innerHTML = `
     <button class="close" aria-label="Закрыть">✕</button>
     <div class="mimg">
@@ -596,10 +610,14 @@ function openCard(id){
       <div class="cat">${esc(p.cat)}</div>
       <h2>${esc(p.name)}</h2>
       ${p.badges && p.badges.length ? `<div class="mbadges">${p.badges.map(b =>
-        `<span class="badge${b === 'благотворительность' ? ' charity' : ''}">${esc(b)}</span>`).join('')}</div>` : ''}
+        `<span class="badge${b === 'благотворительность' ? ' charity' : ''}"${b === 'благотворительность' ? ` title="${CHARITY_TIP}"` : ''}>${esc(b)}</span>`).join('')}</div>` : ''}
       <div class="price">${priceLabel(p)}</div>
       ${rows ? `<div class="vlist">${rows}</div>` : ''}
       ${p.desc ? `<div class="ds">${esc(p.desc)}</div>` : ''}
+      ${isCharity ? `<div class="charity-note"><span class="h">♥</span><span>${don != null
+        ? `С этой фигурки <b>${don} BYN</b> уйдёт в благотворительную организацию.`
+        : 'Часть суммы с этой фигурки уходит в благотворительную организацию.'}
+        <a href="charity.html">Отчёт →</a></span></div>` : ''}
       <div class="acts">
         <a class="btn tg" href="${TG}?text=${msg}" target="_blank" rel="noopener">Заказать в Telegram</a>
         ${p.video ? `<a class="btn ghost" href="${esc(p.video)}" target="_blank" rel="noopener">Видеообзор</a>` : ''}
@@ -624,6 +642,10 @@ q.addEventListener('input', render);
 sort.addEventListener('change', render);
 
 async function boot(){
+  fetch('charity.json', { cache: 'no-store' })
+    .then(r => r.ok ? r.json() : null)
+    .then(j => { if (j && j.tiers) CHARITY = j.tiers; })
+    .catch(() => {});
   try {
     const r = await fetch('products.json', { cache: 'no-store' });
     if (!r.ok) throw new Error('HTTP ' + r.status);

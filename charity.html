@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f1115">
+<title>DADPRINT — благотворительность и открытый отчёт</title>
+<meta name="description" content="Открытый отчёт DADPRINT: с каждой проданной фигурки часть суммы уходит в благотворительную организацию.">
+<style>
+:root{
+  --bg:#0f1115; --card:#191c22; --card2:#20242c; --line:#2a2f39;
+  --text:#e9ecf1; --muted:#98a0ad; --accent:#f08a24; --accent2:#ffb45e; --mint:#6cc9a5;
+  --radius:16px;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:#0f1115 radial-gradient(1000px 560px at 50% -12%, rgba(108,201,165,.09), transparent 62%) fixed;
+  color:var(--text); font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+a{color:var(--accent2); text-decoration:none}
+img{display:block; max-width:100%}
+.wrap{max-width:860px; margin:0 auto; padding:0 18px}
+header{position:sticky; top:0; z-index:40; background:rgba(15,17,21,.82); backdrop-filter:blur(14px); border-bottom:1px solid var(--line)}
+.head{display:flex; align-items:center; gap:14px; padding:14px 0}
+.brand{display:flex; align-items:center; gap:12px; min-width:0; color:var(--text)}
+.brand img{width:46px; height:46px; border-radius:12px; object-fit:cover; background:#0b0d10; box-shadow:0 0 0 1px var(--line)}
+.brand b{display:block; font-size:18px; letter-spacing:.14em; line-height:1.1}
+.brand small{display:block; color:var(--muted); font-size:12px; letter-spacing:.04em}
+.head .tg{margin-left:auto; display:inline-flex; align-items:center; gap:8px; background:var(--accent); color:#14161a; font-weight:700;
+  padding:10px 16px; border-radius:12px; font-size:14px; white-space:nowrap; transition:.15s}
+.head .tg:hover{background:var(--accent2)}
+
+.hero{padding:34px 0 8px}
+.eyebrow{display:inline-flex; align-items:center; gap:7px; color:#bfe3d3; font-size:12.5px; border:1px solid rgba(108,201,165,.42);
+  background:rgba(19,26,23,.82); padding:6px 12px; border-radius:999px; margin-bottom:14px}
+.eyebrow::before{content:'♥'; color:var(--mint)}
+.hero h1{font-size:clamp(25px,4vw,37px); margin:0 0 10px; letter-spacing:-.02em}
+.hero p{margin:0; color:var(--muted); max-width:620px; font-size:15.5px}
+.hero p b{color:var(--text)}
+
+.stats{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:24px 0 22px}
+.stat{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:16px 16px 14px}
+.stat b{display:block; font-size:clamp(20px,3.2vw,28px); line-height:1.1; letter-spacing:-.02em}
+.stat.main b{color:var(--mint)}
+.stat span{display:block; color:var(--muted); font-size:12.5px; margin-top:6px}
+
+.report{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden}
+.rhead{display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:16px 18px; border-bottom:1px solid var(--line)}
+.rhead h2{margin:0; font-size:16px; margin-right:auto}
+.btn{border:1px solid var(--line); background:var(--card2); color:var(--text); padding:9px 13px; border-radius:10px;
+  font:inherit; font-size:13.5px; cursor:pointer; transition:.15s; display:inline-flex; align-items:center; gap:7px}
+.btn:hover{border-color:#3a414d}
+.btn.primary{background:var(--accent); border-color:var(--accent); color:#14161a; font-weight:700}
+.btn.primary:hover{background:var(--accent2)}
+.mrow{display:grid; grid-template-columns:1.3fr .9fr .8fr auto; gap:10px; align-items:center; padding:13px 18px; border-bottom:1px solid var(--line)}
+.mrow:last-child{border-bottom:0}
+.mrow .m{font-weight:600; font-size:14.5px}
+.mrow .it{color:var(--muted); font-size:13.5px}
+.mrow .am{font-weight:800; color:var(--mint); font-size:15px; text-align:right; white-space:nowrap}
+.st{font-size:11.5px; padding:4px 9px; border-radius:999px; border:1px solid var(--line); color:var(--muted); white-space:nowrap; text-align:center}
+.st.paid{color:#bfe3d3; border-color:rgba(108,201,165,.42); background:rgba(19,26,23,.82)}
+.st.wait{color:#d8dde4; background:rgba(240,138,36,.08); border-color:rgba(240,138,36,.35)}
+.empty{padding:26px 18px; text-align:center; color:var(--muted); font-size:14px}
+
+.note{margin:20px 0 18px; color:var(--muted); font-size:13.5px}
+.cta{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+.cta .btn{padding:12px 18px; font-size:14.5px}
+.updated{color:#6f7885; font-size:12px; margin-left:auto}
+
+footer{border-top:1px solid var(--line); margin-top:44px; padding:24px 0 38px; color:var(--muted); font-size:13px}
+footer .f{display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap}
+
+@media(max-width:560px){
+  .stats{grid-template-columns:1fr; gap:10px}
+  .stat{display:flex; align-items:baseline; gap:12px; padding:13px 16px}
+  .stat b{font-size:22px}
+  .stat span{margin-top:0}
+  .mrow{grid-template-columns:1fr auto; gap:4px 10px; padding:12px 16px}
+  .mrow .it{grid-column:1}
+  .mrow .am{grid-column:2; grid-row:1}
+  .mrow .st{grid-column:2; grid-row:2; justify-self:end}
+  .head .tg{padding:9px 13px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap head">
+    <a class="brand" href="./">
+      <img src="logo.png" alt="DADPRINT">
+      <span><b>DADPRINT</b><small>3D-печать фигурок и инженерных деталей</small></span>
+    </a>
+    <a class="tg" href="https://t.me/dadpayne" target="_blank" rel="noopener">Telegram</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div class="eyebrow">Благотворительность</div>
+    <h1>С каждой фигурки — в доброе дело</h1>
+    <p id="lead">Загружаем отчёт…</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat main"><b id="tPaid">—</b><span>уже переведено</span></div>
+    <div class="stat"><b id="tAll">—</b><span>всего собрано</span></div>
+    <div class="stat"><b id="tItems">—</b><span>фигурок продано</span></div>
+  </div>
+
+  <div class="report">
+    <div class="rhead">
+      <h2>Отчёт по месяцам</h2>
+      <button class="btn" id="copyBtn" type="button">Скопировать отчёт</button>
+    </div>
+    <div id="rows"><div class="empty">Загружаем…</div></div>
+  </div>
+
+  <p class="note" id="note">Отчёт обновляется после каждой продажи. Выбрать фигурку с меткой ♥ можно в каталоге.</p>
+
+  <div class="cta">
+    <a class="btn primary" href="./">В каталог →</a>
+    <a class="btn" href="https://t.me/dadpayne" target="_blank" rel="noopener">Написать в Telegram</a>
+    <span class="updated" id="updated"></span>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap f">
+    <div>DADPRINT · 3D-печать на заказ</div>
+    <div>Заказ и вопросы: <a href="https://t.me/dadpayne" target="_blank" rel="noopener">t.me/dadpayne</a></div>
+  </div>
+</footer>
+
+<div id="toast" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;background:#1f2430;border:1px solid #3a414d;color:#e9ecf1;padding:12px 18px;border-radius:12px;font-size:14px;box-shadow:0 12px 30px rgba(0,0,0,.45);transition:.25s;z-index:80;max-width:92vw;text-align:center"></div>
+
+<script>
+const MONTHS_NOM = ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+const $ = id => document.getElementById(id);
+let DATA = null;
+
+function esc(s){ return String(s??'').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function fmt(x){ return (Math.round((Number(x) || 0) * 100) / 100).toLocaleString('ru-RU', {maximumFractionDigits: 2}); }
+function plural(n, a, b, c){ const n10 = n % 10, n100 = n % 100; if (n10 === 1 && n100 !== 11) return a; if (n10 >= 2 && n10 <= 4 && (n100 < 12 || n100 > 14)) return b; return c; }
+function monthTitle(m){ const [y, mm] = m.split('-').map(Number); return MONTHS_NOM[mm - 1] + ' ' + y; }
+function tierText(d){
+  const t = (d && d.tiers) || null;
+  if (t && Number(t.threshold) > 0) {
+    return `фигурки дешевле ${fmt(t.threshold)} BYN — ${fmt(t.low)} BYN, от ${fmt(t.threshold)} BYN — ${fmt(t.high)} BYN`;
+  }
+  const per = Number(d && d.perItem) || 0;
+  return per > 0 ? `с каждой фигурки — ${fmt(per)} BYN` : '';
+}
+function dateHuman(iso){ if (!iso) return ''; const [y, m, d] = iso.split('-'); return `${d}.${m}.${y}`; }
+function toast(msg){
+  const t = $('toast');
+  t.textContent = msg; t.style.opacity = '1'; t.style.transform = 'translateX(-50%) translateY(0)';
+  clearTimeout(t._tm); t._tm = setTimeout(() => { t.style.opacity = '0'; t.style.transform = 'translateX(-50%) translateY(20px)'; }, 3000);
+}
+
+function render(){
+  const d = DATA || {};
+  const org = (d.org || '').trim() || 'благотворительную организацию';
+  const rule = tierText(d);
+  const totals = d.totals || { items: 0, amount: 0, paid: 0 };
+  const months = d.months || [];
+
+  $('lead').innerHTML = rule
+    ? `С каждой проданной фигурки DADPRINT перечисляет в ${esc(org)}: <b>${rule}</b>. Здесь всё открыто — сколько собрано, сколько уже переведено и за какие месяцы.`
+    : `DADPRINT перечисляет часть выручки с проданных фигурок в ${esc(org)}. Здесь всё открыто: сколько собрано и сколько уже переведено.`;
+
+  $('tPaid').textContent = fmt(totals.paid || 0) + ' BYN';
+  $('tAll').textContent = fmt(totals.amount || 0) + ' BYN';
+  $('tItems').textContent = String(totals.items || 0);
+
+  if (!months.length) {
+    $('rows').innerHTML = '<div class="empty">Продаж с отчислением пока не было — отчёт появится здесь после первой.</div>';
+    $('copyBtn').disabled = true;
+  } else {
+    $('copyBtn').disabled = false;
+    $('rows').innerHTML = months.map(x => {
+      const itemsTxt = `${x.items} ${plural(x.items, 'фигурка', 'фигурки', 'фигурок')}`;
+      const badge = x.paid
+        ? `<span class="st paid">♥ переведено${x.paidDate ? ' ' + dateHuman(x.paidDate) : ''}</span>`
+        : '<span class="st wait">к перечислению</span>';
+      return `<div class="mrow">
+        <div class="m">${esc(monthTitle(x.m))}</div>
+        <div class="it">${itemsTxt}</div>
+        <div class="am">${fmt(x.amount)} BYN</div>
+        ${badge}
+      </div>`;
+    }).join('');
+  }
+  $('note').textContent = rule
+    ? `Как считаем: ${rule}. Отчёт обновляется после каждой продажи.`
+    : 'Отчёт обновляется после каждой продажи.';
+  $('updated').textContent = d.updated ? 'Обновлено ' + dateHuman(d.updated) : '';
+}
+
+function postText(){
+  const d = DATA || {};
+  const org = (d.org || '').trim() || 'благотворительную организацию';
+  const months = d.months || [];
+  const totals = d.totals || {};
+  const latest = months[0];
+  const lines = ['♥ DADPRINT и благотворительность', ''];
+  if (latest) {
+    const itemsTxt = `${latest.items} ${plural(latest.items, 'фигурка', 'фигурки', 'фигурок')}`;
+    lines.push(latest.paid
+      ? `${monthTitle(latest.m)}: продано ${itemsTxt} — ${fmt(latest.amount)} BYN перечислены в ${org}.`
+      : `${monthTitle(latest.m)}: продано ${itemsTxt} — ${fmt(latest.amount)} BYN будут перечислены в ${org}.`);
+  }
+  if (months.length > 1) {
+    lines.push(`Всего уже переведено: ${fmt(totals.paid || 0)} BYN (${totals.items || 0} ${plural(totals.items || 0, 'фигурка', 'фигурки', 'фигурок')}).`);
+  }
+  const rule = tierText(d);
+  if (rule) lines.push('', 'Как считаем: ' + rule + '.');
+  lines.push('', 'Открытый отчёт: ' + location.href.split('#')[0].split('?')[0]);
+  return lines.join('\n');
+}
+
+$('copyBtn').addEventListener('click', async () => {
+  const text = postText();
+  try { await navigator.clipboard.writeText(text); toast('Текст скопирован — вставьте в Telegram'); }
+  catch (e) {
+    const ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); ta.remove();
+    toast('Текст скопирован');
+  }
+});
+
+fetch('charity.json?t=' + Date.now(), { cache: 'no-store' })
+  .then(r => r.ok ? r.json() : null)
+  .then(j => { DATA = j || { months: [], totals: {} }; render(); })
+  .catch(() => { DATA = { months: [], totals: {} }; render(); });
+</script>
+</body>
+</html>

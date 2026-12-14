@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f1115">
+<title>DADPRINT — учёт продаж</title>
+<style>
+:root{--bg:#0f1115;--card:#191c22;--card2:#20242c;--line:#2a2f39;--text:#e9ecf1;--muted:#98a0ad;--accent:#f08a24;--accent2:#ffb45e;--danger:#e5544b;--mint:#6cc9a5}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#0f1115 radial-gradient(900px 500px at 50% -12%, rgba(240,138,36,.07), transparent 62%) fixed;color:var(--text);
+  font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+a{color:var(--accent2)}
+img{display:block;max-width:100%}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px}
+header{position:sticky;top:0;z-index:20;background:rgba(15,17,21,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.head{display:flex;align-items:center;gap:12px;padding:12px 0;flex-wrap:wrap}
+.head img{width:40px;height:40px;border-radius:10px;object-fit:cover;box-shadow:0 0 0 1px var(--line)}
+.head b{font-size:15px;letter-spacing:.12em}
+.head small{display:block;color:var(--muted);font-size:11px}
+.head .sp{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--text);padding:10px 14px;border-radius:10px;
+  font:inherit;font-size:14px;cursor:pointer;transition:.15s;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:hover{border-color:#3a414d}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#14161a;font-weight:800}
+.btn.primary:hover{background:var(--accent2)}
+.btn.mint{background:rgba(19,26,23,.82);border-color:rgba(108,201,165,.42);color:#d7ded9}
+.btn.mint:hover{border-color:rgba(108,201,165,.7)}
+.btn.danger{color:#ffb3ae;border-color:#5a2f2c;background:#2a1b1a}
+.btn.sm{padding:7px 10px;font-size:12.5px}
+.btn:disabled{opacity:.55;cursor:default}
+main{padding:22px 0 60px}
+h1{font-size:22px;margin:0 0 6px}
+h2{font-size:17px;margin:0 0 12px}
+p.muted{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:14px}
+ol.steps{margin:12px 0 18px;padding-left:20px;color:#c6ccd6;font-size:14px}
+ol.steps li{margin:7px 0}
+ol.steps code{background:#0b0d10;border:1px solid var(--line);padding:1px 6px;border-radius:6px;font-size:12.5px}
+.field{margin:12px 0}
+.field label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:6px;letter-spacing:.02em}
+input[type=text],input[type=password],input[type=number],input[type=url],input[type=date],textarea,select{
+  width:100%;background:var(--card2);border:1px solid var(--line);border-radius:10px;color:var(--text);
+  font:inherit;font-size:15px;padding:12px;outline:none;transition:.15s;color-scheme:dark}
+input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(240,138,36,.12)}
+.hint{font-size:12px;color:var(--muted);margin-top:6px}
+.err{color:#ff9c95;font-size:13px;min-height:18px;margin:8px 0 0}
+.hide{display:none!important}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:10px}
+.grid3 .field{margin:6px 0}
+
+.sumcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px 20px;margin-bottom:14px;
+  background-image:radial-gradient(500px 200px at 0% 0%, rgba(108,201,165,.08), transparent 70%)}
+.mnav{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.mnav b{font-size:15px;flex:1;text-align:center}
+.mnav .btn{padding:7px 11px}
+.mnav select{width:auto;flex:1;text-align:center;font-weight:600;padding:9px 30px 9px 12px}
+.big{font-size:38px;font-weight:800;letter-spacing:-.02em;line-height:1.05;color:var(--mint)}
+.big small{font-size:16px;font-weight:700;color:var(--muted);margin-left:4px}
+.sub{color:var(--muted);font-size:13.5px;margin-top:6px}
+.badge-st{display:inline-block;margin-top:12px;font-size:12.5px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.badge-st.paid{color:#cfe9dd;border-color:rgba(108,201,165,.42);background:rgba(19,26,23,.82)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.list{display:flex;flex-direction:column;gap:8px}
+.row{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.row .d{flex:0 0 auto;text-align:center;font-size:11px;color:var(--muted);line-height:1.2;min-width:38px}
+.row .d b{display:block;font-size:16px;color:var(--text);font-weight:700}
+.row .t{min-width:0;flex:1}
+.row .n{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .s{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .a{flex:0 0 auto;text-align:right;font-weight:700;color:var(--mint);white-space:nowrap;font-size:14px}
+.row .a small{display:block;font-weight:400;color:var(--muted);font-size:11px}
+.row .x{flex:0 0 auto;width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;font-size:13px}
+.row .x:hover{color:#ffb3ae;border-color:#5a2f2c}
+.empty{text-align:center;color:var(--muted);padding:22px 0;font-size:14px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;
+  background:#1f2430;border:1px solid #3a414d;color:var(--text);padding:12px 18px;border-radius:12px;font-size:14px;
+  box-shadow:0 12px 30px rgba(0,0,0,.45);transition:.25s;z-index:80;max-width:92vw;text-align:center}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+#toast.bad{border-color:#5a2f2c;color:#ffb3ae}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid rgba(20,22,26,.35);border-top-color:#14161a;border-radius:50%;animation:sp .7s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media(max-width:520px){
+  .grid3{grid-template-columns:1fr 1fr}
+  .grid3 .field:last-child{grid-column:1/-1}
+  .big{font-size:32px}
+  .head .sp .btn{padding:8px 10px;font-size:13px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap head">
+    <img src="logo.png" alt="">
+    <div><b>DADPRINT</b><small>учёт продаж и благотворительность</small></div>
+    <div class="sp">
+      <a class="btn" href="admin.html">Каталог</a>
+      <a class="btn" href="charity.html" target="_blank" rel="noopener">Отчёт</a>
+      <a class="btn" href="./" target="_blank" rel="noopener">Сайт</a>
+      <button class="btn hide" id="logout">Выйти</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="setup" class="card">
+    <h1>Подключение к GitHub</h1>
+    <p class="muted">Вставьте тот же ключ, что и для админки каталога — он уже даёт доступ к репозиторию. Ключ хранится только в этом браузере.</p>
+    <div class="field">
+      <label for="token">Ключ доступа</label>
+      <input id="token" type="password" placeholder="github_pat_..." autocomplete="off" spellcheck="false">
+    </div>
+    <label style="display:flex;gap:8px;align-items:center;font-size:14px;color:#c6ccd6">
+      <input id="remember" type="checkbox" checked> Запомнить на этом устройстве
+    </label>
+    <div style="margin-top:14px"><button class="btn primary" id="connect">Подключить</button></div>
+    <p class="err" id="setupErr"></p>
+  </section>
+
+  <section id="app" class="hide">
+
+    <div class="sumcard">
+      <div class="mnav">
+        <button class="btn" id="prevM" title="Предыдущий месяц">‹</button>
+        <select id="monthSel"></select>
+        <button class="btn" id="nextM" title="Следующий месяц">›</button>
+      </div>
+      <div class="big" id="sumAmount">0 <small>BYN</small></div>
+      <div class="sub" id="sumSub">к отчислению</div>
+      <div><span class="badge-st" id="sumStatus">Нет продаж</span></div>
+      <div class="acts">
+        <button class="btn" id="copyPost">Скопировать пост</button>
+        <button class="btn primary" id="markPaid">Отметить переведённым</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Добавить продажу</h2>
+      <form id="addForm" autocomplete="off">
+        <div class="field">
+          <label for="f-prod">Фигурка *</label>
+          <select id="f-prod"></select>
+        </div>
+        <div class="field hide" id="variantRow">
+          <label>Вариант</label>
+          <div style="display:flex;gap:8px;flex-wrap:wrap" id="variantBtns"></div>
+        </div>
+        <div class="grid3">
+          <div class="field"><label for="f-qty">Кол-во *</label><input id="f-qty" type="number" min="1" step="1" value="1" inputmode="numeric"></div>
+          <div class="field"><label for="f-price">Цена за шт., BYN *</label><input id="f-price" type="number" min="0" step="0.01" inputmode="decimal"></div>
+          <div class="field"><label for="f-date">Дата *</label><input id="f-date" type="date"></div>
+        </div>
+        <div class="field">
+          <label for="f-note">Заметка (необязательно)</label>
+          <input id="f-note" type="text" placeholder="например: 26 см, синий">
+        </div>
+        <button class="btn primary" id="addBtn" type="submit" style="width:100%">+ Добавить продажу</button>
+        <div class="hint" id="rateHint"></div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>Продажи за месяц</h2>
+      <div class="list" id="list"></div>
+      <p class="empty" id="empty" style="display:none">В этом месяце продаж ещё нет.</p>
+    </div>
+
+    <div class="card">
+      <h2>Настройки</h2>
+      <div class="grid3">
+        <div class="field">
+          <label for="f-thr">Порог цены, BYN</label>
+          <input id="f-thr" type="number" min="0" step="1" inputmode="decimal">
+        </div>
+        <div class="field">
+          <label for="f-low">Дешевле порога, BYN</label>
+          <input id="f-low" type="number" min="0" step="0.01" inputmode="decimal">
+        </div>
+        <div class="field">
+          <label for="f-high">От порога и дороже, BYN</label>
+          <input id="f-high" type="number" min="0" step="0.01" inputmode="decimal">
+        </div>
+      </div>
+      <div class="field">
+        <label for="f-org">Кому перечисляем</label>
+        <input id="f-org" type="text" placeholder="например: приют «Добрые лапы»">
+      </div>
+      <button class="btn" id="saveSettings">Сохранить настройки</button>
+      <div class="hint" id="rateHint2"></div>
+      <div class="hint">Новое правило действует только для новых продаж — прошлые считаются по сумме на момент продажи. Название организации видно на публичной странице отчёта.</div>
+    </div>
+
+  </section>
+</main>
+
+<div id="toast"></div>
+
+<script>
+const OWNER = 'dadpayne', REPO = 'dadprint', BRANCH = 'main';
+const API = `https://api.github.com/repos/${OWNER}/${REPO}/contents`;
+const GIT = `https://api.github.com/repos/${OWNER}/${REPO}/git`;
+const LS = 'dadprint_gh_token';
+const DEMO = new URLSearchParams(location.search).has('demo');
+const REPORT_URL = 'https://dadpayne.github.io/dadprint/charity.html';
+const MONTHS_GEN = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+const MONTHS_NOM = ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+
+let token = '';
+let products = [];
+let data = { tiers: { threshold: 20, low: 1, high: 2 }, org: '', currency: 'BYN', sales: [] };
+let charity = { months: [], totals: {}, tiers: { threshold: 20, low: 1, high: 2 } };
+let curMonth = '';
+
+const $ = id => document.getElementById(id);
+
+function esc(s){ return String(s??'').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function toast(msg, bad){
+  const t = $('toast');
+  t.textContent = msg;
+  t.className = 'on' + (bad ? ' bad' : '');
+  clearTimeout(t._tm);
+  t._tm = setTimeout(() => t.className = '', 3500);
+}
+function b64utf8(str){
+  const bytes = new TextEncoder().encode(str);
+  let bin = '';
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin);
+}
+function fromB64utf8(b64){
+  const bin = atob(b64.replace(/\s/g, ''));
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+function pad(n){ return String(n).padStart(2, '0'); }
+function todayISO(){ const d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+function thisMonth(){ return todayISO().slice(0, 7); }
+function round2(x){ return Math.round(x * 100) / 100; }
+function fmt(x){ return (Math.round(x * 100) / 100).toLocaleString('ru-RU', {maximumFractionDigits: 2}); }
+function tierRate(price){
+  const t = data.tiers || { threshold: 20, low: 1, high: 2 };
+  return (Number(price) || 0) < Number(t.threshold) ? Number(t.low) || 0 : Number(t.high) || 0;
+}
+function tierText(){
+  const t = data.tiers || { threshold: 20, low: 1, high: 2 };
+  const thr = Number(t.threshold) || 0;
+  return `фигурки дешевле ${fmt(thr)} BYN — ${fmt(t.low)} BYN, от ${fmt(thr)} BYN — ${fmt(t.high)} BYN`;
+}
+function plural(n, a, b, c){ const n10 = n % 10, n100 = n % 100; if (n10 === 1 && n100 !== 11) return a; if (n10 >= 2 && n10 <= 4 && (n100 < 12 || n100 > 14)) return b; return c; }
+function monthTitle(m){ const [y, mm] = m.split('-').map(Number); return MONTHS_NOM[mm - 1] + ' ' + y; }
+function monthGen(m){ const [y, mm] = m.split('-').map(Number); return MONTHS_GEN[mm - 1] + ' ' + y; }
+function dateHuman(iso){ if (!iso) return ''; const [y, m, d] = iso.split('-'); return `${d}.${m}.${y}`; }
+
+/* ---------- GitHub ---------- */
+async function apiGet(pathAndQuery){
+  const r = await fetch(`${API}/${pathAndQuery}`, {
+    headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' }, cache: 'no-store'
+  });
+  if (!r.ok) throw new Error(r.status === 401 ? 'Ключ не подошёл или истёк' : `GitHub ответил ${r.status}`);
+  return r.json();
+}
+async function ghFetch(path, opts = {}){
+  const r = await fetch(GIT + path, Object.assign({
+    headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' }
+  }, opts));
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.message || `GitHub ответил ${r.status}`);
+  return j;
+}
+async function getFile(path){
+  if (DEMO) {
+    const r = await fetch(path + '?t=' + Date.now(), { cache: 'no-store' });
+    return r.ok ? r.json() : null;
+  }
+  const r = await fetch(`${API}/${path}?ref=${BRANCH}&t=${Date.now()}`, {
+    headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' }, cache: 'no-store'
+  });
+  if (r.status === 404) return null;
+  if (!r.ok) throw new Error(r.status === 401 ? 'Ключ не подошёл или истёк' : `GitHub ответил ${r.status}`);
+  const j = await r.json();
+  return JSON.parse(fromB64utf8(j.content));
+}
+async function commitFiles(files, message){
+  if (DEMO) return;
+  const ref = await ghFetch(`/ref/heads/${BRANCH}`);
+  const head = ref.object.sha;
+  const base = await ghFetch(`/commits/${head}`);
+  const tree = [];
+  for (const f of files) {
+    const b = await ghFetch('/blobs', { method: 'POST', body: JSON.stringify({ content: b64utf8(f.content), encoding: 'base64' }) });
+    tree.push({ path: f.path, mode: '100644', type: 'blob', sha: b.sha });
+  }
+  const newTree = await ghFetch('/trees', { method: 'POST', body: JSON.stringify({ base_tree: base.tree.sha, tree }) });
+  const nc = await ghFetch('/commits', { method: 'POST', body: JSON.stringify({ message, tree: newTree.sha, parents: [head] }) });
+  await ghFetch(`/refs/heads/${BRANCH}`, { method: 'PATCH', body: JSON.stringify({ sha: nc.sha }) });
+}
+
+/* ---------- данные ---------- */
+function buildCharity(){
+  const byMonth = {};
+  for (const s of data.sales) {
+    const m = String(s.date || '').slice(0, 7);
+    if (!byMonth[m]) byMonth[m] = { m, items: 0, amount: 0 };
+    byMonth[m].items += Number(s.qty) || 0;
+    byMonth[m].amount += Number(s.amount) || 0;
+  }
+  const prev = {};
+  (charity.months || []).forEach(x => { prev[x.m] = x; });
+  const months = Object.values(byMonth).sort((a, b) => a.m < b.m ? 1 : -1).map(x => ({
+    m: x.m, items: x.items, amount: round2(x.amount),
+    paid: !!(prev[x.m] && prev[x.m].paid),
+    paidDate: (prev[x.m] && prev[x.m].paidDate) || ''
+  }));
+  const totals = { items: 0, amount: 0, paid: 0 };
+  months.forEach(x => { totals.items += x.items; totals.amount += x.amount; if (x.paid) totals.paid += x.amount; });
+  totals.amount = round2(totals.amount); totals.paid = round2(totals.paid);
+  return {
+    updated: todayISO(), currency: 'BYN',
+    tiers: {
+      threshold: Number(data.tiers && data.tiers.threshold) || 0,
+      low: Number(data.tiers && data.tiers.low) || 0,
+      high: Number(data.tiers && data.tiers.high) || 0
+    },
+    org: data.org || '', months, totals
+  };
+}
+async function saveAll(message){
+  charity = buildCharity();
+  if (DEMO) return;
+  await commitFiles([
+    { path: 'sales.json', content: JSON.stringify(data, null, 1) },
+    { path: 'charity.json', content: JSON.stringify(charity, null, 1) }
+  ], message);
+}
+async function saveCharity(message){
+  if (DEMO) return;
+  await commitFiles([{ path: 'charity.json', content: JSON.stringify(charity, null, 1) }], message);
+}
+
+/* ---------- отрисовка ---------- */
+function monthTotals(m){
+  const rows = data.sales.filter(s => String(s.date).slice(0, 7) === m);
+  const items = rows.reduce((a, s) => a + (Number(s.qty) || 0), 0);
+  const amount = rows.reduce((a, s) => a + (Number(s.amount) || 0), 0);
+  const revenue = rows.reduce((a, s) => a + (Number(s.price) || 0) * (Number(s.qty) || 0), 0);
+  const info = (charity.months || []).find(x => x.m === m);
+  return { rows, items, amount: round2(amount), revenue: round2(revenue), paid: !!(info && info.paid), paidDate: info ? info.paidDate : '' };
+}
+function allMonths(){
+  const set = new Set(data.sales.map(s => String(s.date).slice(0, 7)));
+  set.add(thisMonth());
+  set.add(curMonth);
+  return [...set].filter(Boolean).sort().reverse();
+}
+function renderMonths(){
+  const sel = $('monthSel');
+  sel.innerHTML = allMonths().map(m => `<option value="${m}"${m === curMonth ? ' selected' : ''}>${esc(monthTitle(m))}</option>`).join('');
+}
+function render(){
+  renderMonths();
+  const t = monthTotals(curMonth);
+  $('sumAmount').innerHTML = fmt(t.amount) + ' <small>BYN</small>';
+  $('sumSub').textContent = `к отчислению · ${t.items} ${plural(t.items, 'фигурка', 'фигурки', 'фигурок')} · выручка ${fmt(t.revenue)} BYN`;
+  const st = $('sumStatus');
+  const mp = $('markPaid');
+  if (!t.rows.length) {
+    st.textContent = 'Нет продаж';
+    st.className = 'badge-st';
+    mp.style.display = 'none';
+    $('copyPost').disabled = true;
+  } else if (t.paid) {
+    st.textContent = `♥ Переведено${t.paidDate ? ' ' + dateHuman(t.paidDate) : ''} · ${fmt(t.amount)} BYN`;
+    st.className = 'badge-st paid';
+    mp.style.display = '';
+    mp.textContent = 'Отменить отметку';
+    mp.className = 'btn mint';
+    $('copyPost').disabled = false;
+  } else {
+    st.textContent = 'Ещё не переведено';
+    st.className = 'badge-st';
+    mp.style.display = '';
+    mp.textContent = 'Отметить переведённым';
+    mp.className = 'btn primary';
+    $('copyPost').disabled = false;
+  }
+
+  const list = $('list');
+  if (!t.rows.length) {
+    list.innerHTML = '';
+    $('empty').style.display = '';
+  } else {
+    $('empty').style.display = 'none';
+    const rows = [...t.rows].sort((a, b) => a.date < b.date ? 1 : -1);
+    list.innerHTML = rows.map(s => {
+      const [, mm, dd] = String(s.date).split('-');
+      const meta = [s.note, s.price ? `${fmt(s.price)} BYN × ${s.qty}` : ''].filter(Boolean).join(' · ');
+      return `<div class="row">
+        <div class="d"><b>${esc(dd || '')}</b>${esc(MONTHS_NOM[Number(mm) - 1] || '').slice(0, 3).toLowerCase()}</div>
+        <div class="t"><div class="n">${esc(s.name)}</div><div class="s">${esc(meta || '—')}</div></div>
+        <div class="a">+${fmt(s.amount || 0)} BYN<small>${s.qty} шт.</small></div>
+        <button class="x" data-del="${esc(s.id)}" title="Удалить">✕</button>
+      </div>`;
+    }).join('');
+  }
+  $('rateHint').textContent = `В благотворительность: ${tierText()}.`;
+  $('rateHint2').textContent = `Сейчас: ${tierText()}.`;
+  const tcfg = data.tiers || {};
+  $('f-thr').value = tcfg.threshold ?? 20;
+  $('f-low').value = tcfg.low ?? 1;
+  $('f-high').value = tcfg.high ?? 2;
+  $('f-org').value = data.org || '';
+  $('prevM').disabled = false;
+  $('nextM').disabled = false;
+}
+function parseVariants(p){
+  const out = [];
+  (p.variants || []).forEach(v => {
+    const m = String(v).match(/(\d+(?:[.,]\d+)?)\s*BYN/i);
+    if (!m) return;
+    const label = String(v).replace(/[\s—–\-:,]*\d+(?:[.,]\d+)?\s*BYN.*$/i, '').trim();
+    out.push({ label, price: Number(m[1].replace(',', '.')) });
+  });
+  return out;
+}
+function renderVariantButtons(p){
+  const row = $('variantRow'), box = $('variantBtns');
+  const vs = p ? parseVariants(p) : [];
+  if (!vs.length) { row.classList.add('hide'); box.innerHTML = ''; return; }
+  row.classList.remove('hide');
+  box.innerHTML = vs.map(v =>
+    `<button type="button" class="btn sm" data-vp="${v.price}">${esc(v.label || 'цена')} · ${fmt(v.price)} BYN</button>`).join('');
+}
+function pickProduct(p){
+  if (!p) { $('variantRow').classList.add('hide'); $('variantBtns').innerHTML = ''; return; }
+  const vs = parseVariants(p);
+  renderVariantButtons(p);
+  if (p.price != null) $('f-price').value = p.price;
+  else if (vs.length) $('f-price').value = vs[0].price;
+}
+function renderProducts(){
+  const sel = $('f-prod');
+  const items = products.filter(p => !p.archived).sort((a, b) => String(a.name).localeCompare(String(b.name), 'ru'));
+  sel.innerHTML = '<option value="">— выберите фигурку —</option>' + items.map(p => {
+    const id = String(p.id ?? p.name);
+    const price = p.price != null ? ` · ${p.price} BYN` : '';
+    return `<option value="${esc(id)}">${esc(p.name)}${esc(price)}</option>`;
+  }).join('');
+}
+function postText(){
+  const t = monthTotals(curMonth);
+  const org = (data.org || '').trim() || 'благотворительную организацию';
+  const itemsTxt = `${t.items} ${plural(t.items, 'фигурка', 'фигурки', 'фигурок')}`;
+  const amountTxt = `${fmt(t.amount)} BYN`;
+  const lines = ['♥ DADPRINT и благотворительность', ''];
+  if (t.paid) {
+    lines.push(`${monthTitle(curMonth)}: продано ${itemsTxt} — ${amountTxt} перечислены в ${org}.`);
+  } else {
+    lines.push(`${monthTitle(curMonth)}: продано ${itemsTxt} — ${amountTxt} будут перечислены в ${org}.`);
+  }
+  const tot = charity.totals || {};
+  const otherMonths = (charity.months || []).length > 1;
+  if (otherMonths) {
+    const paidTxt = fmt(tot.paid || 0);
+    lines.push(`Всего уже переведено: ${paidTxt} BYN (${tot.items || 0} ${plural(tot.items || 0, 'фигурка', 'фигурки', 'фигурок')}).`);
+  }
+  lines.push('', 'Как считаем: ' + tierText() + '.', 'Открытый отчёт: ' + REPORT_URL);
+  return lines.join('\n');
+}
+
+/* ---------- операции ---------- */
+async function addSale(e){
+  e.preventDefault();
+  const pid = $('f-prod').value;
+  const p = products.find(x => String(x.id ?? x.name) === pid);
+  if (!p) return toast('Выберите фигурку', true);
+  const qty = parseInt($('f-qty').value, 10);
+  if (!(qty >= 1)) return toast('Количество должно быть больше нуля', true);
+  if ($('f-price').value === '') return toast('Укажите цену', true);
+  const price = Number($('f-price').value);
+  if (!(price >= 0)) return toast('Цена указана неверно', true);
+  const date = $('f-date').value || todayISO();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return toast('Укажите дату', true);
+  const rate = tierRate(price);
+  data.sales.push({
+    id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+    date, pid: p.id ?? p.name, name: p.name, qty, price: round2(price),
+    rate, amount: round2(rate * qty), note: $('f-note').value.trim()
+  });
+  const btn = $('addBtn');
+  btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Сохраняем…';
+  const prevData = JSON.stringify(data);
+  try {
+    await saveAll(`Продажа: ${p.name} × ${qty}`);
+    curMonth = date.slice(0, 7);
+    $('f-qty').value = 1; $('f-note').value = '';
+    render();
+    toast('Продажа добавлена');
+  } catch (err) {
+    data = JSON.parse(prevData);
+    charity = buildCharity();
+    toast(err.message || 'Не удалось сохранить', true);
+  } finally {
+    btn.disabled = false; btn.textContent = '+ Добавить продажу';
+  }
+}
+async function delSale(id){
+  const s = data.sales.find(x => x.id === id);
+  if (!s) return;
+  if (!confirm(`Удалить продажу «${s.name}» от ${dateHuman(s.date)}?`)) return;
+  const prevData = JSON.stringify(data);
+  data.sales = data.sales.filter(x => x.id !== id);
+  try {
+    await saveAll(`Удалена продажа: ${s.name}`);
+    render();
+    toast('Продажа удалена');
+  } catch (err) {
+    data = JSON.parse(prevData);
+    charity = buildCharity();
+    render();
+    toast(err.message || 'Не удалось удалить', true);
+  }
+}
+async function togglePaid(){
+  const t = monthTotals(curMonth);
+  if (!t.rows.length) return;
+  let entry = (charity.months || []).find(x => x.m === curMonth);
+  if (!entry) { charity = buildCharity(); entry = (charity.months || []).find(x => x.m === curMonth); }
+  if (!entry) return;
+  entry.paid = !entry.paid;
+  entry.paidDate = entry.paid ? todayISO() : '';
+  const totals = { items: 0, amount: 0, paid: 0 };
+  charity.months.forEach(x => { totals.items += x.items; totals.amount += x.amount; if (x.paid) totals.paid += x.amount; });
+  totals.amount = round2(totals.amount); totals.paid = round2(totals.paid);
+  charity.totals = totals;
+  const btn = $('markPaid');
+  btn.disabled = true;
+  try {
+    await saveCharity(entry.paid ? `Благотворительность: ${monthTitle(curMonth)} переведено` : `Благотворительность: отмена отметки за ${monthTitle(curMonth)}`);
+    render();
+    toast(entry.paid ? 'Отмечено: сумма переведена' : 'Отметка снята');
+  } catch (err) {
+    entry.paid = !entry.paid;
+    entry.paidDate = entry.paid ? todayISO() : '';
+    toast(err.message || 'Не удалось сохранить', true);
+  } finally {
+    btn.disabled = false;
+  }
+}
+async function saveSettings(){
+  const threshold = Number($('f-thr').value);
+  const low = Number($('f-low').value);
+  const high = Number($('f-high').value);
+  if (!(threshold > 0)) return toast('Укажите порог цены', true);
+  if (!(low >= 0) || !(high >= 0)) return toast('Суммы указаны неверно', true);
+  const prevData = JSON.stringify(data);
+  data.tiers = { threshold: round2(threshold), low: round2(low), high: round2(high) };
+  data.org = $('f-org').value.trim();
+  const btn = $('saveSettings');
+  btn.disabled = true;
+  try {
+    await saveAll('Настройки благотворительности');
+    render();
+    toast('Настройки сохранены');
+  } catch (err) {
+    data = JSON.parse(prevData);
+    charity = buildCharity();
+    render();
+    toast(err.message || 'Не удалось сохранить', true);
+  } finally {
+    btn.disabled = false;
+  }
+}
+async function copyPost(){
+  const text = postText();
+  try {
+    await navigator.clipboard.writeText(text);
+    toast('Текст поста скопирован — вставьте в Telegram');
+  } catch (e) {
+    const ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); ta.remove();
+    toast('Текст поста скопирован');
+  }
+}
+
+/* ---------- подключение ---------- */
+async function loadAll(){
+  products = await getFile('products.json') || [];
+  const s = await getFile('sales.json');
+  const def = { tiers: { threshold: 20, low: 1, high: 2 }, org: '', currency: 'BYN', sales: [] };
+  data = s ? Object.assign(def, s) : def;
+  if (!Array.isArray(data.sales)) data.sales = [];
+  data.tiers = Object.assign({ threshold: 20, low: 1, high: 2 }, data.tiers || {});
+  charity = await getFile('charity.json') || { months: [], totals: {} };
+  if (!curMonth) curMonth = thisMonth();
+}
+async function connect(t){
+  token = t;
+  try {
+    await loadAll();
+    if ($('remember').checked) localStorage.setItem(LS, t);
+    else localStorage.removeItem(LS);
+    $('setup').classList.add('hide');
+    $('app').classList.remove('hide');
+    $('logout').classList.remove('hide');
+    $('f-date').value = todayISO();
+    renderProducts();
+    render();
+  } catch (err) {
+    token = '';
+    $('setupErr').textContent = err.message;
+    throw err;
+  }
+}
+
+/* ---------- события ---------- */
+$('connect').addEventListener('click', async () => {
+  const t = $('token').value.trim();
+  if (!t) return ($('setupErr').textContent = 'Вставьте ключ');
+  const b = $('connect');
+  b.disabled = true; b.innerHTML = '<span class="spin"></span> Проверяем…';
+  try { await connect(t); toast('Подключено'); }
+  catch (e) {}
+  finally { b.disabled = false; b.textContent = 'Подключить'; }
+});
+$('logout').addEventListener('click', () => { localStorage.removeItem(LS); location.reload(); });
+$('addForm').addEventListener('submit', addSale);
+$('f-prod').addEventListener('change', () => {
+  const pid = $('f-prod').value;
+  const p = products.find(x => String(x.id ?? x.name) === pid);
+  pickProduct(p);
+});
+$('variantBtns').addEventListener('click', e => {
+  const b = e.target.closest('[data-vp]');
+  if (!b) return;
+  $('f-price').value = b.getAttribute('data-vp');
+  $('variantBtns').querySelectorAll('.btn').forEach(x => x.classList.toggle('primary', x === b));
+});
+$('list').addEventListener('click', e => {
+  const b = e.target.closest('[data-del]');
+  if (b) delSale(b.getAttribute('data-del'));
+});
+$('markPaid').addEventListener('click', togglePaid);
+$('copyPost').addEventListener('click', copyPost);
+$('saveSettings').addEventListener('click', saveSettings);
+$('monthSel').addEventListener('change', () => { curMonth = $('monthSel').value; render(); });
+$('prevM').addEventListener('click', () => {
+  const [y, m] = curMonth.split('-').map(Number);
+  const d = new Date(y, m - 2, 1);
+  curMonth = d.getFullYear() + '-' + pad(d.getMonth() + 1);
+  render();
+});
+$('nextM').addEventListener('click', () => {
+  const [y, m] = curMonth.split('-').map(Number);
+  const d = new Date(y, m, 1);
+  curMonth = d.getFullYear() + '-' + pad(d.getMonth() + 1);
+  render();
+});
+
+/* старт */
+(function(){
+  if (DEMO) {
+    $('setup').classList.add('hide');
+    $('app').classList.remove('hide');
+    connect('demo').then(() => { $('logout').classList.add('hide'); toast('Демо-режим: изменения не сохраняются'); })
+                  .catch(e => toast(e.message, true));
+    return;
+  }
+  const saved = localStorage.getItem(LS);
+  if (!saved) return;
+  $('token').value = saved;
+  connect(saved).catch(() => { $('token').value = ''; });
+})();
+</script>
+</body>
+</html>

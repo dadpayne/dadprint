@@ -1,0 +1,10 @@
+{
+ "tiers": {
+  "threshold": 20,
+  "low": 1,
+  "high": 2
+ },
+ "org": "",
+ "currency": "BYN",
+ "sales": []
+}
