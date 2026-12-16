@@ -373,6 +373,9 @@
   "video": "",
   "link": "",
   "img": "p22.jpg",
+  "images": [
+   "p22.jpg"
+  ],
   "badges": [],
   "from": false
  },
