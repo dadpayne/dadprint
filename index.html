@@ -352,6 +352,7 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13.5px; line-height:1.5
     <div class="count" id="count"></div>
     <select id="sort">
       <option value="def">По категориям</option>
+      <option value="new">Сначала новые</option>
       <option value="asc">Цена: по возрастанию</option>
       <option value="desc">Цена: по убыванию</option>
       <option value="name">По названию</option>
@@ -607,6 +608,7 @@ function filtered(){
       .sort((a, b) => catRank(a.p.cat) - catRank(b.p.cat) || a.i - b.i)
       .map(x => x.p);
   }
+  if (s === 'new') list = list.slice().sort((a,b) => (b.id || 0) - (a.id || 0));
   if (s === 'asc') list = list.slice().sort((a,b) => (a.price ?? 1e9) - (b.price ?? 1e9));
   if (s === 'desc') list = list.slice().sort((a,b) => (b.price ?? -1) - (a.price ?? -1));
   if (s === 'name') list = list.slice().sort((a,b) => a.name.localeCompare(b.name, 'ru'));
