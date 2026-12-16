@@ -127,16 +127,23 @@ textarea{min-height:76px;resize:vertical}
 .chk label{display:flex;align-items:center;gap:7px;font-size:14px;color:var(--text);margin:0}
 .chk input{width:auto}
 .catlist{display:flex;flex-direction:column;gap:7px}
-.catrow{display:flex;align-items:center;gap:8px;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:7px 9px}
-.catrow .idx{width:20px;flex:0 0 auto;text-align:right;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
-.catrow .cn{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
-.catrow .ct{font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.catrow small{color:var(--muted);font-size:11.5px;font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.catrow .mv{width:38px;height:38px;flex:0 0 auto;border-radius:9px;border:1px solid var(--line);background:var(--card);
+.catrow,.catclone{display:flex;align-items:center;gap:8px;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:7px 9px}
+.catrow .grip,.catclone .grip{flex:0 0 auto;width:28px;height:38px;display:flex;align-items:center;justify-content:center;border-radius:8px;color:var(--muted);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.catrow .grip:hover{color:var(--text);background:var(--card)}
+.catrow .grip svg,.catclone .grip svg{width:14px;height:14px;display:block;fill:currentColor}
+.catrow .idx,.catclone .idx{width:20px;flex:0 0 auto;text-align:right;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+.catrow .cn,.catclone .cn{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.catrow .ct,.catclone .ct{font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.catrow small,.catclone small{color:var(--muted);font-size:11.5px;font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.catrow .mv,.catclone .mv{width:38px;height:38px;flex:0 0 auto;border-radius:9px;border:1px solid var(--line);background:var(--card);
   color:var(--text);font-size:16px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;transition:.15s}
 .catrow .mv:hover:not(:disabled){border-color:var(--accent);color:var(--accent2)}
 .catrow .mv:active:not(:disabled){transform:scale(.94)}
 .catrow .mv:disabled{opacity:.28;cursor:default}
+.catclone{position:fixed;z-index:95;pointer-events:none;border-color:var(--accent);box-shadow:0 18px 40px rgba(0,0,0,.65);overflow:hidden;will-change:transform;user-select:none;-webkit-user-select:none}
+.catclone .mv{opacity:.5;cursor:default}
+.catrow.dragsrc{opacity:.28;border-style:dashed;border-color:var(--accent2)}
+body.catsdragging{cursor:grabbing;user-select:none;-webkit-user-select:none}
 .hide{display:none!important}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;
   background:#1f2430;border:1px solid #3a414d;color:var(--text);padding:12px 18px;border-radius:12px;font-size:14px;
@@ -276,7 +283,7 @@ textarea{min-height:76px;resize:vertical}
   <div class="modal" style="max-width:520px" role="dialog" aria-modal="true" aria-label="Порядок категорий">
     <div class="mhead"><h2>Порядок категорий</h2><button class="x" id="catsx" type="button" aria-label="Закрыть">✕</button></div>
     <div class="mbody">
-      <p class="muted" style="margin-top:0;font-size:13px">Стрелками меняйте порядок — так категории идут в каталоге и в списке фильтра. Например, сначала «Котики», потом «Собачки» и далее.</p>
+      <p class="muted" style="margin-top:0;font-size:13px">Перетаскивайте строки за значок ⠿ слева или меняйте порядок стрелками — так категории идут в каталоге и в списке фильтра. Например, сначала «Котики», потом «Собачки» и далее.</p>
       <div class="catlist" id="catlist"></div>
       <p class="muted hide" id="catsEmpty" style="margin:4px 0">Категорий пока нет — они появятся, когда будут товары.</p>
     </div>
@@ -439,6 +446,29 @@ function releasePhotoUrls(ph){
   }
 }
 
+function thumbPath(name){
+  return name.startsWith('photos/') && !name.startsWith('photos/thumbs/') ? 'photos/thumbs/' + name.slice(7) : '';
+}
+async function uploadThumb(blobOrFile, name){
+  const tp = thumbPath(name);
+  if (!tp) return;
+  try {
+    const bmp = await createImageBitmap(blobOrFile);
+    const scale = Math.min(1, 180 / Math.max(bmp.width, bmp.height));
+    const c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(bmp.width * scale));
+    c.height = Math.max(1, Math.round(bmp.height * scale));
+    const ctx = c.getContext('2d');
+    if ('imageSmoothingQuality' in ctx) ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(bmp, 0, 0, c.width, c.height);
+    if (bmp.close) bmp.close();
+    const b64 = c.toDataURL('image/jpeg', 0.78).split(',')[1];
+    await apiPut(tp, { message: 'Миниатюра фото', content: b64, branch: BRANCH });
+  } catch (_) {
+    // не критично: без миниатюры каталог покажет основное фото
+  }
+}
+
 async function uploadPhoto(file){
   if (DEMO) return URL.createObjectURL(file);
   const bmp = await createImageBitmap(file);
@@ -447,9 +477,11 @@ async function uploadPhoto(file){
   c.width = Math.max(1, Math.round(bmp.width * scale));
   c.height = Math.max(1, Math.round(bmp.height * scale));
   c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+  if (bmp.close) bmp.close();
   const b64 = c.toDataURL('image/jpeg', 0.82).split(',')[1];
   const name = `photos/${Date.now()}-${Math.random().toString(36).slice(2, 6)}.jpg`;
   await apiPut(name, { message: 'Фото товара', content: b64, branch: BRANCH });
+  await uploadThumb(file, name);
   return name;
 }
 
@@ -459,6 +491,7 @@ async function uploadPrepared(blob){
   const b64 = b64bytes(new Uint8Array(await blob.arrayBuffer()));
   const name = `photos/${Date.now()}-${Math.random().toString(36).slice(2, 6)}.jpg`;
   await apiPut(name, { message: 'Фото товара', content: b64, branch: BRANCH });
+  await uploadThumb(blob, name);
   return name;
 }
 
@@ -1038,7 +1071,8 @@ function renderCats(){
   $('catlist').innerHTML = catsDraft.map((c, i) => {
     const a = count(c, false), ar = count(c, true);
     const meta = catCountText(a) + (ar ? ` · в архиве ${ar}` : '');
-    return `<div class="catrow">
+    return `<div class="catrow" data-cat="${esc(c)}">
+      <span class="grip" aria-hidden="true">${gripSvg()}</span>
       <span class="idx">${i + 1}</span>
       <span class="cn"><span class="ct">${esc(c)}</span><small>${meta}</small></span>
       <button type="button" class="mv" data-up="${i}" title="Выше" aria-label="Поднять категорию «${esc(c)}»" ${i === 0 ? 'disabled' : ''}>↑</button>
@@ -1056,13 +1090,18 @@ function openCats(){
   catsov.classList.add('on');
 }
 function closeCats(){
+  if (catsDrag) finishCatsDrag(false);
   catsov.classList.remove('on');
 }
 $('catsbtn').addEventListener('click', openCats);
 $('catsx').addEventListener('click', closeCats);
 $('catsCancel').addEventListener('click', closeCats);
-catsov.addEventListener('click', e => { if (e.target === catsov) closeCats(); });
+catsov.addEventListener('click', e => {
+  if (catsDrag || Date.now() - lastCatsDragAt < 250) return;
+  if (e.target === catsov) closeCats();
+});
 $('catlist').addEventListener('click', e => {
+  if (catsDrag || Date.now() - lastCatsDragAt < 250) return;
   const b = e.target.closest('button[data-up],button[data-down]');
   if (!b || b.disabled) return;
   const up = b.hasAttribute('data-up');
@@ -1076,6 +1115,126 @@ $('catlist').addEventListener('click', e => {
   const other = row && row.querySelector('button.mv:not(:disabled)');
   if (same && !same.disabled) same.focus();
   else if (other) other.focus();
+});
+
+/* --- перетаскивание категорий (мышь — за строку, сенсор — за значок ⠿) --- */
+let catsDrag = null;
+let lastCatsDragAt = 0;
+
+function catRowEls(){ return [...$('catlist').querySelectorAll('.catrow')]; }
+function refreshCatNums(){
+  catRowEls().forEach((el, i) => {
+    const n = el.querySelector('.idx');
+    if (n) n.textContent = i + 1;
+  });
+}
+function autoScrollCats(y){
+  const sc = $('catlist').closest('.mbody');
+  if (!sc || sc.scrollHeight <= sc.clientHeight + 1) return;
+  const r = sc.getBoundingClientRect();
+  const edge = 60, max = 18;
+  let d = 0;
+  if (y < r.top + edge) d = -Math.min(max, Math.ceil((r.top + edge - y) / 3));
+  else if (y > r.bottom - edge) d = Math.min(max, Math.ceil((y - (r.bottom - edge)) / 3));
+  if (d) sc.scrollTop += d;
+}
+function catsDragUpdate(){
+  const d = catsDrag;
+  if (!d || !d.active) return;
+  const y = d.y;
+  autoScrollCats(y);
+  if (d.clone) d.clone.style.top = (y - d.offsetY) + 'px';
+  const others = catRowEls().filter(el => el.dataset.cat !== d.name);
+  let idx = 0;
+  for (const el of others) {
+    const r = el.getBoundingClientRect();
+    if (y > r.top + r.height / 2) idx++;
+  }
+  const cur = catRowEls().indexOf(d.row);
+  if (cur >= 0 && idx !== cur) {
+    if (idx < others.length) others[idx].before(d.row);
+    else $('catlist').appendChild(d.row);
+    refreshCatNums();
+    catsDraft = catRowEls().map(el => el.dataset.cat);
+  }
+}
+function catsDragFrame(){
+  const d = catsDrag;
+  if (!d || !d.active) return;
+  catsDragUpdate();
+  d.raf = requestAnimationFrame(catsDragFrame);
+}
+function startCatsDrag(e, row){
+  const rect = row.getBoundingClientRect();
+  catsDrag = {
+    name: row.dataset.cat, row, pointerId: e.pointerId,
+    startX: e.clientX, startY: e.clientY, y: e.clientY,
+    offsetY: e.clientY - rect.top, left: rect.left, width: rect.width, height: rect.height,
+    active: false, clone: null, raf: 0, origOrder: catsDraft.slice()
+  };
+  try { row.setPointerCapture(e.pointerId); } catch (_) {}
+  window.addEventListener('pointermove', onCatsDragMove, { passive: false });
+  window.addEventListener('pointerup', onCatsDragEnd);
+  window.addEventListener('pointercancel', onCatsDragCancel);
+}
+function onCatsDragMove(e){
+  const d = catsDrag;
+  if (!d || e.pointerId !== d.pointerId) return;
+  d.y = e.clientY;
+  if (!d.active) {
+    if (Math.hypot(e.clientX - d.startX, e.clientY - d.startY) < 6) return;
+    d.active = true;
+    lastCatsDragAt = Date.now();
+    d.row.classList.add('dragsrc');
+    const clone = d.row.cloneNode(true);
+    clone.className = 'catclone';
+    clone.style.width = d.width + 'px';
+    clone.style.height = d.height + 'px';
+    clone.style.left = d.left + 'px';
+    clone.style.top = (d.y - d.offsetY) + 'px';
+    clone.removeAttribute('data-cat');
+    clone.querySelectorAll('button').forEach(b => { b.disabled = true; b.tabIndex = -1; });
+    document.body.appendChild(clone);
+    d.clone = clone;
+    document.body.classList.add('catsdragging');
+    catsDragUpdate();
+    d.raf = requestAnimationFrame(catsDragFrame);
+  }
+  e.preventDefault();
+}
+function finishCatsDrag(commit){
+  const d = catsDrag;
+  if (!d) return;
+  catsDrag = null;
+  if (d.raf) cancelAnimationFrame(d.raf);
+  window.removeEventListener('pointermove', onCatsDragMove);
+  window.removeEventListener('pointerup', onCatsDragEnd);
+  window.removeEventListener('pointercancel', onCatsDragCancel);
+  try { d.row.releasePointerCapture(d.pointerId); } catch (_) {}
+  if (d.clone) d.clone.remove();
+  document.body.classList.remove('catsdragging');
+  if (d.active) lastCatsDragAt = Date.now();
+  if (!commit) catsDraft = d.origOrder;
+  renderCats();
+}
+function onCatsDragEnd(e){
+  if (!catsDrag || e.pointerId !== catsDrag.pointerId) return;
+  finishCatsDrag(true);
+}
+function onCatsDragCancel(e){
+  if (!catsDrag || e.pointerId !== catsDrag.pointerId) return;
+  finishCatsDrag(false);
+}
+$('catlist').addEventListener('pointerdown', e => {
+  if (e.pointerType === 'mouse' && e.button !== 0) return;
+  if (e.target.closest('button')) return;
+  const row = e.target.closest('.catrow');
+  if (!row || catsDrag || catsDraft.length < 2) return;
+  const onGrip = !!e.target.closest('.grip');
+  if (e.pointerType !== 'mouse' && !onGrip) return; // на сенсоре тянем за значок, остальное — прокрутка списка
+  e.preventDefault();
+  lastCatsDragAt = Date.now();
+  startCatsDrag(e, row);
 });
 $('catsSave').addEventListener('click', async () => {
   if (!catsDraft.length) return;
