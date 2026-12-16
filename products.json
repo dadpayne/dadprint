@@ -564,5 +564,26 @@
   "badges": [],
   "from": false,
   "archived": true
+ },
+ {
+  "id": 35,
+  "name": "Коза с капустой",
+  "cat": "Козы",
+  "price": 10,
+  "variants": [
+   "10 BYN"
+  ],
+  "desc": "",
+  "video": "",
+  "link": "",
+  "img": "photos/1797417498621-a5yc.jpg",
+  "images": [
+   "photos/1797417498621-a5yc.jpg"
+  ],
+  "badges": [
+   "брелок",
+   "благотворительность"
+  ],
+  "from": false
  }
 ]
