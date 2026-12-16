@@ -11,15 +11,15 @@
  "months": [
   {
    "m": "2026-12",
-   "items": 1,
-   "amount": 1,
+   "items": 4,
+   "amount": 4,
    "paid": false,
    "paidDate": ""
   }
  ],
  "totals": {
-  "items": 1,
-  "amount": 1,
+  "items": 4,
+  "amount": 4,
   "paid": 0
  }
 }
