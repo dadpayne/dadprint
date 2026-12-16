@@ -650,5 +650,27 @@
    "благотворительность"
   ],
   "from": false
+ },
+ {
+  "id": 39,
+  "name": "Лиса",
+  "cat": "Лисы",
+  "price": 9,
+  "variants": [
+   "9 BYN"
+  ],
+  "desc": "",
+  "video": "",
+  "link": "",
+  "img": "photos/1797419809370-6bpt.jpg",
+  "images": [
+   "photos/1797419809370-6bpt.jpg",
+   "photos/1797419811236-mh6n.jpg"
+  ],
+  "badges": [
+   "брелок",
+   "благотворительность"
+  ],
+  "from": false
  }
 ]
