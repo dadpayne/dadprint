@@ -126,6 +126,17 @@ textarea{min-height:76px;resize:vertical}
 .chk{display:flex;gap:16px;flex-wrap:wrap}
 .chk label{display:flex;align-items:center;gap:7px;font-size:14px;color:var(--text);margin:0}
 .chk input{width:auto}
+.catlist{display:flex;flex-direction:column;gap:7px}
+.catrow{display:flex;align-items:center;gap:8px;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:7px 9px}
+.catrow .idx{width:20px;flex:0 0 auto;text-align:right;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+.catrow .cn{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.catrow .ct{font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.catrow small{color:var(--muted);font-size:11.5px;font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.catrow .mv{width:38px;height:38px;flex:0 0 auto;border-radius:9px;border:1px solid var(--line);background:var(--card);
+  color:var(--text);font-size:16px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;transition:.15s}
+.catrow .mv:hover:not(:disabled){border-color:var(--accent);color:var(--accent2)}
+.catrow .mv:active:not(:disabled){transform:scale(.94)}
+.catrow .mv:disabled{opacity:.28;cursor:default}
 .hide{display:none!important}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;
   background:#1f2430;border:1px solid #3a414d;color:var(--text);padding:12px 18px;border-radius:12px;font-size:14px;
@@ -147,6 +158,7 @@ textarea{min-height:76px;resize:vertical}
       <a class="btn" href="sales.html">Продажи</a>
       <a class="btn" href="admin-works.html">Работы</a>
       <a class="btn" href="./" target="_blank" rel="noopener">Сайт</a>
+      <button class="btn hide" id="catsbtn" type="button">Категории</button>
       <button class="btn hide" id="copykey">Ключ</button>
       <button class="btn hide" id="logout">Выйти</button>
     </div>
@@ -260,6 +272,22 @@ textarea{min-height:76px;resize:vertical}
   </div>
 </div>
 
+<div class="ov" id="catsov">
+  <div class="modal" style="max-width:520px" role="dialog" aria-modal="true" aria-label="Порядок категорий">
+    <div class="mhead"><h2>Порядок категорий</h2><button class="x" id="catsx" type="button" aria-label="Закрыть">✕</button></div>
+    <div class="mbody">
+      <p class="muted" style="margin-top:0;font-size:13px">Стрелками меняйте порядок — так категории идут в каталоге и в списке фильтра. Например, сначала «Котики», потом «Собачки» и далее.</p>
+      <div class="catlist" id="catlist"></div>
+      <p class="muted hide" id="catsEmpty" style="margin:4px 0">Категорий пока нет — они появятся, когда будут товары.</p>
+    </div>
+    <div class="mfoot">
+      <div class="grow"></div>
+      <button class="btn" id="catsCancel" type="button">Отмена</button>
+      <button class="btn primary" id="catsSave" type="button">Сохранить</button>
+    </div>
+  </div>
+</div>
+
 <div class="ov" id="keyov">
   <div class="modal" style="max-width:520px">
     <div class="mhead"><h2>Ключ доступа</h2><button class="x" id="kx">✕</button></div>
@@ -291,6 +319,9 @@ const DEMO = new URLSearchParams(location.search).has('demo');
 let token = '';
 let sha = null;
 let products = [];
+let catSha = null;
+let catOrder = [];
+let catsDraft = [];
 let editIndex = -1;
 let photos = [];
 const editorUrls = new Set();
@@ -302,7 +333,7 @@ let cropGesture = null;
 const MAX_PHOTOS = 6, MAX_ZOOM = 3;
 
 const $ = id => document.getElementById(id);
-const list = $('list'), ov = $('ov'), cropov = $('cropov'), cropStage = $('cropStage'), cropImg = $('cropImg');
+const list = $('list'), ov = $('ov'), cropov = $('cropov'), cropStage = $('cropStage'), cropImg = $('cropImg'), catsov = $('catsov');
 
 function esc(s){ return String(s??'').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 function toast(msg, bad){
@@ -344,15 +375,35 @@ async function apiPut(path, body){
   return j;
 }
 
+async function loadCatOrder(){
+  catOrder = []; catSha = null;
+  try {
+    if (DEMO) {
+      const r = await fetch('categories.json?t=' + Date.now(), { cache: 'no-store' });
+      if (!r.ok) return;
+      const a = await r.json();
+      if (Array.isArray(a)) catOrder = a.filter(x => typeof x === 'string');
+      return;
+    }
+    const j = await apiGet(`categories.json?ref=${BRANCH}&t=${Date.now()}`);
+    const a = JSON.parse(fromB64utf8(j.content));
+    if (Array.isArray(a)) catOrder = a.filter(x => typeof x === 'string');
+    catSha = j.sha;
+  } catch (e) {
+    catOrder = []; catSha = null;
+  }
+}
+
 async function load(){
   if (DEMO) {
     const r = await fetch('products.json?t=' + Date.now(), { cache: 'no-store' });
     products = await r.json();
-    return;
+  } else {
+    const j = await apiGet(`products.json?ref=${BRANCH}&t=${Date.now()}`);
+    sha = j.sha;
+    products = JSON.parse(fromB64utf8(j.content));
   }
-  const j = await apiGet(`products.json?ref=${BRANCH}&t=${Date.now()}`);
-  sha = j.sha;
-  products = JSON.parse(fromB64utf8(j.content));
+  await loadCatOrder();
 }
 
 async function saveAll(message){
@@ -975,6 +1026,95 @@ if (window.ResizeObserver) new ResizeObserver(() => {
   if (cropState && cropState.ready) layoutCrop();
 }).observe(cropStage);
 
+/* ---------- порядок категорий ---------- */
+function catCountText(n){
+  const d = n % 10, h = n % 100;
+  const w = d === 1 && h !== 11 ? 'товар'
+    : (d >= 2 && d <= 4 && !(h >= 12 && h <= 14)) ? 'товара' : 'товаров';
+  return n + ' ' + w;
+}
+function renderCats(){
+  const count = (c, arch) => products.filter(p => p.cat === c && (arch ? !!p.archived : !p.archived)).length;
+  $('catlist').innerHTML = catsDraft.map((c, i) => {
+    const a = count(c, false), ar = count(c, true);
+    const meta = catCountText(a) + (ar ? ` · в архиве ${ar}` : '');
+    return `<div class="catrow">
+      <span class="idx">${i + 1}</span>
+      <span class="cn"><span class="ct">${esc(c)}</span><small>${meta}</small></span>
+      <button type="button" class="mv" data-up="${i}" title="Выше" aria-label="Поднять категорию «${esc(c)}»" ${i === 0 ? 'disabled' : ''}>↑</button>
+      <button type="button" class="mv" data-down="${i}" title="Ниже" aria-label="Опустить категорию «${esc(c)}»" ${i === catsDraft.length - 1 ? 'disabled' : ''}>↓</button>
+    </div>`;
+  }).join('');
+  $('catsEmpty').classList.toggle('hide', catsDraft.length > 0);
+  $('catsSave').disabled = catsDraft.length === 0;
+}
+function openCats(){
+  const present = [...new Set(products.map(p => p.cat).filter(Boolean))];
+  catsDraft = catOrder.filter(c => present.includes(c));
+  present.forEach(c => { if (!catsDraft.includes(c)) catsDraft.push(c); });
+  renderCats();
+  catsov.classList.add('on');
+}
+function closeCats(){
+  catsov.classList.remove('on');
+}
+$('catsbtn').addEventListener('click', openCats);
+$('catsx').addEventListener('click', closeCats);
+$('catsCancel').addEventListener('click', closeCats);
+catsov.addEventListener('click', e => { if (e.target === catsov) closeCats(); });
+$('catlist').addEventListener('click', e => {
+  const b = e.target.closest('button[data-up],button[data-down]');
+  if (!b || b.disabled) return;
+  const up = b.hasAttribute('data-up');
+  const i = +(up ? b.dataset.up : b.dataset.down);
+  const j = up ? i - 1 : i + 1;
+  if (j < 0 || j >= catsDraft.length) return;
+  [catsDraft[i], catsDraft[j]] = [catsDraft[j], catsDraft[i]];
+  renderCats();
+  const row = $('catlist').querySelectorAll('.catrow')[j];
+  const same = row && row.querySelector(`button[data-${up ? 'up' : 'down'}]`);
+  const other = row && row.querySelector('button.mv:not(:disabled)');
+  if (same && !same.disabled) same.focus();
+  else if (other) other.focus();
+});
+$('catsSave').addEventListener('click', async () => {
+  if (!catsDraft.length) return;
+  const btn = $('catsSave');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spin"></span> Сохраняем…';
+  try {
+    if (!DEMO) {
+      const saveBody = () => {
+        const body = {
+          message: 'Порядок категорий',
+          content: b64utf8(JSON.stringify(catsDraft, null, 1)),
+          branch: BRANCH
+        };
+        if (catSha) body.sha = catSha;
+        return apiPut('categories.json', body);
+      };
+      let res;
+      try {
+        res = await saveBody();
+      } catch (err) {
+        // файл уже создан или изменён с другого устройства — берём актуальный sha и пробуем ещё раз
+        const j = await apiGet(`categories.json?ref=${BRANCH}&t=${Date.now()}`);
+        catSha = j.sha;
+        res = await saveBody();
+      }
+      catSha = res.content.sha;
+    }
+    catOrder = catsDraft.slice();
+    closeCats();
+    toast(DEMO ? 'Демо: порядок изменён только на экране' : 'Порядок категорий сохранён. Сайт обновится через ~1 минуту');
+  } catch (err) {
+    toast('Не удалось сохранить: ' + err.message, true);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Сохранить';
+  }
+});
+
 $('save').addEventListener('click', async () => {
   const name = $('f-name').value.trim();
   const cat = $('f-cat').value.trim();
@@ -1045,6 +1185,7 @@ ov.addEventListener('click', e => { if (e.target === ov) closeEditor(); });
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
   if (cropov.classList.contains('on')) { closeCrop(); return; }
+  if (catsov.classList.contains('on')) { closeCats(); return; }
   if (ov.classList.contains('on')) closeEditor();
 });
 
@@ -1062,6 +1203,7 @@ async function connect(t){
     else localStorage.removeItem(LS);
     $('setup').classList.add('hide');
     $('app').classList.remove('hide');
+    $('catsbtn').classList.remove('hide');
     $('logout').classList.remove('hide');
     $('copykey').classList.remove('hide');
     renderList();
@@ -1115,6 +1257,7 @@ $('kcopy').addEventListener('click', async () => {
   if (DEMO) {
     $('setup').classList.add('hide');
     $('app').classList.remove('hide');
+    $('catsbtn').classList.remove('hide');
     load().then(() => { renderList(); $('logout').classList.add('hide'); toast('Демо-режим: изменения не сохраняются'); })
           .catch(e => toast(e.message, true));
     return;

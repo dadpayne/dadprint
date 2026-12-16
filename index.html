@@ -325,7 +325,7 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13.5px; line-height:1.5
   <div class="toolbar">
     <div class="count" id="count"></div>
     <select id="sort">
-      <option value="def">Сначала из каталога</option>
+      <option value="def">По категориям</option>
       <option value="asc">Цена: по возрастанию</option>
       <option value="desc">Цена: по убыванию</option>
       <option value="name">По названию</option>
@@ -526,6 +526,25 @@ function charityAmount(price){
 let activeCat = 'Все';
 
 let cats = [];
+let catOrder = [];
+
+function catRank(c){
+  const i = catOrder.indexOf(c);
+  if (i >= 0) return i;
+  const j = cats.indexOf(c);
+  return 1000 + (j >= 0 ? j : 999);
+}
+function orderedCats(list){
+  const seen = [], first = new Map();
+  list.forEach((p, i) => {
+    if (p.cat && !first.has(p.cat)) { first.set(p.cat, i); seen.push(p.cat); }
+  });
+  const rank = c => {
+    const i = catOrder.indexOf(c);
+    return i >= 0 ? i : 1000 + first.get(c);
+  };
+  return seen.sort((a, b) => rank(a) - rank(b));
+}
 
 function priceLabel(p){
   if (p.price == null) return 'цена по запросу';
@@ -557,6 +576,11 @@ function filtered(){
     return hay.includes(term);
   });
   const s = sort.value;
+  if (s === 'def') {
+    list = list.map((p, i) => ({ p, i }))
+      .sort((a, b) => catRank(a.p.cat) - catRank(b.p.cat) || a.i - b.i)
+      .map(x => x.p);
+  }
   if (s === 'asc') list = list.slice().sort((a,b) => (a.price ?? 1e9) - (b.price ?? 1e9));
   if (s === 'desc') list = list.slice().sort((a,b) => (b.price ?? -1) - (a.price ?? -1));
   if (s === 'name') list = list.slice().sort((a,b) => a.name.localeCompare(b.name, 'ru'));
@@ -663,13 +687,22 @@ async function boot(){
     })
     .catch(() => {});
   try {
-    const r = await fetch('products.json', { cache: 'no-store' });
+    const [r, cr] = await Promise.all([
+      fetch('products.json', { cache: 'no-store' }),
+      fetch('categories.json', { cache: 'no-store' }).catch(() => null)
+    ]);
+    if (cr && cr.ok) {
+      try {
+        const co = await cr.json();
+        if (Array.isArray(co)) catOrder = co.filter(x => typeof x === 'string');
+      } catch (_) {}
+    }
     if (!r.ok) throw new Error('HTTP ' + r.status);
     PRODUCTS = (await r.json()).filter(p => !p.archived).map(p => ({
       ...p,
       images: p.images && p.images.length ? p.images : (p.img ? [p.img] : [])
     }));
-    cats = [...new Set(PRODUCTS.map(p => p.cat))];
+    cats = orderedCats(PRODUCTS);
     renderChips();
     render();
 
