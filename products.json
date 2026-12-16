@@ -607,5 +607,27 @@
    "благотворительность"
   ],
   "from": false
+ },
+ {
+  "id": 37,
+  "name": "Барашек",
+  "cat": "Овечки/Бараны",
+  "price": 17,
+  "variants": [
+   "17 BYN"
+  ],
+  "desc": "",
+  "video": "",
+  "link": "",
+  "img": "photos/1797418229388-4iq0.jpg",
+  "images": [
+   "photos/1797418229388-4iq0.jpg",
+   "photos/1797418231317-zzn7.jpg",
+   "photos/1797418232811-z9z2.jpg"
+  ],
+  "badges": [
+   "благотворительность"
+  ],
+  "from": false
  }
 ]
