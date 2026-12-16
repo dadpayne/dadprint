@@ -629,5 +629,26 @@
    "благотворительность"
   ],
   "from": false
+ },
+ {
+  "id": 38,
+  "name": "Девон-рекс",
+  "cat": "Котики",
+  "price": 19,
+  "variants": [
+   "19 BYN"
+  ],
+  "desc": "",
+  "video": "",
+  "link": "",
+  "img": "photos/1797419148174-js83.jpg",
+  "images": [
+   "photos/1797419148174-js83.jpg",
+   "photos/1797419152078-4ia9.jpg"
+  ],
+  "badges": [
+   "благотворительность"
+  ],
+  "from": false
  }
 ]
