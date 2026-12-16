@@ -403,6 +403,9 @@
   "video": "",
   "link": "",
   "img": "p24.jpg",
+  "images": [
+   "p24.jpg"
+  ],
   "badges": [],
   "from": false
  },
