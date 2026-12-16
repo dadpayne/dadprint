@@ -496,6 +496,9 @@
   "video": "",
   "link": "",
   "img": "p30.jpg",
+  "images": [
+   "p30.jpg"
+  ],
   "badges": [
    "магнит"
   ],
