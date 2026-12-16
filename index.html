@@ -84,8 +84,12 @@ select{appearance:none; background:var(--card) url("data:image/svg+xml;utf8,<svg
 .card .ph > .badges .badge.charity{background:rgba(15,17,21,.84); border-color:rgba(108,201,165,.55); pointer-events:auto}
 .card .thumbs{display:flex; gap:4px; padding:6px 8px; background:#0e1116; border-top:1px solid var(--line)}
 .card .thumbs .th{flex:1 1 0; min-width:0; max-width:40px; aspect-ratio:1/1; padding:0; border-radius:7px; overflow:hidden; border:1px solid var(--line); background:#0b0d10; cursor:pointer; transition:border-color .15s, transform .15s}
-.card .thumbs .th img{width:100%; height:100%; object-fit:cover; display:block}
+.card .thumbs .th img{width:100%; height:100%; object-fit:cover; display:block; opacity:.72; transition:opacity .15s}
 .card .thumbs .th:hover{border-color:var(--accent); transform:translateY(-1px)}
+.card .thumbs .th:hover img{opacity:1}
+.card .thumbs .th.on{border-color:var(--accent); box-shadow:0 0 0 1px var(--accent); cursor:default}
+.card .thumbs .th.on:hover{transform:none}
+.card .thumbs .th.on img{opacity:1}
 .card .thumbs .th:focus-visible{outline:2px solid var(--accent); outline-offset:1px}
 .card .cat{font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.08em}
 .card .nm{font-size:14px; line-height:1.3; font-weight:600; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
@@ -611,8 +615,11 @@ function badgeHtml(p){
 function thumbsHtml(p, cur){
   const imgs = p.images || [];
   if (imgs.length < 2) return '';
-  return `<div class="thumbs">${imgs.map((im, i) => i === cur ? '' :
-    `<button type="button" class="th" data-i="${i}" title="Показать фото ${i + 1}" aria-label="Показать фото ${i + 1}"><img loading="lazy" decoding="async" src="${esc(thumbUrl(im))}" data-full="${esc(im)}" alt=""></button>`).join('')}</div>`;
+  return `<div class="thumbs">${imgs.map((im, i) => {
+    const on = i === cur;
+    const label = on ? 'Текущее фото' : `Показать фото ${i + 1}`;
+    return `<button type="button" class="th${on ? ' on' : ''}" data-i="${i}"${on ? ' aria-current="true"' : ''} title="${label}" aria-label="${label}"><img loading="lazy" decoding="async" src="${esc(thumbUrl(im))}" data-full="${esc(im)}" alt=""></button>`;
+  }).join('')}</div>`;
 }
 function showCardPhoto(card, idx){
   const p = PRODUCTS.find(x => x.id === +card.dataset.id);
