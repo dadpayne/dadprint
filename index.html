@@ -52,8 +52,11 @@ header{position:sticky; top:0; z-index:40; background:rgba(15,17,21,.82); backdr
   font-size:13px; cursor:pointer; transition:.15s; white-space:nowrap; font-family:inherit}
 .chip:hover{border-color:#3a414d}
 .chip.active{background:var(--accent); border-color:var(--accent); color:#14161a; font-weight:700}
-.chip.charity::before{content:'♥ '; color:#6cc9a5}
-.chip.charity.active::before{color:#14161a}
+.chip.charity{background:rgba(19,26,23,.82); border-color:rgba(108,201,165,.42); color:#d7ded9}
+.chip.charity::before{content:'♥'; color:#6cc9a5; margin-right:5px; font-weight:700}
+.chip.charity:hover{border-color:rgba(108,201,165,.78)}
+.chip.charity.active{background:#6cc9a5; border-color:#6cc9a5; color:#10161a; font-weight:700}
+.chip.charity.active::before{color:#10161a}
 .chip .n{opacity:.55; margin-left:4px; font-size:12px}
 
 .toolbar{display:flex; align-items:center; gap:12px; flex-wrap:wrap; padding:2px 0 16px; color:var(--muted); font-size:13px}
@@ -579,12 +582,17 @@ function priceLabel(p){
 }
 function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 
+const CHARITY_FILTER = '__charity';
+function isCharityProduct(p){ return (p.badges || []).includes('благотворительность'); }
 function renderChips(){
-  const all = [{c:'Все', n:PRODUCTS.length}].concat(cats.map(c => ({c, n:PRODUCTS.filter(p => p.cat === c).length})));
+  const all = [{c:'Все', label:'Все', n:PRODUCTS.length}]
+    .concat([{c:CHARITY_FILTER, label:'Благотворительность', n:PRODUCTS.filter(isCharityProduct).length}])
+    .concat(cats.map(c => ({c, label:c, n:PRODUCTS.filter(p => p.cat === c).length})));
   chips.innerHTML = all.map(x => {
-    const cls = ['chip', x.c === activeCat ? 'active' : '', x.c === 'Благотворительность' ? 'charity' : ''].filter(Boolean).join(' ');
-    const tip = x.c === 'Благотворительность' ? ` title="${charityTip()}"` : '';
-    return `<button class="${cls}" data-c="${esc(x.c)}"${tip}>${esc(x.c)}<span class="n">${x.n}</span></button>`;
+    const isCh = x.c === CHARITY_FILTER;
+    const cls = ['chip', x.c === activeCat ? 'active' : '', isCh ? 'charity' : ''].filter(Boolean).join(' ');
+    const tip = isCh ? ` title="${charityTip()}"` : '';
+    return `<button type="button" class="${cls}" data-c="${esc(x.c)}"${tip}${x.c === activeCat ? ' aria-pressed="true"' : ''}>${esc(x.label)}<span class="n">${x.n}</span></button>`;
   }).join('');
 }
 chips.addEventListener('click', e => {
@@ -597,7 +605,9 @@ chips.addEventListener('click', e => {
 function filtered(){
   const term = q.value.trim().toLowerCase().replace(/ё/g,'е');
   let list = PRODUCTS.filter(p => {
-    if (activeCat !== 'Все' && p.cat !== activeCat) return false;
+    if (activeCat === CHARITY_FILTER) {
+      if (!isCharityProduct(p)) return false;
+    } else if (activeCat !== 'Все' && p.cat !== activeCat) return false;
     if (!term) return true;
     const hay = (p.name + ' ' + p.cat + ' ' + p.desc + ' ' + p.variants.join(' ') + ' ' + (p.badges || []).join(' ')).toLowerCase().replace(/ё/g,'е');
     return hay.includes(term);
