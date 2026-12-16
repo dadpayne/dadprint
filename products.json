@@ -252,6 +252,9 @@
   "video": "",
   "link": "",
   "img": "p14.jpg",
+  "images": [
+   "p14.jpg"
+  ],
   "badges": [],
   "from": false
  },
