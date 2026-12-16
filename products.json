@@ -207,6 +207,9 @@
   "video": "",
   "link": "",
   "img": "p11.jpg",
+  "images": [
+   "p11.jpg"
+  ],
   "badges": [],
   "from": false
  },
