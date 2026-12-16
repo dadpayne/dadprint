@@ -127,6 +127,9 @@
   "video": "",
   "link": "",
   "img": "p07.jpg",
+  "images": [
+   "p07.jpg"
+  ],
   "badges": [],
   "from": false
  },
