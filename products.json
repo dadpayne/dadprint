@@ -225,6 +225,9 @@
   "video": "",
   "link": "",
   "img": "p12.jpg",
+  "images": [
+   "p12.jpg"
+  ],
   "badges": [],
   "from": false
  },
