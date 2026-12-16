@@ -672,5 +672,26 @@
    "благотворительность"
   ],
   "from": false
+ },
+ {
+  "id": 40,
+  "name": "Хаски",
+  "cat": "Собачки",
+  "price": 24,
+  "variants": [
+   "24 BYN"
+  ],
+  "desc": "",
+  "video": "",
+  "link": "",
+  "img": "photos/1797420382908-l303.jpg",
+  "images": [
+   "photos/1797420382908-l303.jpg",
+   "photos/1797420384826-uxwd.jpg"
+  ],
+  "badges": [
+   "благотворительность"
+  ],
+  "from": false
  }
 ]
