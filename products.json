@@ -586,5 +586,26 @@
    "благотворительность"
   ],
   "from": false
+ },
+ {
+  "id": 36,
+  "name": "Овечка",
+  "cat": "Овечки/Бараны",
+  "price": 17,
+  "variants": [
+   "17 BYN"
+  ],
+  "desc": "",
+  "video": "",
+  "link": "",
+  "img": "photos/1797418046153-dxxx.jpg",
+  "images": [
+   "photos/1797418046153-dxxx.jpg",
+   "photos/1797418047862-58wy.jpg"
+  ],
+  "badges": [
+   "благотворительность"
+  ],
+  "from": false
  }
 ]
