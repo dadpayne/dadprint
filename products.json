@@ -475,12 +475,16 @@
   "cat": "Брелочки",
   "price": 15,
   "variants": [
-   "15 BYN Цена за пару: 25 BYN"
+   "15 BYN",
+   "Цена за пару — 25 BYN"
   ],
   "desc": "",
   "video": "",
   "link": "",
   "img": "p29.jpg",
+  "images": [
+   "p29.jpg"
+  ],
   "badges": [],
   "from": true
  },
