@@ -109,7 +109,7 @@ footer .adm:hover{color:var(--accent2)}
   align-items:center; justify-content:center; padding:20px}
 .ov.on{display:flex}
 .modal{background:var(--card); border:1px solid var(--line); border-radius:20px; width:min(920px,100%); max-height:92vh; overflow:auto;
-  display:grid; grid-template-columns:1.05fr 1fr; animation:pop .18s ease-out}
+  display:grid; grid-template-columns:1fr 1.05fr; animation:pop .18s ease-out}
 @keyframes pop{from{transform:scale(.97); opacity:0}to{transform:scale(1); opacity:1}}
 .modal .mimg{background:#0b0d10; min-height:280px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; padding:10px; min-width:0}
 .modal .mimg > img{width:100%; flex:1 1 auto; min-height:0; object-fit:contain; max-height:78vh}
@@ -127,8 +127,8 @@ footer .adm:hover{color:var(--accent2)}
 .modal .mbadges .badge{font-size:12px; padding:5px 10px}
 .modal .price{font-size:20px; font-weight:800; color:var(--accent2)}
 .vlist{display:flex; flex-direction:column; gap:6px}
-.vrow{display:flex; justify-content:space-between; gap:16px; background:var(--card2); border:1px solid var(--line);
-  border-radius:10px; padding:9px 12px; font-size:13.5px}
+.vrow{display:flex; justify-content:space-between; gap:10px; background:var(--card2); border:1px solid var(--line);
+  border-radius:10px; padding:9px 10px; font-size:13.5px}
 .vrow span{color:var(--muted)}
 .vrow b{white-space:nowrap; color:var(--accent2)}
 .modal .ds{color:#c6ccd6; font-size:14px; line-height:1.55}
@@ -231,6 +231,24 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13.5px; line-height:1.5
   .works{grid-template-columns:1fr 1fr}
   .steps{grid-template-columns:1fr 1fr}
 }
+@media (max-width:900px){
+  .modal{grid-template-columns:1fr; width:100%}
+  .modal .mimg{max-height:none; padding:6px 6px 0}
+  .modal .mimg > img{max-height:38vh}
+  .mthumb{width:52px; height:52px}
+  .modal .info{padding:18px 16px}
+  .modal h2{font-size:19px}
+}
+@media (max-width:420px){
+  .vrow{font-size:12.5px; padding:8px 9px; gap:8px}
+}
+@media (max-width:380px){
+  .modal .info{padding:14px 8px}
+  .vrow{font-size:12px; padding:6px 8px; gap:6px}
+}
+@media (max-width:330px){
+  .vrow{font-size:10.5px; gap:4px; padding:6px 5px}
+}
 @media (max-width:760px){
   .wrap{padding:0 14px}
   .brand img{width:40px; height:40px}
@@ -262,12 +280,6 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13.5px; line-height:1.5
   .works{grid-template-columns:1fr}
   .cta{padding:20px; margin-bottom:30px}
   .cta h2{font-size:19px}
-  .modal{grid-template-columns:1fr; width:100%}
-  .modal .mimg{max-height:none; padding:6px 6px 0}
-  .modal .mimg > img{max-height:38vh}
-  .mthumb{width:52px; height:52px}
-  .modal .info{padding:18px}
-  .modal h2{font-size:19px}
   .ov{padding:0; align-items:flex-end}
   .modal{border-radius:20px 20px 0 0; max-height:94vh}
 }
@@ -672,15 +684,15 @@ grid.addEventListener('error', e => {
 
 function variantParts(list){
   const text = list.join(' ').replace(/\s+/g, ' ').trim();
-  const re = /(\d+(?:[.,]\d+)?)\s*BYN/gi;
+  const re = /(\d+(?:[.,]\d+)?)\s*BYN(?:\s*шт\.?)?/gi;
   const out = [];
   let last = 0, m;
   while ((m = re.exec(text))) {
-    const label = text.slice(last, m.index).replace(/[—\-–:,]+\s*$/, '').trim();
+    const label = text.slice(last, m.index).replace(/[—\-–:,;(]+\s*$/, '').trim();
     out.push({ label, price: m[0].replace(/\s+/g, ' ') });
     last = re.lastIndex;
   }
-  const tail = text.slice(last).replace(/^[\s—\-–,;.]+/, '').trim();
+  const tail = text.slice(last).replace(/^[\s—\-–,;.)]+/, '').trim();
   return { out, tail };
 }
 
