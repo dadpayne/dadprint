@@ -756,5 +756,27 @@
    "благотворительность"
   ],
   "from": false
+ },
+ {
+  "id": 41,
+  "name": "Шпиц",
+  "cat": "Собачки",
+  "price": 10,
+  "variants": [
+   "10 BYN"
+  ],
+  "desc": "Ручная покраска",
+  "video": "",
+  "link": "",
+  "img": "photos/1797504806671-mhfg.jpg",
+  "images": [
+   "photos/1797504806671-mhfg.jpg",
+   "photos/1797504810039-hy0f.jpg",
+   "photos/1797504813174-mudc.jpg"
+  ],
+  "badges": [
+   "благотворительность"
+  ],
+  "from": false
  }
 ]
