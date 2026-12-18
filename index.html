@@ -1144,9 +1144,16 @@ const LOAD_STEP = 12;
 const loadMoreBtn = document.getElementById('loadMore');
 const loadMoreWrap = document.getElementById('loadMoreWrap');
 
+function getList(){
+  let list = filtered();
+  if (priceMinVal != null) list = list.filter(p => p.price != null && p.price >= priceMinVal);
+  if (priceMaxVal != null) list = list.filter(p => p.price != null && p.price <= priceMaxVal);
+  return list;
+}
+
 function showLoadMore(){
   if (!loadMoreWrap) return;
-  const list = filtered();
+  const list = getList();
   loadMoreOffset = Math.min(LOAD_STEP, list.length);
   loadMoreWrap.style.display = list.length > LOAD_STEP ? 'block' : 'none';
   renderPage(list.slice(0, loadMoreOffset));
@@ -1171,7 +1178,7 @@ function renderPage(list){
 
 if (loadMoreBtn) {
   loadMoreBtn.addEventListener('click', () => {
-    const list = filtered();
+    const list = getList();
     const next = Math.min(loadMoreOffset + LOAD_STEP, list.length);
     renderPage(list.slice(0, next));
     loadMoreOffset = next;
@@ -1213,10 +1220,7 @@ async function fillCharityBlock(){
 const _originalRender = render;
 render = function(){
   hideTip();
-  let list = filtered();
-  // фильтр по цене
-  if (priceMinVal != null) list = list.filter(p => p.price != null && p.price >= priceMinVal);
-  if (priceMaxVal != null) list = list.filter(p => p.price != null && p.price <= priceMaxVal);
+  const list = getList();
   count.textContent = `Показано ${list.length} из ${PRODUCTS.length}`;
   empty.style.display = list.length ? 'none' : 'block';
   if (list.length === 0) {
@@ -1229,8 +1233,8 @@ render = function(){
 
 boot();
 fillCharityBlock();
+</script>
 
 <button class="back-to-top" id="backToTop" aria-label="Наверх">↑</button>
-</script>
 </body>
 </html>
