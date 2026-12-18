@@ -791,6 +791,19 @@ function renderNewArrivals(){
         <div class="pr">${priceLabel(p)}</div>
       </div>
     </article>`).join('');
+  ensureNewGridListener();
+}
+
+let newGridListenerAdded = false;
+function ensureNewGridListener(){
+  if (newGridListenerAdded) return;
+  const ng = document.getElementById('newGrid');
+  if (!ng) return;
+  ng.addEventListener('click', e => {
+    const c = e.target.closest('.card');
+    if (c) openCard(+c.dataset.id, +(c.dataset.cur || 0));
+  });
+  newGridListenerAdded = true;
 }
 
 grid.addEventListener('click', e => {
