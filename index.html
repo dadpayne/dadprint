@@ -247,6 +247,13 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13.5px; line-height:1.5
 .engacts{display:flex; flex-wrap:wrap; gap:10px; margin-top:22px}
 .engacts .btn{padding:13px 20px}
 
+.newarrivals{margin:32px 0 48px}
+.newarrivals .eyebrow{margin-bottom:8px}
+.newarrivals h2{font-size:clamp(20px,2.6vw,24px); margin:0 0 16px; letter-spacing:-.015em}
+.newarrivals .grid{gap:16px}
+.newarrivals .go{display:inline-block; margin-top:16px; font-weight:700; color:var(--accent-hover); font-size:14px}
+.newarrivals .go:hover{text-decoration:underline}
+
 @media (max-width:980px){
   .svc{grid-template-columns:1fr}
   .works{grid-template-columns:1fr 1fr}
@@ -345,6 +352,11 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13.5px; line-height:1.5
         <span class="go">Обсудить задачу →</span>
       </span>
     </a>
+  <div class="newarrivals">
+    <div class="eyebrow">Новинки в каталоге</div>
+    <h2>Последние фигурки</h2>
+    <div class="grid" id="newGrid"></div>
+    <a class="go" href="#fig">Весь каталог →</a>
   </div>
 </div>
 
@@ -763,6 +775,24 @@ function render(){
   empty.style.display = list.length ? 'none' : 'block';
 }
 
+function renderNewArrivals(){
+  const latest = PRODUCTS.slice().sort((a,b) => (b.id || 0) - (a.id || 0)).slice(0, 6);
+  const newGrid = document.getElementById('newGrid');
+  if (!newGrid) return;
+  newGrid.innerHTML = latest.map(p => `
+    <article class="card" data-id="${p.id}" data-cur="0">
+      <div class="ph">
+        <img loading="lazy" src="${esc(p.images[0] || p.img || '')}" alt="${esc(p.name)}">
+        ${badgeHtml(p)}
+      </div>
+      <div class="b">
+        <div class="cat">${esc(p.cat)}</div>
+        <div class="nm">${esc(p.name)}</div>
+        <div class="pr">${priceLabel(p)}</div>
+      </div>
+    </article>`).join('');
+}
+
 grid.addEventListener('click', e => {
   const th = e.target.closest('.thumbs .th');
   if (th) {
@@ -883,6 +913,7 @@ async function boot(){
     cats = orderedCats(PRODUCTS);
     renderChips();
     render();
+    renderNewArrivals();
 
     const n = PRODUCTS.length, d = n % 10, h = n % 100;
     const word = d === 1 && h !== 11 ? 'модель'
