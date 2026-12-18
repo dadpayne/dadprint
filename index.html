@@ -1135,6 +1135,7 @@ if (qMain) {
     const q = document.getElementById('q');
     if (q) q.value = term;
     setMode('fig');
+    render();
   });
 }
 
@@ -1221,7 +1222,7 @@ const _originalRender = render;
 render = function(){
   hideTip();
   const list = getList();
-  count.textContent = `Показано ${list.length} из ${PRODUCTS.length}`;
+  count.textContent = `Найдено ${list.length} из ${PRODUCTS.length}`;
   empty.style.display = list.length ? 'none' : 'block';
   if (list.length === 0) {
     grid.innerHTML = '';
