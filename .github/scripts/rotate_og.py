@@ -81,6 +81,9 @@ def load_visible_photos(root):
     for p in data:
         if not isinstance(p, dict):
             continue
+        # The site hides archived products: PRODUCTS = data.filter(p => !p.archived)
+        if p.get('archived'):
+            continue
         imgs = [x.strip() for x in (p.get('images') or []) if isinstance(x, str) and x.strip()]
         primary = imgs[0] if imgs else p.get('img')
         if not isinstance(primary, str) or not primary.strip():
