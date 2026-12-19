@@ -689,6 +689,7 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13.5px; line-height:1.5
   <div class="modal" id="modal" role="dialog" aria-modal="true"></div>
 </div>
 <div class="tip" id="tip" role="tooltip" aria-hidden="true"><span class="tip-h" aria-hidden="true">♥</span><span class="tip-t"></span></div>
+<button type="button" class="back-to-top" id="backToTop" aria-label="Наверх">↑</button>
 
 <script>
 let PRODUCTS = [];
@@ -1223,11 +1224,13 @@ if (loadMoreBtn) {
 
 /* ---------- Кнопка наверх ---------- */
 const backToTop = document.getElementById('backToTop');
-window.addEventListener('scroll', () => {
-  if (window.scrollY > 300) backToTop.classList.add('on');
-  else backToTop.classList.remove('on');
-});
-if (backToTop) backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+if (backToTop) {
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 300) backToTop.classList.add('on');
+    else backToTop.classList.remove('on');
+  });
+  backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+}
 
 /* ---------- Благотворительность на главной ---------- */
 async function fillCharityBlock(){
@@ -1268,7 +1271,5 @@ function render(){
 boot();
 fillCharityBlock();
 </script>
-
-<button class="back-to-top" id="backToTop" aria-label="Наверх">↑</button>
 </body>
 </html>
