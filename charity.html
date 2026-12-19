@@ -3,38 +3,51 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0f1115">
+<meta name="theme-color" content="#0a0a0a">
 <title>DADPRINT — благотворительность и открытый отчёт</title>
 <meta name="description" content="Открытый отчёт DADPRINT: с каждой проданной фигурки часть суммы уходит в МБОО помощи животным «ЗООшанс».">
+<link rel="icon" href="logo.png" type="image/png">
+<link rel="canonical" href="https://dadpayne.github.io/dadprint/charity.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dadpayne.github.io/dadprint/charity.html">
+<meta property="og:title" content="DADPRINT — благотворительность и открытый отчёт">
+<meta property="og:description" content="Открытый отчёт: сколько собрано и переведено в «ЗООшанс» с продаж фигурок DADPRINT.">
+<meta property="og:image" content="https://dadpayne.github.io/dadprint/p01.jpg">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="DADPRINT">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="DADPRINT — благотворительность и открытый отчёт">
+<meta name="twitter:description" content="Сколько собрано и переведено в «ЗООшанс» с продаж фигурок DADPRINT.">
+<meta name="twitter:image" content="https://dadpayne.github.io/dadprint/p01.jpg">
 <style>
 :root{
-  --bg:#0f1115; --card:#191c22; --card2:#20242c; --line:#2a2f39;
-  --text:#e9ecf1; --muted:#98a0ad; --accent:#f08a24; --accent2:#ffb45e; --mint:#6cc9a5;
+  --bg:#0a0a0a; --card:#141414; --card2:#1c1c1c; --line:#2a2a2a;
+  --text:#ffffff; --muted:#8a8a8a; --accent:#f57c00; --accent-hover:#ff9800;
   --radius:16px;
 }
 *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
 body{
-  background:#0f1115 radial-gradient(1000px 560px at 50% -12%, rgba(108,201,165,.09), transparent 62%) fixed;
+  background:var(--bg);
   color:var(--text); font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
 }
-a{color:var(--accent2); text-decoration:none}
+a{color:var(--accent-hover); text-decoration:none}
 img{display:block; max-width:100%}
 .wrap{max-width:860px; margin:0 auto; padding:0 18px}
-header{position:sticky; top:0; z-index:40; background:rgba(15,17,21,.82); backdrop-filter:blur(14px); border-bottom:1px solid var(--line)}
+header{position:sticky; top:0; z-index:40; background:var(--bg); border-bottom:1px solid var(--line)}
 .head{display:flex; align-items:center; gap:14px; padding:14px 0}
 .brand{display:flex; align-items:center; gap:12px; min-width:0; color:var(--text)}
-.brand img{width:46px; height:46px; border-radius:12px; object-fit:cover; background:#0b0d10; box-shadow:0 0 0 1px var(--line)}
+.brand img{width:46px; height:46px; border-radius:12px; object-fit:cover; background:#000; outline:1px solid var(--line); outline-offset:-1px}
 .brand b{display:block; font-size:18px; letter-spacing:.14em; line-height:1.1}
 .brand small{display:block; color:var(--muted); font-size:12px; letter-spacing:.04em}
-.head .tg{margin-left:auto; display:inline-flex; align-items:center; gap:8px; background:var(--accent); color:#14161a; font-weight:700;
-  padding:10px 16px; border-radius:12px; font-size:14px; white-space:nowrap; transition:.15s}
-.head .tg:hover{background:var(--accent2)}
+.head .tg{margin-left:auto; display:inline-flex; align-items:center; gap:8px; background:var(--accent); color:#000; font-weight:700;
+  padding:10px 16px; border-radius:10px; font-size:14px; white-space:nowrap; transition:.15s}
+.head .tg:hover{background:var(--accent-hover)}
 
 .hero{padding:34px 0 8px}
-.eyebrow{display:inline-flex; align-items:center; gap:7px; color:#bfe3d3; font-size:12.5px; border:1px solid rgba(108,201,165,.42);
-  background:rgba(19,26,23,.82); padding:6px 12px; border-radius:999px; margin-bottom:14px}
-.eyebrow::before{content:'♥'; color:var(--mint)}
+.eyebrow{display:inline-flex; align-items:center; gap:7px; color:var(--accent-hover); font-size:12.5px; border:1px solid rgba(245,124,0,.42);
+  background:var(--card); padding:6px 12px; border-radius:999px; margin-bottom:14px}
+.eyebrow::before{content:'♥'; color:var(--accent)}
 .hero h1{font-size:clamp(25px,4vw,37px); margin:0 0 10px; letter-spacing:-.02em}
 .hero p{margin:0; color:var(--muted); max-width:620px; font-size:15.5px}
 .hero p b{color:var(--text)}
@@ -42,12 +55,12 @@ header{position:sticky; top:0; z-index:40; background:rgba(15,17,21,.82); backdr
 .stats{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:24px 0 22px}
 .stat{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:16px 16px 14px}
 .stat b{display:block; font-size:clamp(20px,3.2vw,28px); line-height:1.1; letter-spacing:-.02em}
-.stat.main b{color:var(--mint)}
+.stat.main b{color:var(--accent-hover)}
 .stat span{display:block; color:var(--muted); font-size:12.5px; margin-top:6px}
 
 .org{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:18px 18px 16px; margin:0 0 14px;
   display:grid; grid-template-columns:1fr auto; gap:14px; align-items:center}
-.org h2{margin:0 0 6px; font-size:12.5px; color:var(--mint); font-weight:600; letter-spacing:.04em; text-transform:uppercase}
+.org h2{margin:0 0 6px; font-size:12.5px; color:var(--accent-hover); font-weight:600; letter-spacing:.02em}
 .org .on{font-size:16.5px; font-weight:700; line-height:1.35; max-width:640px}
 .org .od{color:var(--muted); font-size:13.5px; margin-top:7px; max-width:660px}
 .org .btn{white-space:nowrap}
@@ -57,23 +70,23 @@ header{position:sticky; top:0; z-index:40; background:rgba(15,17,21,.82); backdr
 .rhead h2{margin:0; font-size:16px; margin-right:auto}
 .btn{border:1px solid var(--line); background:var(--card2); color:var(--text); padding:9px 13px; border-radius:10px;
   font:inherit; font-size:13.5px; cursor:pointer; transition:.15s; display:inline-flex; align-items:center; gap:7px}
-.btn:hover{border-color:#3a414d}
-.btn.primary{background:var(--accent); border-color:var(--accent); color:#14161a; font-weight:700}
-.btn.primary:hover{background:var(--accent2)}
+.btn:hover{border-color:#3a3a3a}
+.btn.primary{background:var(--accent); border-color:var(--accent); color:#000; font-weight:700}
+.btn.primary:hover{background:var(--accent-hover)}
 .mrow{display:grid; grid-template-columns:1.3fr .9fr .8fr auto; gap:10px; align-items:center; padding:13px 18px; border-bottom:1px solid var(--line)}
 .mrow:last-child{border-bottom:0}
 .mrow .m{font-weight:600; font-size:14.5px}
 .mrow .it{color:var(--muted); font-size:13.5px}
-.mrow .am{font-weight:800; color:var(--mint); font-size:15px; text-align:right; white-space:nowrap}
+.mrow .am{font-weight:800; color:var(--accent-hover); font-size:15px; text-align:right; white-space:nowrap}
 .st{font-size:11.5px; padding:4px 9px; border-radius:999px; border:1px solid var(--line); color:var(--muted); white-space:nowrap; text-align:center}
-.st.paid{color:#bfe3d3; border-color:rgba(108,201,165,.42); background:rgba(19,26,23,.82)}
-.st.wait{color:#d8dde4; background:rgba(240,138,36,.08); border-color:rgba(240,138,36,.35)}
+.st.paid{color:#ffd9b3; border-color:rgba(245,124,0,.45); background:rgba(245,124,0,.12)}
+.st.wait{color:var(--muted); background:var(--card2); border-color:var(--line)}
 .empty{padding:26px 18px; text-align:center; color:var(--muted); font-size:14px}
 
 .note{margin:20px 0 18px; color:var(--muted); font-size:13.5px}
 .cta{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
 .cta .btn{padding:12px 18px; font-size:14.5px}
-.updated{color:#6f7885; font-size:12px; margin-left:auto}
+.updated{color:#6f6f6f; font-size:12px; margin-left:auto}
 
 footer{border-top:1px solid var(--line); margin-top:44px; padding:24px 0 38px; color:var(--muted); font-size:13px}
 footer .f{display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap}
@@ -151,7 +164,7 @@ footer .f{display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap}
   </div>
 </footer>
 
-<div id="toast" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;background:#1f2430;border:1px solid #3a414d;color:#e9ecf1;padding:12px 18px;border-radius:12px;font-size:14px;box-shadow:0 12px 30px rgba(0,0,0,.45);transition:.25s;z-index:80;max-width:92vw;text-align:center"></div>
+<div id="toast" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;background:#1c1c1c;border:1px solid #2a2a2a;color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;transition:.25s;z-index:80;max-width:92vw;text-align:center"></div>
 
 <script>
 const MONTHS_NOM = ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];

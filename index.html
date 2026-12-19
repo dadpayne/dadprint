@@ -7,26 +7,43 @@
 <title>DADPRINT — 3D-печать фигурок и инженерных деталей</title>
 <meta name="description" content="DADPRINT: каталог 3D-фигурок и инженерные работы — детали на заказ, 3D-сканирование, реверс-инжиниринг. Заказ в Telegram.">
 <link rel="icon" href="logo.png" type="image/png">
+<link rel="canonical" href="https://dadpayne.github.io/dadprint/">
 
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dadpayne.github.io/dadprint/">
 <meta property="og:title" content="DADPRINT — 3D-печать фигурок и инженерных деталей">
 <meta property="og:description" content="Каталог 3D-фигурок и инженерные работы — детали на заказ, 3D-сканирование, реверс-инжиниринг. Заказ в Telegram. Часть суммы уходит в «ЗООшанс».">
-<meta property="og:image" content="https://dadpayne.github.io/dadprint/logo.png">
-<meta property="og:image:width" content="46">
-<meta property="og:image:height" content="46">
+<meta property="og:image" content="https://dadpayne.github.io/dadprint/p01.jpg">
+<meta property="og:image:width" content="900">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="Фигурка, напечатанная на 3D-принтере DADPRINT">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:site_name" content="DADPRINT">
 
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="DADPRINT — 3D-печать фигурок и инженерных деталей">
 <meta name="twitter:description" content="Каталог 3D-фигурок и инженерные работы. Заказ в Telegram.">
-<meta name="twitter:image" content="https://dadpayne.github.io/dadprint/logo.png">
+<meta name="twitter:image" content="https://dadpayne.github.io/dadprint/p01.jpg">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "DADPRINT",
+  "url": "https://dadpayne.github.io/dadprint/",
+  "image": "https://dadpayne.github.io/dadprint/p01.jpg",
+  "description": "3D-печать фигурок и инженерных деталей, 3D-сканирование и реверс-инжиниринг.",
+  "areaServed": "BY",
+  "priceCurrency": "BYN",
+  "sameAs": ["https://t.me/dadpayne"]
+}
+</script>
 <style>
 /* ---------- Firma: оранжевый / графит / серый / белый ---------- */
 :root{
   --bg:#0a0a0a;
   --card:#141414;
+  --card2:#1c1c1c;
   --line:#2a2a2a;
   --text:#ffffff;
   --muted:#8a8a8a;
@@ -47,10 +64,10 @@ img{display:block; max-width:100%}
 .wrap{max-width:1180px; margin:0 auto; padding:0 18px}
 .hide{display:none !important}
 
-header{position:sticky; top:0; z-index:40; background:rgba(10,10,10,.92); border-bottom:1px solid var(--line)}
+header{position:sticky; top:0; z-index:40; background:var(--bg); border-bottom:1px solid var(--line)}
 .head{display:flex; align-items:center; gap:14px; padding:14px 0}
 .brand{display:flex; align-items:center; gap:12px; min-width:0; color:var(--text)}
-.brand img{width:46px; height:46px; border-radius:12px; object-fit:cover; background:#000; box-shadow:0 0 0 1px var(--line)}
+.brand img{width:46px; height:46px; border-radius:12px; object-fit:cover; background:#000; outline:1px solid var(--line); outline-offset:-1px}
 .brand b{display:block; font-size:18px; letter-spacing:.14em; line-height:1.1}
 .brand small{display:block; color:var(--muted); font-size:12px; letter-spacing:.04em}
 .head .tg{margin-left:auto; display:inline-flex; align-items:center; gap:8px; background:var(--accent); color:#000; font-weight:700;
@@ -68,14 +85,14 @@ header{position:sticky; top:0; z-index:40; background:rgba(10,10,10,.92); border
 .searchbar input{width:100%; padding:15px 16px 15px 46px; border-radius:10px; border:1px solid var(--line);
   background:var(--card); color:var(--text); font-size:16px; outline:none; transition:border-color .15s}
 .searchbar input:focus{border-color:var(--accent)}
-.searchbar input::placeholder{color:#6f7885}
+.searchbar input::placeholder{color:#6f6f6f}
 
 .chips{display:flex; flex-wrap:wrap; gap:8px; padding:4px 0 14px}
 .chip{flex:0 0 auto; border:1px solid var(--line); background:var(--card); color:var(--text); padding:9px 14px; border-radius:999px;
   font-size:13px; cursor:pointer; transition:.15s; white-space:nowrap; font-family:inherit; text-transform:none}
 .chip:hover{border-color:#3a3a3a}
 .chip.active{background:var(--accent); border-color:var(--accent); color:#000; font-weight:700}
-.chip.charity{background:rgba(10,10,10,.82); border-color:rgba(245,124,0,.42); color:#ffe0cc}
+.chip.charity{background:rgba(10,10,10,.82); border-color:rgba(245,124,0,.42); color:#ffd9b3}
 .chip.charity::before{content:'♥'; color:var(--accent); margin-right:5px; font-weight:700}
 .chip.charity:hover{border-color:rgba(245,124,0,.78)}
 .chip.charity.active{background:var(--accent); border-color:var(--accent); color:#000; font-weight:700}
@@ -84,17 +101,16 @@ header{position:sticky; top:0; z-index:40; background:rgba(10,10,10,.92); border
 
 /* всплывающие подсказки */
 .tip{position:fixed; left:0; top:0; z-index:120; max-width:min(300px, calc(100vw - 16px)); display:flex; align-items:flex-start; gap:8px;
-  padding:9px 12px; border-radius:13px; background:#141414; color:#dfe4ea; font-size:12.5px; line-height:1.45;
-  border:1px solid var(--line); box-shadow:0 14px 34px rgba(0,0,0,.55);
-  pointer-events:none; opacity:0; visibility:hidden; transform:translateY(5px) scale(.97);
+  padding:9px 12px; border-radius:13px; background:#141414; color:#e6e6e6; font-size:12.5px; line-height:1.45;
+  border:1px solid var(--line);
+  pointer-events:none; opacity:0; visibility:hidden; transform:translateY(5px);
   transition:opacity .16s ease, transform .16s ease, visibility .16s; will-change:transform, opacity}
 .tip.on{opacity:1; visibility:visible; transform:none}
 .tip::after{content:''; position:absolute; left:var(--ax,24px); bottom:-5.5px; width:9px; height:9px; margin-left:-4.5px;
   background:#141414; border-right:1px solid var(--line); border-bottom:1px solid var(--line); transform:rotate(45deg)}
 .tip.below::after{bottom:auto; top:-5.5px; border-right:0; border-bottom:0; border-left:1px solid var(--line); border-top:1px solid var(--line)}
-.tip.charity{padding:10px 13px 10px 10px; background:#0d120e; color:#ffe0cc; border-color:rgba(245,124,0,.48);
-  box-shadow:0 16px 38px rgba(0,0,0,.6), 0 0 24px rgba(245,124,0,.06)}
-.tip.charity::after{background:#0d120e; border-color:rgba(245,124,0,.48)}
+.tip.charity{padding:10px 13px 10px 10px; background:#141414; color:#ffd9b3; border-color:rgba(245,124,0,.48)}
+.tip.charity::after{background:#141414; border-color:rgba(245,124,0,.48)}
 .tip .tip-h{display:none; flex:0 0 auto; width:22px; height:22px; border-radius:50%; align-items:center; justify-content:center;
   background:rgba(245,124,0,.15); border:1px solid rgba(245,124,0,.4); color:#ffb366; font-size:11px; line-height:1; font-weight:700}
 .tip.charity .tip-h{display:flex}
@@ -109,6 +125,7 @@ select{appearance:none; background:var(--card) url("data:image/svg+xml;utf8,<svg
 .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; cursor:pointer;
   transition:transform .18s, border-color .18s; display:flex; flex-direction:column}
 .card:hover{transform:none; border-color:var(--accent); box-shadow:none}
+.card:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
 .card .ph{position:relative; aspect-ratio:1/1; background:#000; overflow:hidden}
 .card .ph img{width:100%; height:100%; object-fit:cover; transition:none}
 .card:hover .ph img{transform:none}
@@ -118,12 +135,12 @@ select{appearance:none; background:var(--card) url("data:image/svg+xml;utf8,<svg
 .badge.charity{background:rgba(245,124,0,.12); color:var(--accent); border:1px solid rgba(245,124,0,.35); cursor:help}
 .badge.charity::before{content:'♥'; margin-right:5px; font-weight:700; color:var(--accent)}
 .charity-note{display:flex; gap:9px; align-items:flex-start; margin:14px 0 2px; padding:12px 14px; border-radius:12px;
-  background:rgba(245,124,0,.08); border:1px solid rgba(245,124,0,.25); color:#ffe0cc; font-size:13px; line-height:1.5}
+  background:rgba(245,124,0,.08); border:1px solid rgba(245,124,0,.25); color:#ffd9b3; font-size:13px; line-height:1.5}
 .charity-note .h{color:var(--accent); font-weight:700; flex:0 0 auto}
 .charity-note a{color:#ffb366; white-space:nowrap; border-bottom:1px solid rgba(255,179,102,.35)}
 .card .b{padding:12px 13px 14px; display:flex; flex-direction:column; gap:5px; flex:1}
 .card .ph > .badges{position:absolute; right:8px; bottom:8px; z-index:2; flex-direction:column; flex-wrap:nowrap; align-items:flex-end; gap:4px; max-width:calc(100% - 16px); pointer-events:none}
-.card .ph > .badges .badge{background:rgba(10,10,10,.84); box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.card .ph > .badges .badge{background:rgba(10,10,10,.84)}
 .card .ph > .badges .badge:not(.charity){color:var(--accent-hover); border-color:rgba(245,124,0,.6)}
 .card .ph > .badges .badge.charity{background:rgba(10,10,10,.84); border-color:rgba(245,124,0,.55); pointer-events:auto}
 .card .thumbs{display:flex; gap:4px; padding:6px 8px; background:#0a0a0a; border-top:1px solid var(--line)}
@@ -131,7 +148,7 @@ select{appearance:none; background:var(--card) url("data:image/svg+xml;utf8,<svg
 .card .thumbs .th img{width:100%; height:100%; object-fit:cover; display:block; opacity:.72; transition:opacity .15s}
 .card .thumbs .th:hover{border-color:var(--accent); transform:none}
 .card .thumbs .th:hover img{opacity:1}
-.card .thumbs .th.on{border-color:var(--accent); box-shadow:0 0 0 1px var(--accent); cursor:default}
+.card .thumbs .th.on{border-color:var(--accent); cursor:default}
 .card .thumbs .th.on:hover{transform:none}
 .card .thumbs .th.on img{opacity:1}
 .card .thumbs .th:focus-visible{outline:2px solid var(--accent); outline-offset:1px}
@@ -145,7 +162,7 @@ select{appearance:none; background:var(--card) url("data:image/svg+xml;utf8,<svg
 
 footer{border-top:1px solid var(--line); padding:28px 0 40px; color:var(--muted); font-size:13px}
 footer .f{display:flex; justify-content:space-between; gap:18px; flex-wrap:wrap}
-footer .adm{color:#6b7280; font-size:12px; padding:2px 0}
+footer .adm{color:#6f6f6f; font-size:12px; padding:2px 0}
 footer .adm:hover{color:var(--accent-hover)}
 
 /* modal */
@@ -158,7 +175,7 @@ footer .adm:hover{color:var(--accent-hover)}
 .modal .mimg > img{width:100%; flex:1 1 auto; min-height:0; object-fit:contain; max-height:78vh}
 .mthumbs{display:flex; gap:8px; max-width:100%; overflow-x:auto; padding:2px 0}
 .mthumb{flex:0 0 auto; width:58px; height:58px; padding:0; border-radius:9px; overflow:hidden; cursor:pointer;
-  border:2px solid transparent; background:#15181d}
+  border:2px solid transparent; background:#1c1c1c}
 .mthumb img{width:100%; height:100%; object-fit:cover}
 .mthumb.on{border-color:var(--accent)}
 .modal .info{padding:24px; display:flex; flex-direction:column; gap:14px}
@@ -174,7 +191,7 @@ footer .adm:hover{color:var(--accent-hover)}
   border-radius:10px; padding:9px 10px; font-size:13.5px}
 .vrow span{color:var(--muted)}
 .vrow b{white-space:nowrap; color:var(--accent-hover)}
-.modal .ds{color:#c6ccd6; font-size:14px; line-height:1.55}
+.modal .ds{color:#c7c7c7; font-size:14px; line-height:1.55}
 .modal .acts{display:flex; flex-direction:column; gap:10px; margin-top:auto}
 .btn{display:flex; align-items:center; justify-content:center; gap:9px; padding:14px 18px; border-radius:12px; font-weight:800;
   font-size:15px; border:none; cursor:pointer; font-family:inherit; transition:.15s}
@@ -184,7 +201,7 @@ footer .adm:hover{color:var(--accent-hover)}
 .btn.ghost:hover{border-color:#3a3a3a}
 
 /* ---------- выбор раздела ---------- */
-.eyebrow{font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent-hover); margin-bottom:12px}
+.eyebrow{font-size:12px; letter-spacing:.02em; color:var(--accent-hover); margin-bottom:12px}
 .chooser-hero{padding:36px 0 0}
 .chooser-hero h1{font-size:clamp(26px,4.4vw,36px); margin:0 0 10px; letter-spacing:-.025em}
 .chooser-hero p{color:var(--muted); margin:0; max-width:640px}
@@ -193,13 +210,13 @@ footer .adm:hover{color:var(--accent-hover)}
   color:var(--text); min-height:300px; display:flex; flex-direction:column; justify-content:flex-end;
   transition:transform .18s, border-color .18s}
 .tile:hover{transform:none; border-color:#3a3a3a; box-shadow:none}
-.tile .bg{position:absolute; inset:0; background-size:cover; background-position:center; opacity:0; transition:transform .4s}
-.tile:hover .bg{transform:scale(1)}
+.tile .bg{position:absolute; inset:0; background-size:cover; background-position:center; opacity:.35; transition:opacity .2s}
+.tile:hover .bg{opacity:.5}
 .tile .shade{position:absolute; inset:0; background:linear-gradient(180deg, rgba(10,10,10,.1), rgba(10,10,10,.93) 70%)}
 .tile .in{position:relative; padding:22px}
-.tile .kick{display:block; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent-hover); margin-bottom:7px}
+.tile .kick{display:block; font-size:11.5px; letter-spacing:.02em; color:var(--accent-hover); margin-bottom:7px}
 .tile h2{font-size:23px; margin:0 0 8px; letter-spacing:-.015em; line-height:1.2}
-.tile p{margin:0 0 14px; color:#c6ccd6; font-size:13.5px; max-width:440px}
+.tile p{margin:0 0 14px; color:#c7c7c7; font-size:13.5px; max-width:440px}
 .tile .go{font-weight:700; color:var(--accent-hover); font-size:14px}
 
 .segrow{display:flex; align-items:center; gap:12px; padding:22px 0 0; flex-wrap:wrap}
@@ -222,7 +239,7 @@ h2{font-size:clamp(20px,2.6vw,27px); margin:0 0 8px; letter-spacing:-.015em}
   display:flex; align-items:center; justify-content:center; margin-bottom:14px; color:var(--accent-hover)}
 .scard h3{font-size:16.5px; margin:0 0 8px; letter-spacing:-.01em}
 .scard p{color:var(--muted); font-size:13.5px; margin:0 0 12px}
-.scard ul{margin:0; padding-left:18px; color:#c6ccd6; font-size:13.5px; display:flex; flex-direction:column; gap:6px}
+.scard ul{margin:0; padding-left:18px; color:#c7c7c7; font-size:13.5px; display:flex; flex-direction:column; gap:6px}
 .scard li::marker{color:var(--accent)}
 .tags{display:flex; flex-wrap:wrap; gap:8px}
 .tags span{border:1px solid var(--line); background:var(--card); color:var(--text); padding:9px 14px; border-radius:999px; font-size:13px; text-transform:none}
@@ -241,13 +258,13 @@ h2{font-size:clamp(20px,2.6vw,27px); margin:0 0 8px; letter-spacing:-.015em}
 .wcard .im{aspect-ratio:16/10; background:#000; overflow:hidden}
 .wcard .im img{width:100%; height:100%; object-fit:cover}
 .wcard .im .ph{width:100%; height:100%; display:flex; align-items:center; justify-content:center;
-  color:#4d5563; font-size:12px; letter-spacing:.08em; text-transform:uppercase}
+  color:#5a5a5a; font-size:12px; letter-spacing:.02em}
 .wcard .wb{padding:16px}
-.wcard .tag{display:inline-block; font-size:10.5px; letter-spacing:.09em; text-transform:uppercase; color:var(--accent-hover);
+.wcard .tag{display:inline-block; font-size:11px; letter-spacing:.02em; color:var(--accent-hover);
   border:1px solid rgba(245,124,0,.3); background:rgba(245,124,0,.08); padding:3px 7px; border-radius:6px; margin-bottom:8px}
 .wcard h3{font-size:15px; margin:0 0 6px}
 .wcard p{margin:0; color:var(--muted); font-size:13px; line-height:1.5}
-.wcard .res{margin-top:10px; padding-top:10px; border-top:1px solid var(--line); color:#c6ccd6; font-size:12.5px}
+.wcard .res{margin-top:10px; padding-top:10px; border-top:1px solid var(--line); color:#c7c7c7; font-size:12.5px}
 .wcard .res b{color:var(--accent-hover); font-weight:600}
 details{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin-bottom:8px}
 details summary{cursor:pointer; font-weight:600; font-size:14.5px; list-style:none}
@@ -258,7 +275,7 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13.5px; line-height:1.5
 .cta{margin:34px 0 40px; background:rgba(245,124,0,.06); border:1px solid rgba(245,124,0,.2); border-radius:20px; padding:26px; display:flex; gap:18px; align-items:center; flex-wrap:wrap}
 .cta .t{flex:1; min-width:240px}
 .cta h2{margin:0 0 6px; font-size:22px}
-.cta p{margin:0; color:#c6ccd6; font-size:14px}
+.cta p{margin:0; color:#c7c7c7; font-size:14px}
 .cta .btn{white-space:nowrap}
 .engacts{display:flex; flex-wrap:wrap; gap:10px; margin-top:22px}
 .engacts .btn{padding:13px 20px}
@@ -313,6 +330,9 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13.5px; line-height:1.5
 
 /* ---------- Загрузить ещё ---------- */
 .loadmore{text-align:center; margin:24px 0 40px}
+.loadmore button{background:var(--card); color:var(--text); border:1px solid var(--line); border-radius:10px;
+  padding:12px 22px; font:inherit; font-size:14px; font-weight:600; cursor:pointer; transition:border-color .15s, color .15s}
+.loadmore button:hover{border-color:var(--accent); color:var(--accent-hover)}
 
 /* ---------- Кнопка наверх ---------- */
 .back-to-top{position:fixed; right:20px; bottom:20px; width:44px; height:44px; border-radius:50%; background:var(--accent); color:#000; border:none; font-size:20px; cursor:pointer; z-index:50; opacity:0; visibility:hidden; transform:translateY(10px); transition:opacity .2s, visibility .2s, transform .2s}
@@ -357,6 +377,7 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13.5px; line-height:1.5
   .card .nm{font-size:13px}
   .card .pr{font-size:14px}
   .chooser-hero{padding:28px 0 0}
+  .howsteps{grid-template-columns:1fr; gap:10px}
   .tiles{grid-template-columns:1fr; gap:12px; padding-bottom:26px; margin-top:18px}
   .tile{min-height:228px}
   .tile h2{font-size:20px}
@@ -681,6 +702,7 @@ const count = document.getElementById('count');
 const empty = document.getElementById('empty');
 const ov = document.getElementById('ov');
 const modal = document.getElementById('modal');
+let lastFocused = null;
 
 /* красивые всплывающие подсказки для элементов с data-tip */
 const tipEl = document.getElementById('tip');
@@ -870,33 +892,12 @@ function showCardPhoto(card, idx){
   if (strip) strip.outerHTML = thumbsHtml(p, idx);
 }
 
-function render(){
-  hideTip();
-  const list = filtered();
-  grid.innerHTML = list.map(p => `
-    <article class="card" data-id="${p.id}" data-cur="0">
-      <div class="ph">
-        <img loading="lazy" src="${esc(p.images[0] || p.img || '')}" alt="${esc(p.name)}">
-        ${badgeHtml(p)}
-      </div>
-      ${thumbsHtml(p, 0)}
-      <div class="b">
-        <div class="cat">${esc(p.cat)}</div>
-        <div class="nm">${esc(p.name)}</div>
-        <div class="pr">${priceLabel(p)}</div>
-        <div class="order"><a class="btn" href="${TG}?text=${encodeURIComponent('Здравствуйте! Хочу заказать: ' + p.name + ' (' + priceLabel(p) + ').')}" target="_blank" rel="noopener">Заказать в Telegram</a></div>
-      </div>
-    </article>`).join('');
-  count.textContent = `Показано ${list.length} из ${PRODUCTS.length}`;
-  empty.style.display = list.length ? 'none' : 'block';
-}
-
 function renderNewArrivals(){
   const latest = PRODUCTS.slice().sort((a,b) => (b.id || 0) - (a.id || 0)).slice(0, 6);
   const newGrid = document.getElementById('newGrid');
   if (!newGrid) return;
   newGrid.innerHTML = latest.map(p => `
-    <article class="card" data-id="${p.id}" data-cur="0">
+    <article class="card" data-id="${p.id}" data-cur="0" tabindex="0">
       <div class="ph">
         <img loading="lazy" src="${esc(p.images[0] || p.img || '')}" alt="${esc(p.name)}">
         ${badgeHtml(p)}
@@ -917,8 +918,17 @@ function ensureNewGridListener(){
   const ng = document.getElementById('newGrid');
   if (!ng) return;
   ng.addEventListener('click', e => {
+    if (e.target.closest('a')) return;
     const c = e.target.closest('.card');
     if (c) openCard(+c.dataset.id, +(c.dataset.cur || 0));
+  });
+  ng.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    if (e.target.closest('a, button')) return;
+    const c = e.target.closest('.card');
+    if (!c) return;
+    e.preventDefault();
+    openCard(+c.dataset.id, +(c.dataset.cur || 0));
   });
   newGridListenerAdded = true;
 }
@@ -930,8 +940,17 @@ grid.addEventListener('click', e => {
     if (card) showCardPhoto(card, +th.dataset.i);
     return;
   }
+  if (e.target.closest('a')) return;
   const c = e.target.closest('.card');
   if (c) openCard(+c.dataset.id, +(c.dataset.cur || 0));
+});
+grid.addEventListener('keydown', e => {
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  if (e.target.closest('a, button')) return;
+  const c = e.target.closest('.card');
+  if (!c) return;
+  e.preventDefault();
+  openCard(+c.dataset.id, +(c.dataset.cur || 0));
 });
 grid.addEventListener('error', e => {
   const im = e.target;
@@ -991,10 +1010,23 @@ function openCard(id, photoIdx){
         ${p.link ? `<a class="btn ghost" href="${esc(p.link)}" target="_blank" rel="noopener">${p.link.includes('teletype') ? 'Каталог цветов' : 'Полезная ссылка'}</a>` : ''}
       </div>
     </div>`;
+  modal.setAttribute('aria-label', p.name);
+  lastFocused = document.activeElement;
   ov.classList.add('on');
   document.body.style.overflow = 'hidden';
+  const closeBtn = modal.querySelector('.close');
+  if (closeBtn) closeBtn.focus();
 }
-function closeCard(){ hideTip(); ov.classList.remove('on'); document.body.style.overflow = ''; }
+function closeCard(){
+  hideTip();
+  if (!ov.classList.contains('on')) return;
+  ov.classList.remove('on');
+  document.body.style.overflow = '';
+  if (lastFocused && lastFocused.isConnected) {
+    lastFocused.focus();
+    lastFocused = null;
+  }
+}
 ov.addEventListener('click', e => { if (e.target === ov || e.target.closest('.close')) closeCard(); });
 modal.addEventListener('click', e => {
   const t = e.target.closest('.mthumb');
@@ -1164,7 +1196,7 @@ function showLoadMore(){
 
 function renderPage(list){
   grid.innerHTML = list.map(p => `
-    <article class="card" data-id="${p.id}" data-cur="0">
+    <article class="card" data-id="${p.id}" data-cur="0" tabindex="0">
       <div class="ph">
         <img loading="lazy" src="${esc(p.images[0] || p.img || '')}" alt="${esc(p.name)}">
         ${badgeHtml(p)}
@@ -1207,7 +1239,7 @@ async function fillCharityBlock(){
     const title = document.getElementById('charityTitle');
     const desc = document.getElementById('charityDesc');
     if (!stats) return;
-    if (title && j.org) title.textContent = `Помогаем ${j.org}`;
+    if (title && j.org) title.textContent = `Помогаем ${charityOrgName(j.org)}`;
     if (j.totals) {
       stats.innerHTML = `
         <div class="stat"><b>${j.totals.items}</b><span>фигурок продано</span></div>
@@ -1215,13 +1247,12 @@ async function fillCharityBlock(){
         <div class="stat"><b>${j.totals.paid || 0} BYN</b><span>уже переведено</span></div>
       `;
     }
-    if (desc && j.updated) desc.textContent = `Данные от ${j.updated}. С каждой фигурки с меткой благотворительности часть суммы уходит в ${j.org || '«ЗООшанс»'} — помощь животным.`;
+    if (desc && j.updated) desc.textContent = `Данные от ${j.updated}. С каждой фигурки с меткой благотворительности часть суммы уходит в ${charityOrgName(j.org)} — помощь животным.`;
   } catch (_) {}
 }
 
-/* ---------- Переопределяем render для поддержки цены и пагинации ---------- */
-const _originalRender = render;
-render = function(){
+/* ---------- Рендер каталога с учётом цены и пагинации ---------- */
+function render(){
   hideTip();
   const list = getList();
   count.textContent = `Найдено ${list.length} из ${PRODUCTS.length}`;
@@ -1232,7 +1263,7 @@ render = function(){
     return;
   }
   showLoadMore();
-};
+}
 
 boot();
 fillCharityBlock();

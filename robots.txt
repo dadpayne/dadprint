@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /dadprint/admin.html
+Disallow: /dadprint/admin-works.html
+Disallow: /dadprint/sales.html
+
+Sitemap: https://dadpayne.github.io/dadprint/sitemap.xml
