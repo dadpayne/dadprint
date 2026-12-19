@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<style>
+  *{box-sizing:border-box; margin:0; padding:0}
+  html,body{width:1200px; height:630px; overflow:hidden}
+  body{
+    background:#0a0a0a; color:#fff;
+    font-family:"Liberation Sans","Segoe UI","DejaVu Sans",Arial,sans-serif;
+  }
+  .og{position:relative; width:1200px; height:630px; display:flex; align-items:center; padding:0 56px 0 64px; gap:44px}
+  .og::before{content:""; position:absolute; left:0; top:0; width:100%; height:6px; background:#f57c00}
+  .left{flex:1 1 auto; min-width:0; display:flex; flex-direction:column; height:100%; padding:62px 0 58px}
+  .brand{display:flex; align-items:center; gap:16px}
+  .brand img{width:68px; height:68px; border-radius:16px; object-fit:cover; background:#000; outline:1px solid #2a2a2a; outline-offset:-1px}
+  .brand b{display:block; font-size:27px; letter-spacing:.13em; line-height:1.1; font-weight:800}
+  .brand small{display:block; color:#8a8a8a; font-size:15px; letter-spacing:.02em; margin-top:3px}
+  h1{margin-top:44px; font-size:49px; line-height:1.12; letter-spacing:-.022em; font-weight:800}
+  h1 em{font-style:normal; color:#ff9800}
+  p{margin-top:20px; color:#8a8a8a; font-size:20px; line-height:1.45; max-width:590px}
+  .bottom{margin-top:auto; display:flex; align-items:center; gap:20px; flex-wrap:nowrap}
+  .tg{display:inline-flex; align-items:center; background:#f57c00; color:#000; font-weight:800; font-size:20px;
+    padding:15px 26px; border-radius:12px; white-space:nowrap; letter-spacing:-.01em}
+  .charity{color:#ffd9b3; font-size:17px; line-height:1.35}
+  .charity span{color:#f57c00; font-weight:800; margin-right:6px}
+  .right{flex:0 0 466px; height:100%; display:flex; align-items:center; justify-content:center; padding:58px 0}
+  .photo{position:relative; width:100%; height:100%; border-radius:28px; overflow:hidden; border:1px solid #2a2a2a; background:#141414}
+  .photo img{width:100%; height:100%; object-fit:cover; display:block}
+  .tag{position:absolute; left:18px; bottom:18px; max-width:calc(100% - 36px); display:flex; align-items:center; gap:8px;
+    background:rgba(10,10,10,.86); border:1px solid #2a2a2a; color:#fff;
+    font-size:15px; font-weight:600; padding:9px 14px; border-radius:10px; letter-spacing:.01em}
+  .tag b{color:#ff9800; font-weight:800; flex:0 0 auto}
+  .tag span{min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="og">
+  <div class="left">
+    <div class="brand">
+      <img src="{{LOGO}}" alt="">
+      <div><b>DADPRINT</b><small>3D-печать на заказ · Беларусь</small></div>
+    </div>
+    <h1>3D-печать фигурок<br>и <em>инженерных деталей</em></h1>
+    <p>Готовые фигурки из каталога и детали на заказ: сканирование, реверс-инжиниринг, мелкая серия.</p>
+    <div class="bottom">
+      <span class="tg">t.me/dadpayne</span>
+      <span class="charity"><span>♥</span>Часть суммы уходит<br>в «ЗООшанс»</span>
+    </div>
+  </div>
+  <div class="right">
+    <div class="photo">
+      <img src="{{PHOTO}}" alt="">
+      <span class="tag"><b>●</b><span>{{BADGE}}</span></span>
+    </div>
+  </div>
+</div>
+</body>
+</html>
