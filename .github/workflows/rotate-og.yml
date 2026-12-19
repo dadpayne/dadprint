@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: '0 6 * * *'
   workflow_dispatch:
+  push:
+    paths:
+      - products.json
+      - index.html
+      - charity.html
 
 permissions:
   contents: write
@@ -17,20 +22,24 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
-      - name: Pick random OG cover
+      - name: Install fonts and Pillow
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-dejavu-core fonts-liberation
+          python3 -m pip install --quiet --disable-pip-version-check pillow
+
+      - name: Render new OG cover from catalog photo
         run: python3 .github/scripts/rotate_og.py
 
       - name: Commit and push
         run: |
-          if git diff --quiet; then
+          if [ -z "$(git status --porcelain index.html charity.html og)" ]; then
             echo "No changes"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html charity.html
-          git commit -m "Обложка OG: случайная ротация"
+          git add index.html charity.html og
+          git commit -m "Обложка OG: случайное фото из каталога"
           git push
