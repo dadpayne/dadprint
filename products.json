@@ -780,5 +780,30 @@
    "благотворительность"
   ],
   "from": false
+ },
+ {
+  "id": 42,
+  "name": "Коза",
+  "cat": "Козы/Козлы",
+  "price": 10,
+  "variants": [
+   "10 BYN"
+  ],
+  "desc": "",
+  "video": "",
+  "link": "",
+  "img": "photos/1797690485680-5rlx.jpg",
+  "images": [
+   "photos/1797690485680-5rlx.jpg",
+   "photos/1797690489211-4nud.jpg",
+   "photos/1797690492599-azrb.jpg",
+   "photos/1797690495674-6ksn.jpg",
+   "photos/1797690498662-fl1y.jpg",
+   "photos/1797690501818-osyu.jpg"
+  ],
+  "badges": [
+   "благотворительность"
+  ],
+  "from": false
  }
 ]
