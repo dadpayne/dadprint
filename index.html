@@ -1177,7 +1177,8 @@ if (qMain) {
 
 /* ---------- Загрузить ещё ---------- */
 let loadMoreOffset = 0;
-const LOAD_STEP = 15;
+const MOBILE_MQ = window.matchMedia('(max-width: 760px)');
+function pageSize(){ return MOBILE_MQ.matches ? 12 : 15; }
 const loadMoreBtn = document.getElementById('loadMore');
 const loadMoreWrap = document.getElementById('loadMoreWrap');
 
@@ -1191,8 +1192,9 @@ function getList(){
 function showLoadMore(){
   if (!loadMoreWrap) return;
   const list = getList();
-  loadMoreOffset = Math.min(LOAD_STEP, list.length);
-  loadMoreWrap.style.display = list.length > LOAD_STEP ? 'block' : 'none';
+  const size = pageSize();
+  loadMoreOffset = Math.min(size, list.length);
+  loadMoreWrap.style.display = list.length > size ? 'block' : 'none';
   renderPage(list.slice(0, loadMoreOffset));
 }
 
@@ -1216,7 +1218,7 @@ function renderPage(list){
 if (loadMoreBtn) {
   loadMoreBtn.addEventListener('click', () => {
     const list = getList();
-    const next = Math.min(loadMoreOffset + LOAD_STEP, list.length);
+    const next = Math.min(loadMoreOffset + pageSize(), list.length);
     renderPage(list.slice(0, next));
     loadMoreOffset = next;
     if (next >= list.length) loadMoreWrap.style.display = 'none';
