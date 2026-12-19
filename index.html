@@ -211,8 +211,10 @@ footer .adm:hover{color:var(--accent-hover)}
   color:var(--text); min-height:300px; display:flex; flex-direction:column; justify-content:flex-end;
   transition:transform .18s, border-color .18s}
 .tile:hover{transform:none; border-color:#3a3a3a; box-shadow:none}
-.tile .bg{position:absolute; inset:0; background-size:cover; background-position:center; opacity:.35; transition:opacity .2s}
+.tile .bg{position:absolute; inset:0; background-size:cover; background-position:center; opacity:.35; transition:opacity .2s; overflow:hidden}
 .tile:hover .bg{opacity:.5}
+.tile .bg .slide{position:absolute; inset:0; background-size:cover; background-position:center; opacity:0; transition:opacity 1.4s ease}
+.tile .bg .slide.on{opacity:1}
 .tile.eng .bg{opacity:.62}
 .tile.eng:hover .bg{opacity:.78}
 .tile .shade{position:absolute; inset:0; background:linear-gradient(180deg, rgba(10,10,10,.1), rgba(10,10,10,.93) 70%)}
@@ -422,7 +424,7 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13.5px; line-height:1.5
   </div>
   <div class="tiles">
     <a class="tile fig" href="#fig">
-      <span class="bg" style="background-image:url('p01.jpg')"></span>
+      <span class="bg" id="figTileBg" aria-hidden="true"><span class="slide on" style="background-image:url('p01.jpg')"></span></span>
       <span class="shade"></span>
       <span class="in">
         <span class="kick">Каталог</span>
@@ -1081,6 +1083,7 @@ async function boot(){
     renderChips();
     render();
     renderNewArrivals();
+    initFigTileSlides();
 
     const n = PRODUCTS.length, d = n % 10, h = n % 100;
     const word = d === 1 && h !== 11 ? 'модель'
@@ -1091,6 +1094,50 @@ async function boot(){
     grid.innerHTML = '<div class="empty" style="display:block"><b>Не удалось загрузить каталог</b>' + esc(String(e.message || e)) + '</div>';
   }
 }
+/* ---------- Фон плитки «Каталог»: плавная смена фото ---------- */
+function initFigTileSlides(){
+  const box = document.getElementById('figTileBg');
+  if (!box || PRODUCTS.length < 2) return;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const seen = new Set(), photos = [];
+  PRODUCTS.forEach(p => {
+    const src = (p.images && p.images[0]) || p.img;
+    if (src && !seen.has(src)) { seen.add(src); photos.push(src); }
+  });
+  if (photos.length < 2) return;
+  const picks = [];
+  const count = Math.min(6, photos.length);
+  for (let i = 0; i < count; i++) picks.push(photos[Math.floor(i * photos.length / count)]);
+  box.innerHTML = '';
+  const makeLayer = src => {
+    const el = document.createElement('span');
+    el.className = 'slide';
+    if (src) el.style.backgroundImage = 'url("' + src.replace(/"/g, '%22') + '")';
+    box.appendChild(el);
+    return el;
+  };
+  let front = makeLayer(picks[0]), back = makeLayer(''), cur = 0, busy = false;
+  front.classList.add('on');
+  const advance = () => {
+    if (busy || document.hidden || reduce.matches || chooser.classList.contains('hide')) return;
+    const next = (cur + 1) % picks.length;
+    busy = true;
+    const pre = new Image();
+    pre.onload = () => {
+      back.style.backgroundImage = 'url("' + picks[next].replace(/"/g, '%22') + '")';
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        back.classList.add('on');
+        front.classList.remove('on');
+        const t = front; front = back; back = t;
+        cur = next; busy = false;
+      }));
+    };
+    pre.onerror = () => { cur = next; busy = false; };
+    pre.src = picks[next];
+  };
+  setInterval(advance, 5000);
+}
+
 /* ---------- разделы ---------- */
 const chooser = document.getElementById('chooser');
 const figView = document.getElementById('figView');
