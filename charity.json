@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16",
+ "updated": "2026-12-19",
  "currency": "BYN",
  "tiers": {
   "threshold": 20,
@@ -11,15 +11,15 @@
  "months": [
   {
    "m": "2026-12",
-   "items": 4,
-   "amount": 4,
+   "items": 5,
+   "amount": 5,
    "paid": false,
    "paidDate": ""
   }
  ],
  "totals": {
-  "items": 4,
-  "amount": 4,
+  "items": 5,
+  "amount": 5,
   "paid": 0
  }
 }
