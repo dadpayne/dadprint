@@ -829,5 +829,26 @@
    "благотворительность"
   ],
   "from": false
+ },
+ {
+  "id": 44,
+  "name": "Фигурка Ёлка",
+  "cat": "Коллекция Little Friend",
+  "price": 17,
+  "variants": [
+   "17 BYN"
+  ],
+  "desc": "Коллекционная фигурка Ёлки с подарком в руках.\nСмотрите другие фигурки из коллекции Little Friend в каталоге!",
+  "video": "",
+  "link": "",
+  "img": "photos/1797691948794-dbc8.jpg",
+  "images": [
+   "photos/1797691948794-dbc8.jpg",
+   "photos/1797691952429-twid.jpg",
+   "photos/1797691955602-c5zy.jpg",
+   "photos/1797691958874-y75n.jpg"
+  ],
+  "badges": [],
+  "from": false
  }
 ]
