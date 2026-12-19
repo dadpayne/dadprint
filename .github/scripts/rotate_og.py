@@ -176,6 +176,19 @@ def render_cover(root, browser, photo, badge, template, out_tmp):
         raise SystemExit('Cover file was not created: %s' % out_tmp)
 
 
+COVER_RE = re.compile(r'^cover-[A-Za-z0-9._-]+\.(?:png|jpe?g|webp)$', re.I)
+
+
+def prune_covers(og_dir, keep):
+    """Delete obsolete covers (legacy cover-N.png and older generated ones), keep the new/previous."""
+    removed = []
+    for p in sorted(og_dir.iterdir()):
+        if p.is_file() and COVER_RE.match(p.name) and p.name not in keep:
+            p.unlink()
+            removed.append(p.name)
+    return removed
+
+
 def replace_meta(text, attr, name, value):
     pat = r'(<meta ' + attr + r'="' + re.escape(name) + r'" content=")[^"]*(")'
     return re.subn(pat, lambda m: m.group(1) + value + m.group(2), text)
@@ -225,6 +238,13 @@ def main():
         if tmp_out.exists():
             tmp_out.unlink()
 
+    # Keep the fresh cover plus the previous one (cached previews), drop old/legacy files
+    keep = {filename}
+    old_name = current_url.rsplit('/', 1)[-1].split('?', 1)[0] if current_url else ''
+    if old_name:
+        keep.add(old_name)
+    removed = prune_covers(og_dir, keep)
+
     updated = []
     for name in HTML_FILES:
         p = root / name
@@ -248,6 +268,7 @@ def main():
     print('Picked:', photo['name'] or '(no name)', '|', photo['rel'], '|', badge)
     print('Cover:', out_path.relative_to(root).as_posix(), '(%d bytes)' % out_path.stat().st_size)
     print('URL:', new_url)
+    print('Removed old covers:', ', '.join(removed) if removed else 'none')
     print('Updated:', ', '.join(updated) if updated else 'nothing')
 
 
