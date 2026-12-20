@@ -92,7 +92,11 @@ header{position:sticky; top:0; z-index:40; background:var(--bg); border-bottom:1
 .updated{color:#6f6f6f; font-size:12px; margin-left:auto}
 
 footer{border-top:1px solid var(--line); margin-top:44px; padding:24px 0 38px; color:var(--muted); font-size:13px}
-footer .f{display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap}
+footer .f{display:flex; justify-content:space-between; gap:14px 26px; flex-wrap:wrap}
+footer .fcol{display:flex; flex-direction:column; gap:4px; min-width:0}
+footer .fcol b{color:var(--text); font-weight:600}
+footer .fcol a[href^="tel"], footer .fcol a[href^="mailto"]{color:#c7c7c7}
+footer .fcol a[href^="tel"]:hover, footer .fcol a[href^="mailto"]:hover{color:var(--accent-hover)}
 
 @media(max-width:560px){
   .stats{grid-template-columns:1fr; gap:10px}
@@ -106,6 +110,7 @@ footer .f{display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap}
   .head .tg{padding:9px 13px}
   .org{grid-template-columns:1fr; padding:16px}
   .org .on{font-size:15.5px}
+  footer .f{flex-direction:column; gap:12px}
 }
 </style>
 </head>
@@ -162,8 +167,17 @@ footer .f{display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap}
 
 <footer>
   <div class="wrap f">
-    <div>DADPRINT · 3D-печать на заказ</div>
-    <div>Заказ и вопросы: <a href="https://t.me/dadpayne" target="_blank" rel="noopener">t.me/dadpayne</a></div>
+    <div class="fcol">
+      <b>DADPRINT · 3D-печать на заказ</b>
+      <span>ИП Семенько Александр Сергеевич · УНП 392033658</span>
+    </div>
+    <div class="fcol">
+      <span>Беларусь, г. Орша, ул. Мира, 8</span>
+      <span><a href="tel:+375336141668">+375 (33) 614-16-68</a> · <a href="mailto:dadprint@inbox.ru">dadprint@inbox.ru</a></span>
+    </div>
+    <div class="fcol">
+      <span>Заказ и вопросы: <a href="https://t.me/dadpayne" target="_blank" rel="noopener">t.me/dadpayne</a></span>
+    </div>
   </div>
 </footer>
 

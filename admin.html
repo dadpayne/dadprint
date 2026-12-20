@@ -98,11 +98,11 @@ textarea{min-height:76px;resize:vertical}
   border:2px solid var(--accent);background:#0b0d10;box-shadow:0 18px 40px rgba(0,0,0,.6);
   transform-origin:center;will-change:transform}
 .dragclone img{width:100%;height:100%;object-fit:cover;display:block}
-/* кадрирование */
+/* кадрирование и поворот */
 #cropov{z-index:70}
 .cropmodal{width:min(580px,100%)}
 .cropbody{padding:14px 18px 16px;overflow:auto}
-.crop-stage{position:relative;width:min(100%,520px,62vh);aspect-ratio:1/1;margin:0 auto;border-radius:14px;
+.crop-stage{position:relative;width:min(100%,520px,calc(50vh * var(--ar,1)));aspect-ratio:var(--ar,1);margin:0 auto;border-radius:14px;
   overflow:hidden;background:#0b0d10;border:1px solid var(--line);touch-action:none;cursor:grab;
   user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .crop-stage:active{cursor:grabbing}
@@ -112,7 +112,12 @@ textarea{min-height:76px;resize:vertical}
 .crop-load{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;gap:9px;
   background:rgba(11,13,16,.72);color:var(--muted);font-size:13px;text-align:center;padding:16px}
 .crop-load .spin{border-color:rgba(255,255,255,.25);border-top-color:var(--accent2)}
-.crop-controls{display:flex;align-items:center;gap:8px;width:min(100%,520px);margin:12px auto 0}
+.crop-ratios{display:flex;gap:6px;width:min(100%,520px);margin:10px auto 10px}
+.crop-ratios button{flex:1 1 0;min-width:0;padding:8px 6px;border-radius:10px;border:1px solid var(--line);
+  background:var(--card2);color:var(--muted);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap}
+.crop-ratios button:hover{border-color:#3a414d;color:var(--text)}
+.crop-ratios button.on{background:var(--accent);border-color:var(--accent);color:#14161a}
+.crop-controls{display:flex;align-items:center;gap:8px;width:min(100%,520px);margin:0 auto}
 .crop-controls .zbtn{width:36px;height:36px;flex:0 0 auto;border-radius:10px;border:1px solid var(--line);
   background:var(--card2);color:var(--text);font-size:19px;line-height:1;cursor:pointer;padding:0;
   display:flex;align-items:center;justify-content:center}
@@ -120,6 +125,11 @@ textarea{min-height:76px;resize:vertical}
 .crop-controls input[type=range]{flex:1;min-width:0;width:auto;height:28px;padding:0;margin:0;background:transparent;
   border:0;box-shadow:none;accent-color:var(--accent);cursor:pointer}
 .crop-controls #cropPct{flex:0 0 44px;text-align:right;color:var(--muted);font-size:12.5px;font-variant-numeric:tabular-nums}
+.crop-rotate{display:flex;gap:8px;justify-content:center;width:min(100%,520px);margin:10px auto 0}
+.crop-rotate .zbtn{height:36px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card2);
+  color:var(--text);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.crop-rotate .zbtn:hover{border-color:#3a414d}
 .crop-hint{width:min(100%,520px);margin:9px auto 0;color:var(--muted);font-size:12px;line-height:1.45;text-align:center}
 .phadd{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
 .phadd input[type=file]{display:none}
@@ -238,7 +248,7 @@ body.catsdragging{cursor:grabbing;user-select:none;-webkit-user-select:none}
         <div class="phadd">
           <button class="btn" id="pick">Добавить фото</button>
           <input id="file" type="file" accept="image/*" multiple>
-          <div class="hint" id="fhint">JPG или PNG, до 6 фото. Перетаскивайте фото, чтобы менять порядок: первое — обложка. Кнопка с рамкой на фото — кадрировать.</div>
+          <div class="hint" id="fhint">JPG или PNG, до 6 фото. Перетаскивайте фото, чтобы менять порядок: первое — обложка. Кнопка с рамкой на фото — кадрировать и повернуть.</div>
         </div>
       </div>
     </div>
@@ -252,10 +262,10 @@ body.catsdragging{cursor:grabbing;user-select:none;-webkit-user-select:none}
 </div>
 
 <div class="ov" id="cropov">
-  <div class="modal cropmodal" role="dialog" aria-modal="true" aria-label="Кадрирование фото">
-    <div class="mhead"><h2>Кадрирование</h2><button class="x" id="cx" type="button" aria-label="Закрыть">✕</button></div>
+  <div class="modal cropmodal" role="dialog" aria-modal="true" aria-label="Кадрирование и поворот фото">
+    <div class="mhead"><h2>Кадр и поворот</h2><button class="x" id="cx" type="button" aria-label="Закрыть">✕</button></div>
     <div class="mbody cropbody">
-      <div class="crop-stage" id="cropStage">
+      <div class="crop-stage" id="cropStage" style="--ar:1">
         <img id="cropImg" alt="" draggable="false" crossorigin="anonymous">
         <svg class="crop-grid" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
           <path d="M33.333 0V100M66.666 0V100M0 33.333H100M0 66.666H100" stroke="rgba(255,255,255,.24)" stroke-width=".35" vector-effect="non-scaling-stroke"/>
@@ -263,13 +273,23 @@ body.catsdragging{cursor:grabbing;user-select:none;-webkit-user-select:none}
         </svg>
         <div class="crop-load" id="cropLoad"><span class="spin" id="cropSpin"></span><span id="cropMsg">Загружаем фото…</span></div>
       </div>
+      <div class="crop-ratios" id="cropRatios" role="group" aria-label="Пропорции кадра">
+        <button type="button" class="on" data-ratio="orig" data-ar="1" title="Исходные пропорции фото">Оригинал</button>
+        <button type="button" data-ratio="1" data-ar="1" title="Квадратный кадр 1:1">1:1</button>
+        <button type="button" data-ratio="4/3" data-ar="1.3333333333333333" title="Альбомный кадр 4:3">4:3</button>
+        <button type="button" data-ratio="3/4" data-ar="0.75" title="Портретный кадр 3:4">3:4</button>
+      </div>
       <div class="crop-controls">
         <button class="zbtn" id="cropOut" type="button" aria-label="Уменьшить" title="Уменьшить">−</button>
         <input id="cropZoom" type="range" min="1" max="3" step="0.01" value="1" aria-label="Масштаб">
         <button class="zbtn" id="cropIn" type="button" aria-label="Увеличить" title="Увеличить">+</button>
         <span id="cropPct">100%</span>
       </div>
-      <div class="crop-hint">Перетаскивайте фото и меняйте масштаб, чтобы выбрать квадратный кадр (1:1) — так он показывается в каталоге. Экспорт без увеличения, до 900×900.</div>
+      <div class="crop-rotate">
+        <button class="zbtn" id="cropRotL" type="button" title="Повернуть влево на 90°" aria-label="Повернуть влево на 90 градусов">↺ Влево</button>
+        <button class="zbtn" id="cropRotR" type="button" title="Повернуть вправо на 90°" aria-label="Повернуть вправо на 90 градусов">↻ Вправо</button>
+      </div>
+      <div class="crop-hint">Выберите пропорции кадра, при необходимости поверните фото и перетаскивайте его. Экспорт до 900 px по длинной стороне. «Отмена» оставит фото как есть.</div>
     </div>
     <div class="mfoot">
       <button class="btn" id="cropReset" type="button">Сбросить</button>
@@ -646,8 +666,8 @@ function gripSvg(){
 }
 function photosHint(){
   return photos.length > 1
-    ? 'Перетаскивайте фото, чтобы менять порядок: первое — обложка. Кнопка с рамкой на фото — кадрировать под квадрат.'
-    : 'JPG или PNG, до 6 фото. Кнопка с рамкой на фото — кадрировать под квадрат.';
+    ? 'Перетаскивайте фото, чтобы менять порядок: первое — обложка. Кнопка с рамкой на фото — кадрировать и повернуть.'
+    : 'JPG или PNG, до 6 фото. Кнопка с рамкой на фото — кадрировать и повернуть.';
 }
 
 function renderPhotos(){
@@ -657,7 +677,7 @@ function renderPhotos(){
       <button type="button" class="x" data-x="${i}" title="Убрать фото" aria-label="Убрать фото">✕</button>
       ${i === 0 ? '<span class="cv">обложка</span>' : `<span class="num">${i + 1}</span>`}
       ${photos.length > 1 ? `<span class="grip" aria-hidden="true">${gripSvg()}</span>` : ''}
-      <button type="button" class="cropbtn" data-crop="${i}" title="Кадрировать" aria-label="Кадрировать">${cropIconSvg()}</button>
+      <button type="button" class="cropbtn" data-crop="${i}" title="Кадрировать и повернуть" aria-label="Кадрировать и повернуть">${cropIconSvg()}</button>
     </div>`).join('');
   $('fcount').textContent = photos.length ? `${photos.length} из ${MAX_PHOTOS}` : 'нет';
   $('pick').style.display = photos.length >= MAX_PHOTOS ? 'none' : '';
@@ -802,43 +822,86 @@ $('file').addEventListener('change', e => {
   openCrop(startIdx);   // сразу предлагаем выбрать кадр; «Отмена» оставит фото как есть
 });
 
-/* ---------- кадрирование (квадрат 1:1) ---------- */
+/* ---------- кадрирование и поворот ---------- */
 function clamp(v, lo, hi){ return Math.max(lo, Math.min(hi, v)); }
+function cropRot(){ return ((cropState.rot % 360) + 360) % 360; }
+function cropEff(){
+  const r = cropRot();
+  return (r === 90 || r === 270) ? { W: cropState.H, H: cropState.W } : { W: cropState.W, H: cropState.H };
+}
+function cropAspect(){
+  const eff = cropEff();
+  return cropState.aspectMode === 'orig' ? eff.W / eff.H : cropState.aspect;
+}
+function cropBase(){
+  const eff = cropEff();
+  const A = cropAspect();
+  return (eff.W / eff.H >= A) ? { w: eff.H * A, h: eff.H } : { w: eff.W, h: eff.W / A };
+}
+function cropStageAspect(){
+  const A = cropState ? cropAspect() : 1;
+  cropStage.style.setProperty('--ar', String(A));
+  cropStage.style.aspectRatio = String(A);
+}
+function updateCropRatios(){
+  const mode = cropState ? cropState.aspectMode : 'orig';
+  $('cropRatios').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.ratio === mode));
+}
 function cropScale(){
+  const base = cropBase();
   const S = cropStage.clientWidth || 1;
-  return (S / Math.min(cropState.W, cropState.H)) * cropState.zoom;
+  return S * cropState.zoom / base.w;
 }
 function clampCrop(){
   if (!cropState) return;
-  const h = Math.min(cropState.W, cropState.H) / (2 * cropState.zoom);
-  cropState.cx = clamp(cropState.cx, h, cropState.W - h);
-  cropState.cy = clamp(cropState.cy, h, cropState.H - h);
+  const eff = cropEff(), base = cropBase();
+  const hw = base.w / (2 * cropState.zoom), hh = base.h / (2 * cropState.zoom);
+  cropState.cx = clamp(cropState.cx, hw, eff.W - hw);
+  cropState.cy = clamp(cropState.cy, hh, eff.H - hh);
 }
 function layoutCrop(){
   if (!cropState || !cropState.ready) return;
-  const S = cropStage.clientWidth;
-  if (!S) return;
-  const minDim = Math.min(cropState.W, cropState.H);
-  const scale = (S / minDim) * cropState.zoom;
-  cropImg.style.width = (cropState.W * scale) + 'px';
-  cropImg.style.height = (cropState.H * scale) + 'px';
-  cropImg.style.transform = `translate3d(${S / 2 - cropState.cx * scale}px, ${S / 2 - cropState.cy * scale}px, 0)`;
+  const S = cropStage.clientWidth, SH = cropStage.clientHeight;
+  if (!S || !SH) return;
+  const eff = cropEff(), base = cropBase();
+  const scale = S * cropState.zoom / base.w;
+  const W = cropState.W, H = cropState.H;
+  const ex = cropState.cx - eff.W / 2, ey = cropState.cy - eff.H / 2;
+  cropImg.style.width = (W * scale) + 'px';
+  cropImg.style.height = (H * scale) + 'px';
+  cropImg.style.left = (S / 2 - ex * scale - W * scale / 2) + 'px';
+  cropImg.style.top = (SH / 2 - ey * scale - H * scale / 2) + 'px';
+  cropImg.style.transform = `rotate(${cropRot()}deg)`;
   $('cropZoom').value = cropState.zoom.toFixed(2);
   $('cropPct').textContent = Math.round(cropState.zoom * 100) + '%';
 }
 function zoomCropAt(z, px, py){
   if (!cropState || !cropState.ready) return;
   z = clamp(z, 1, MAX_ZOOM);
-  const S = cropStage.clientWidth;
-  if (!S) return;
-  const minDim = Math.min(cropState.W, cropState.H);
-  const scale1 = (S / minDim) * cropState.zoom;
+  const S = cropStage.clientWidth, SH = cropStage.clientHeight;
+  if (!S || !SH) return;
+  const base = cropBase();
+  const scale1 = S * cropState.zoom / base.w;
   const sx = cropState.cx + (px - S / 2) / scale1;
-  const sy = cropState.cy + (py - S / 2) / scale1;
+  const sy = cropState.cy + (py - SH / 2) / scale1;
   cropState.zoom = z;
-  const scale2 = (S / minDim) * z;
+  const scale2 = S * z / base.w;
   cropState.cx = sx - (px - S / 2) / scale2;
-  cropState.cy = sy - (py - S / 2) / scale2;
+  cropState.cy = sy - (py - SH / 2) / scale2;
+  clampCrop();
+  layoutCrop();
+}
+function rotateCrop(dir){
+  if (!cropState || !cropState.ready) return;
+  const eff = cropEff();
+  const ex = cropState.cx - eff.W / 2, ey = cropState.cy - eff.H / 2;
+  const nx = dir > 0 ? -ey : ey;
+  const ny = dir > 0 ? ex : -ex;
+  cropState.rot = (cropState.rot + dir * 90 + 360) % 360;
+  const neff = cropEff();
+  cropState.cx = neff.W / 2 + nx;
+  cropState.cy = neff.H / 2 + ny;
+  cropStageAspect();
   clampCrop();
   layoutCrop();
 }
@@ -859,7 +922,10 @@ function openCrop(i){
   if (!ph) return;
   const source = ph.origSrc || ph.src;
   const token = ++cropToken;
-  cropState = { index: i, W: 0, H: 0, zoom: 1, cx: 0, cy: 0, ready: false, loaded: false, token };
+  cropState = { index: i, W: 0, H: 0, rot: 0, aspectMode: 'orig', aspect: 1, zoom: 1, cx: 0, cy: 0, ready: false, loaded: false, token };
+  cropStage.style.setProperty('--ar', '1');
+  cropStage.style.aspectRatio = '1';
+  updateCropRatios();
   cropPointers.clear(); cropGesture = null;
   cropImg.style.visibility = 'hidden';
   cropImg.onload = null; cropImg.onerror = null;
@@ -878,6 +944,8 @@ function openCrop(i){
     const W = probe.naturalWidth, H = probe.naturalHeight;
     if (!W || !H) return cropLoadError(token, 'Не удалось прочитать фото');
     cropState.W = W; cropState.H = H;
+    cropState.rot = 0; cropState.aspectMode = 'orig'; cropState.aspect = W / H;
+    cropStageAspect(); updateCropRatios();
     cropState.zoom = 1; cropState.cx = W / 2; cropState.cy = H / 2;
     const finish = () => {
       if (!cropState || cropState.token !== token || cropState.loaded) return;
@@ -925,7 +993,7 @@ function beginCropGesture(){
       type: 'pinch', dist0: Math.hypot(a.x - b.x, a.y - b.y),
       mid0: { x: midX - r.left, y: midY - r.top },
       zoom0: cropState.zoom, cx0: cropState.cx, cy0: cropState.cy,
-      rect: r, S: r.width
+      rect: r, S: r.width, SH: r.height
     };
   } else cropGesture = null;
 }
@@ -953,18 +1021,18 @@ cropStage.addEventListener('pointermove', e => {
     const dist = Math.hypot(a.x - b.x, a.y - b.y);
     if (!cropGesture.dist0 || !dist) return;
     const z = clamp(cropGesture.zoom0 * dist / cropGesture.dist0, 1, MAX_ZOOM);
-    const r = cropGesture.rect, S = cropGesture.S;
-    if (!S) return;
+    const r = cropGesture.rect, S = cropGesture.S, SH = cropGesture.SH;
+    if (!S || !SH) return;
     const midX = (a.x + b.x) / 2 - r.left;
     const midY = (a.y + b.y) / 2 - r.top;
-    const minDim = Math.min(cropState.W, cropState.H);
-    const scale0 = (S / minDim) * cropGesture.zoom0;
-    const scale1 = (S / minDim) * z;
+    const base = cropBase();
+    const scale0 = S * cropGesture.zoom0 / base.w;
+    const scale1 = S * z / base.w;
     const sx = cropGesture.cx0 + (cropGesture.mid0.x - S / 2) / scale0;
-    const sy = cropGesture.cy0 + (cropGesture.mid0.y - S / 2) / scale0;
+    const sy = cropGesture.cy0 + (cropGesture.mid0.y - SH / 2) / scale0;
     cropState.zoom = z;
     cropState.cx = sx - (midX - S / 2) / scale1;
-    cropState.cy = sy - (midY - S / 2) / scale1;
+    cropState.cy = sy - (midY - SH / 2) / scale1;
     clampCrop(); layoutCrop();
   }
 }, { passive: false });
@@ -984,26 +1052,45 @@ cropStage.addEventListener('wheel', e => {
   zoomCropAt(cropState.zoom * factor, e.clientX - r.left, e.clientY - r.top);
 }, { passive: false });
 
+function zoomCropCenter(z){
+  const S = cropStage.clientWidth, SH = cropStage.clientHeight;
+  zoomCropAt(z, S / 2, SH / 2);
+}
 $('cropZoom').addEventListener('input', e => {
   if (!cropState || !cropState.ready) return;
-  const S = cropStage.clientWidth;
-  zoomCropAt(parseFloat(e.target.value), S / 2, S / 2);
+  zoomCropCenter(parseFloat(e.target.value));
 });
 $('cropIn').addEventListener('click', () => {
   if (!cropState || !cropState.ready) return;
-  const S = cropStage.clientWidth;
-  zoomCropAt(cropState.zoom * 1.2, S / 2, S / 2);
+  zoomCropCenter(cropState.zoom * 1.2);
 });
 $('cropOut').addEventListener('click', () => {
   if (!cropState || !cropState.ready) return;
-  const S = cropStage.clientWidth;
-  zoomCropAt(cropState.zoom / 1.2, S / 2, S / 2);
+  zoomCropCenter(cropState.zoom / 1.2);
 });
+$('cropRatios').addEventListener('click', e => {
+  const b = e.target.closest('button[data-ratio]');
+  if (!b || !cropState || !cropState.ready) return;
+  const mode = b.dataset.ratio;
+  cropState.aspectMode = mode;
+  if (mode !== 'orig') cropState.aspect = parseFloat(b.dataset.ar) || 1;
+  updateCropRatios();
+  cropStageAspect();
+  clampCrop();
+  layoutCrop();
+});
+$('cropRotL').addEventListener('click', () => rotateCrop(-1));
+$('cropRotR').addEventListener('click', () => rotateCrop(1));
 $('cropReset').addEventListener('click', () => {
   if (!cropState || !cropState.ready) return;
+  cropState.rot = 0;
+  cropState.aspectMode = 'orig';
+  cropState.aspect = cropState.W / cropState.H;
   cropState.zoom = 1;
   cropState.cx = cropState.W / 2;
   cropState.cy = cropState.H / 2;
+  updateCropRatios();
+  cropStageAspect();
   layoutCrop();
 });
 $('cropCancel').addEventListener('click', closeCrop);
@@ -1016,18 +1103,26 @@ async function applyCrop(){
   btn.disabled = true;
   btn.innerHTML = '<span class="spin"></span> Готовим…';
   try {
-    const W = cropState.W, H = cropState.H, minDim = Math.min(W, H);
-    const srcSize = minDim / cropState.zoom;
-    const half = srcSize / 2;
-    const sx = clamp(cropState.cx - half, 0, W - srcSize);
-    const sy = clamp(cropState.cy - half, 0, H - srcSize);
-    const outSize = Math.max(1, Math.min(900, Math.round(srcSize)));
+    const W = cropState.W, H = cropState.H;
+    const eff = cropEff(), base = cropBase();
+    const cropW = base.w / cropState.zoom, cropH = base.h / cropState.zoom;
+    const hw = cropW / 2, hh = cropH / 2;
+    const cx = clamp(cropState.cx, hw, eff.W - hw);
+    const cy = clamp(cropState.cy, hh, eff.H - hh);
+    const ex0 = cx - hw, ey0 = cy - hh;
+    const k = Math.min(1, 900 / Math.max(cropW, cropH));
+    const outW = Math.max(1, Math.round(cropW * k));
+    const outH = Math.max(1, Math.round(cropH * k));
     const c = document.createElement('canvas');
-    c.width = outSize; c.height = outSize;
+    c.width = outW; c.height = outH;
     const ctx = c.getContext('2d');
     ctx.imageSmoothingEnabled = true;
     if ('imageSmoothingQuality' in ctx) ctx.imageSmoothingQuality = 'high';
-    ctx.drawImage(cropImg, sx, sy, srcSize, srcSize, 0, 0, outSize, outSize);
+    ctx.scale(outW / cropW, outH / cropH);
+    ctx.translate(-ex0, -ey0);
+    ctx.translate(eff.W / 2, eff.H / 2);
+    ctx.rotate(cropRot() * Math.PI / 180);
+    ctx.drawImage(cropImg, -W / 2, -H / 2, W, H);
     const blob = await new Promise((res, rej) => c.toBlob(b => b ? res(b) : rej(new Error('Не удалось сохранить кадр')), 'image/jpeg', 0.86));
     const idx = cropState.index;
     const prev = photos[idx];
@@ -1044,9 +1139,9 @@ async function applyCrop(){
     }
     renderPhotos();
     closeCrop();
-    toast(`Фото кадрировано: ${outSize}×${outSize}`);
+    toast(`Фото сохранено: ${outW}×${outH}`);
   } catch (err) {
-    toast('Не удалось кадрировать: ' + err.message, true);
+    toast('Не удалось сохранить фото: ' + err.message, true);
     btn.disabled = false;
     btn.textContent = 'Применить';
     return;
