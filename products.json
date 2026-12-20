@@ -841,8 +841,13 @@
   "desc": "Коллекционная фигурка Ёлки с подарком в руках.\nСмотрите другие фигурки из коллекции Little Friend в каталоге!",
   "video": "",
   "link": "",
-  "img": "",
-  "images": [],
+  "img": "photos/1797761055944-tgya.jpg",
+  "images": [
+   "photos/1797761055944-tgya.jpg",
+   "photos/1797761059095-kqvm.jpg",
+   "photos/1797761062103-x569.jpg",
+   "photos/1797761064987-u4c2.jpg"
+  ],
   "badges": [],
   "from": false
  }
