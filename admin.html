@@ -126,11 +126,20 @@ textarea{min-height:76px;resize:vertical}
 .crop-controls input[type=range]{flex:1;min-width:0;width:auto;height:28px;padding:0;margin:0;background:transparent;
   border:0;box-shadow:none;accent-color:var(--accent);cursor:pointer}
 .crop-controls #cropPct{flex:0 0 44px;text-align:right;color:var(--muted);font-size:12.5px;font-variant-numeric:tabular-nums}
-.crop-rotate{display:flex;gap:8px;justify-content:center;width:min(100%,520px);margin:10px auto 0}
-.crop-rotate .zbtn{height:36px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card2);
-  color:var(--text);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;
-  display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.crop-rotate{display:flex;align-items:center;gap:8px;width:min(100%,520px);margin:10px auto 0}
+.crop-rotate .zbtn{height:36px;padding:0 11px;border-radius:10px;border:1px solid var(--line);background:var(--card2);
+  color:var(--text);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;flex:0 0 auto;white-space:nowrap;
+  display:inline-flex;align-items:center;justify-content:center;gap:5px}
 .crop-rotate .zbtn:hover{border-color:#3a414d}
+.crop-rotate input[type=range]{flex:1;min-width:0;width:auto;height:28px;padding:0;margin:0;background:transparent;
+  border:0;box-shadow:none;accent-color:var(--accent);cursor:pointer}
+.crop-ang{display:flex;align-items:center;gap:3px;flex:0 0 auto;color:var(--muted);font-size:12.5px;font-weight:600}
+.crop-ang input[type=number]{width:54px;height:36px;padding:0 4px;border-radius:10px;border:1px solid var(--line);
+  background:var(--card2);color:var(--text);font:inherit;font-size:12.5px;font-weight:600;text-align:center;
+  -moz-appearance:textfield;appearance:textfield}
+.crop-ang input[type=number]:focus{box-shadow:none;border-color:var(--accent)}
+.crop-ang input[type=number]::-webkit-outer-spin-button,
+.crop-ang input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .crop-hint{width:min(100%,520px);margin:9px auto 0;color:var(--muted);font-size:12px;line-height:1.45;text-align:center}
 .phadd{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
 .phadd input[type=file]{display:none}
@@ -287,10 +296,12 @@ body.catsdragging{cursor:grabbing;user-select:none;-webkit-user-select:none}
         <span id="cropPct">100%</span>
       </div>
       <div class="crop-rotate">
-        <button class="zbtn" id="cropRotL" type="button" title="Повернуть влево на 90°" aria-label="Повернуть влево на 90 градусов">↺ Влево</button>
-        <button class="zbtn" id="cropRotR" type="button" title="Повернуть вправо на 90°" aria-label="Повернуть вправо на 90 градусов">↻ Вправо</button>
+        <button class="zbtn" id="cropRotL" type="button" title="Повернуть влево на 90°" aria-label="Повернуть влево на 90 градусов">↺ −90°</button>
+        <input id="cropAngle" type="range" min="-180" max="180" step="1" value="0" aria-label="Угол поворота">
+        <span class="crop-ang"><input id="cropAngleNum" type="number" min="-180" max="180" step="1" value="0" inputmode="numeric" aria-label="Угол поворота в градусах">°</span>
+        <button class="zbtn" id="cropRotR" type="button" title="Повернуть вправо на 90°" aria-label="Повернуть вправо на 90 градусов">↻ +90°</button>
       </div>
-      <div class="crop-hint">Выберите пропорции кадра, при необходимости поверните фото и перетаскивайте его. Экспорт до 900 px по длинной стороне. «Отмена» оставит фото как есть.</div>
+      <div class="crop-hint">Выберите пропорции кадра, задайте угол поворота ползунком или кнопками ±90° и перетаскивайте фото. Экспорт до 900 px по длинной стороне. «Отмена» оставит фото как есть.</div>
     </div>
     <div class="mfoot">
       <button class="btn" id="cropReset" type="button">Сбросить</button>
@@ -825,10 +836,27 @@ $('file').addEventListener('change', e => {
 
 /* ---------- кадрирование и поворот ---------- */
 function clamp(v, lo, hi){ return Math.max(lo, Math.min(hi, v)); }
-function cropRot(){ return ((cropState.rot % 360) + 360) % 360; }
+function normAngle(a){
+  a = ((a % 360) + 360) % 360;
+  if (a > 180) a -= 360;
+  return a;
+}
+function cropRot(){ return cropState ? normAngle(cropState.rot) : 0; }
+function cropRad(deg){ return deg * Math.PI / 180; }
+function cropCS(deg){
+  const r = cropRad(deg);
+  let c = Math.cos(r), s = Math.sin(r);
+  if (Math.abs(c) < 1e-12) c = 0;
+  if (Math.abs(s) < 1e-12) s = 0;
+  return { c, s };
+}
 function cropEff(){
-  const r = cropRot();
-  return (r === 90 || r === 270) ? { W: cropState.H, H: cropState.W } : { W: cropState.W, H: cropState.H };
+  const { c, s } = cropCS(cropRot());
+  const ac = Math.abs(c), as = Math.abs(s);
+  return {
+    W: cropState.W * ac + cropState.H * as,
+    H: cropState.W * as + cropState.H * ac
+  };
 }
 function cropAspect(){
   const eff = cropEff();
@@ -848,24 +876,49 @@ function updateCropRatios(){
   const mode = cropState ? cropState.aspectMode : 'orig';
   $('cropRatios').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.ratio === mode));
 }
+function updateCropRotUI(){
+  const a = cropState ? Math.round(cropRot()) : 0;
+  const range = $('cropAngle'), num = $('cropAngleNum');
+  if (document.activeElement !== range) range.value = String(a);
+  if (document.activeElement !== num) num.value = String(a);
+}
+function cropMinZoom(){
+  const { c, s } = cropCS(cropRot());
+  const ac = Math.abs(c), as = Math.abs(s);
+  const base = cropBase();
+  return Math.max(1, (base.w * ac + base.h * as) / cropState.W, (base.w * as + base.h * ac) / cropState.H);
+}
+function cropAbsZoom(){ return cropState.zoom * cropMinZoom(); }
 function cropScale(){
   const base = cropBase();
   const S = cropStage.clientWidth || 1;
-  return S * cropState.zoom / base.w;
+  return S * cropAbsZoom() / base.w;
+}
+function cropClampCenter(cx, cy, zoom){
+  const base = cropBase(), eff = cropEff();
+  const abs = zoom * cropMinZoom();
+  const hw = base.w / (2 * abs), hh = base.h / (2 * abs);
+  const { c, s } = cropCS(cropRot());
+  const ex = cx - eff.W / 2, ey = cy - eff.H / 2;
+  const lx = ex * c + ey * s, ly = -ex * s + ey * c;
+  const ax = hw * Math.abs(c) + hh * Math.abs(s);
+  const ay = hw * Math.abs(s) + hh * Math.abs(c);
+  const limX = Math.max(0, cropState.W / 2 - ax);
+  const limY = Math.max(0, cropState.H / 2 - ay);
+  const clx = clamp(lx, -limX, limX), cly = clamp(ly, -limY, limY);
+  return { x: eff.W / 2 + clx * c - cly * s, y: eff.H / 2 + clx * s + cly * c };
 }
 function clampCrop(){
   if (!cropState) return;
-  const eff = cropEff(), base = cropBase();
-  const hw = base.w / (2 * cropState.zoom), hh = base.h / (2 * cropState.zoom);
-  cropState.cx = clamp(cropState.cx, hw, eff.W - hw);
-  cropState.cy = clamp(cropState.cy, hh, eff.H - hh);
+  const p = cropClampCenter(cropState.cx, cropState.cy, cropState.zoom);
+  cropState.cx = p.x; cropState.cy = p.y;
 }
 function layoutCrop(){
   if (!cropState || !cropState.ready) return;
   const S = cropStage.clientWidth, SH = cropStage.clientHeight;
   if (!S || !SH) return;
   const eff = cropEff(), base = cropBase();
-  const scale = S * cropState.zoom / base.w;
+  const scale = S * cropAbsZoom() / base.w;
   const W = cropState.W, H = cropState.H;
   const ex = cropState.cx - eff.W / 2, ey = cropState.cy - eff.H / 2;
   cropImg.style.width = (W * scale) + 'px';
@@ -881,31 +934,34 @@ function zoomCropAt(z, px, py){
   z = clamp(z, 1, MAX_ZOOM);
   const S = cropStage.clientWidth, SH = cropStage.clientHeight;
   if (!S || !SH) return;
-  const base = cropBase();
-  const scale1 = S * cropState.zoom / base.w;
+  const base = cropBase(), mz = cropMinZoom();
+  const scale1 = S * cropState.zoom * mz / base.w;
   const sx = cropState.cx + (px - S / 2) / scale1;
   const sy = cropState.cy + (py - SH / 2) / scale1;
   cropState.zoom = z;
-  const scale2 = S * z / base.w;
+  const scale2 = S * z * mz / base.w;
   cropState.cx = sx - (px - S / 2) / scale2;
   cropState.cy = sy - (py - SH / 2) / scale2;
   clampCrop();
   layoutCrop();
 }
-function rotateCrop(dir){
+function setCropRot(angle){
   if (!cropState || !cropState.ready) return;
   const eff = cropEff();
   const ex = cropState.cx - eff.W / 2, ey = cropState.cy - eff.H / 2;
-  const nx = dir > 0 ? -ey : ey;
-  const ny = dir > 0 ? ex : -ex;
-  cropState.rot = (cropState.rot + dir * 90 + 360) % 360;
+  const { c: c0, s: s0 } = cropCS(cropRot());
+  const lx = ex * c0 + ey * s0, ly = -ex * s0 + ey * c0;
+  cropState.rot = normAngle(angle);
+  const { c: c1, s: s1 } = cropCS(cropRot());
   const neff = cropEff();
-  cropState.cx = neff.W / 2 + nx;
-  cropState.cy = neff.H / 2 + ny;
+  cropState.cx = neff.W / 2 + lx * c1 - ly * s1;
+  cropState.cy = neff.H / 2 + lx * s1 + ly * c1;
   cropStageAspect();
   clampCrop();
   layoutCrop();
+  updateCropRotUI();
 }
+function rotateCrop(dir){ setCropRot(cropRot() + dir * 90); }
 function cropLoading(show, msg, err){
   $('cropLoad').classList.toggle('hide', !show);
   $('cropSpin').classList.toggle('hide', !!err);
@@ -927,6 +983,7 @@ function openCrop(i){
   cropStage.style.setProperty('--ar', '1');
   cropStage.style.aspectRatio = '1';
   updateCropRatios();
+  updateCropRotUI();
   cropPointers.clear(); cropGesture = null;
   cropImg.style.visibility = 'hidden';
   cropImg.onload = null; cropImg.onerror = null;
@@ -946,7 +1003,7 @@ function openCrop(i){
     if (!W || !H) return cropLoadError(token, 'Не удалось прочитать фото');
     cropState.W = W; cropState.H = H;
     cropState.rot = 0; cropState.aspectMode = 'orig'; cropState.aspect = W / H;
-    cropStageAspect(); updateCropRatios();
+    cropStageAspect(); updateCropRatios(); updateCropRotUI();
     cropState.zoom = 1; cropState.cx = W / 2; cropState.cy = H / 2;
     const finish = () => {
       if (!cropState || cropState.token !== token || cropState.loaded) return;
@@ -1026,9 +1083,9 @@ cropStage.addEventListener('pointermove', e => {
     if (!S || !SH) return;
     const midX = (a.x + b.x) / 2 - r.left;
     const midY = (a.y + b.y) / 2 - r.top;
-    const base = cropBase();
-    const scale0 = S * cropGesture.zoom0 / base.w;
-    const scale1 = S * z / base.w;
+    const base = cropBase(), mz = cropMinZoom();
+    const scale0 = S * cropGesture.zoom0 * mz / base.w;
+    const scale1 = S * z * mz / base.w;
     const sx = cropGesture.cx0 + (cropGesture.mid0.x - S / 2) / scale0;
     const sy = cropGesture.cy0 + (cropGesture.mid0.y - SH / 2) / scale0;
     cropState.zoom = z;
@@ -1082,6 +1139,27 @@ $('cropRatios').addEventListener('click', e => {
 });
 $('cropRotL').addEventListener('click', () => rotateCrop(-1));
 $('cropRotR').addEventListener('click', () => rotateCrop(1));
+$('cropAngle').addEventListener('input', e => {
+  if (!cropState || !cropState.ready) return;
+  const v = parseFloat(e.target.value);
+  if (Number.isFinite(v)) setCropRot(v);
+});
+$('cropAngleNum').addEventListener('input', e => {
+  if (!cropState || !cropState.ready) return;
+  const v = parseFloat(e.target.value.replace(',', '.'));
+  if (!Number.isFinite(v)) return;
+  setCropRot(normAngle(Math.round(v)));
+});
+$('cropAngleNum').addEventListener('change', e => {
+  if (!cropState || !cropState.ready) return;
+  const v = parseFloat(e.target.value.replace(',', '.'));
+  setCropRot(Number.isFinite(v) ? normAngle(Math.round(v)) : cropRot());
+  e.target.value = String(Math.round(cropRot()));
+});
+$('cropAngleNum').addEventListener('blur', e => {
+  if (!cropState) return;
+  e.target.value = String(Math.round(cropRot()));
+});
 $('cropReset').addEventListener('click', () => {
   if (!cropState || !cropState.ready) return;
   cropState.rot = 0;
@@ -1091,6 +1169,7 @@ $('cropReset').addEventListener('click', () => {
   cropState.cx = cropState.W / 2;
   cropState.cy = cropState.H / 2;
   updateCropRatios();
+  updateCropRotUI();
   cropStageAspect();
   layoutCrop();
 });
@@ -1105,12 +1184,11 @@ async function applyCrop(){
   btn.innerHTML = '<span class="spin"></span> Готовим…';
   try {
     const W = cropState.W, H = cropState.H;
-    const eff = cropEff(), base = cropBase();
-    const cropW = base.w / cropState.zoom, cropH = base.h / cropState.zoom;
+    const eff = cropEff(), base = cropBase(), abs = cropAbsZoom();
+    const cropW = base.w / abs, cropH = base.h / abs;
     const hw = cropW / 2, hh = cropH / 2;
-    const cx = clamp(cropState.cx, hw, eff.W - hw);
-    const cy = clamp(cropState.cy, hh, eff.H - hh);
-    const ex0 = cx - hw, ey0 = cy - hh;
+    const center = cropClampCenter(cropState.cx, cropState.cy, cropState.zoom);
+    const ex0 = center.x - hw, ey0 = center.y - hh;
     const k = Math.min(1, 900 / Math.max(cropW, cropH));
     const outW = Math.max(1, Math.round(cropW * k));
     const outH = Math.max(1, Math.round(cropH * k));
@@ -1122,7 +1200,7 @@ async function applyCrop(){
     ctx.scale(outW / cropW, outH / cropH);
     ctx.translate(-ex0, -ey0);
     ctx.translate(eff.W / 2, eff.H / 2);
-    ctx.rotate(cropRot() * Math.PI / 180);
+    ctx.rotate(cropRad(cropRot()));
     ctx.drawImage(cropImg, -W / 2, -H / 2, W, H);
     const blob = await new Promise((res, rej) => c.toBlob(b => b ? res(b) : rej(new Error('Не удалось сохранить кадр')), 'image/jpeg', 0.86));
     const idx = cropState.index;
