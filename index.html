@@ -252,15 +252,16 @@ footer .adm:hover{color:var(--accent-hover)}
 .segrow{display:flex; align-items:center; gap:12px; padding:22px 0 0; flex-wrap:wrap}
 .seg{display:inline-flex; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:4px; gap:4px}
 .seg button{border:0; background:transparent; color:var(--muted); font:inherit; font-size:13.5px; font-weight:600;
-  padding:9px 14px; border-radius:9px; cursor:pointer; transition:.15s}
+  padding:9px 14px; border-radius:9px; cursor:pointer; transition:.15s; min-height:44px;
+  display:inline-flex; align-items:center; justify-content:center}
 .seg button:hover{color:var(--text)}
 .seg .only-m{display:none}
-.back{margin-left:auto; font-size:13px; color:var(--muted); padding:4px 0}
+.back{margin-left:auto; font-size:13px; color:var(--muted); padding:0; min-height:44px; display:inline-flex; align-items:center}
 .back:hover{color:var(--text)}
 .seg button.on{background:var(--card2); color:var(--text)}
 
 /* ---------- инженерный раздел ---------- */
-section{padding:34px 0 6px}
+section{padding:34px 0 6px; scroll-margin-top:76px}
 .lead{color:var(--muted); margin:0 0 18px; max-width:720px}
 h2{font-size:clamp(20px,2.6vw,27px); margin:0 0 8px; letter-spacing:-.015em}
 .svc{display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
@@ -283,6 +284,7 @@ h2{font-size:clamp(20px,2.6vw,27px); margin:0 0 8px; letter-spacing:-.015em}
   border-radius:12px; padding:13px 15px; font-size:13.5px}
 .srow span{color:var(--muted)}
 .srow b{text-align:right; font-weight:600; color:var(--accent-hover)}
+.specs .srow:last-child:nth-child(odd){grid-column:1/-1}
 .works{display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
 .wcard{background:var(--card); border:1px solid var(--line); border-radius:16px; overflow:hidden}
 .wcard .im{aspect-ratio:16/10; background:#000; overflow:hidden}
@@ -297,15 +299,17 @@ h2{font-size:clamp(20px,2.6vw,27px); margin:0 0 8px; letter-spacing:-.015em}
 .wcard .res{margin-top:10px; padding-top:10px; border-top:1px solid var(--line); color:#c7c7c7; font-size:12.5px}
 .wcard .res b{color:var(--accent-hover); font-weight:600}
 details{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin-bottom:8px}
-details summary{cursor:pointer; font-weight:600; font-size:14.5px; list-style:none}
+details summary{cursor:pointer; font-weight:600; font-size:14.5px; list-style:none; display:flex; align-items:center; gap:12px; min-height:44px}
 details summary::-webkit-details-marker{display:none}
-details summary::after{content:"+"; float:right; color:var(--accent-hover); font-weight:800}
+details summary::after{content:"+"; margin-left:auto; color:var(--accent-hover); font-weight:800}
 details[open] summary::after{content:"–"}
 details p{margin:10px 0 0; color:var(--muted); font-size:13.5px; line-height:1.55}
 .cta{margin:34px 0 40px; background:rgba(245,124,0,.06); border:1px solid rgba(245,124,0,.2); border-radius:20px; padding:26px; display:flex; gap:18px; align-items:center; flex-wrap:wrap}
 .cta .t{flex:1; min-width:240px}
 .cta h2{margin:0 0 6px; font-size:22px}
 .cta p{margin:0; color:#c7c7c7; font-size:14px}
+.cta .alt{margin-top:8px; font-size:13px}
+.cta .alt a{color:var(--accent-hover); font-weight:600; display:inline-block; padding:8px 0; margin:-8px 0}
 .cta .btn{white-space:nowrap}
 .engacts{display:flex; flex-wrap:wrap; gap:10px; margin-top:22px}
 .engacts .btn{padding:13px 20px}
@@ -414,6 +418,9 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13.5px; line-height:1.5
   .svc{grid-template-columns:1fr}
   .steps{grid-template-columns:1fr 1fr}
   .specs{grid-template-columns:1fr}
+  .srow{flex-direction:column; align-items:flex-start; gap:5px}
+  .srow b{text-align:left}
+  section{scroll-margin-top:42px}
   .contact-grid{grid-template-columns:1fr; gap:10px}
   footer .f{flex-direction:column; gap:14px}
   .works{grid-template-columns:1fr}
@@ -564,13 +571,13 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13.5px; line-height:1.5
 
   <div class="hero">
     <div class="eyebrow">Инженерные работы · Беларусь</div>
-    <h1>Печатаем детали, оцифровываем и восстанавливаем геометрию</h1>
+    <h1>Печатаем, сканируем и восстанавливаем геометрию</h1>
     <p>Техническая 3D-печать по чертежу, образцу или скану. Снимаем размеры с деталей, делаем CAD-модель и печатаем замену — от единичного прототипа до небольшой серии.</p>
     <div class="meta">
       <span>Детали и корпуса</span>
-      <span>3D-сканирование</span>
-      <span>Реверс-инжиниринг</span>
-      <span>Стоимость — по запросу</span>
+      <span>FDM-печать</span>
+      <span>PETG · ABS · TPU</span>
+      <span>По чертежу или образцу</span>
     </div>
     <div class="engacts">
       <a class="btn tg js-tg" href="https://t.me/dadpayne" target="_blank" rel="noopener">Обсудить задачу в Telegram</a>
@@ -657,7 +664,6 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13.5px; line-height:1.5
       <div class="srow"><span>Технологии</span><b>FDM</b></div>
       <div class="srow"><span>Материалы</span><b>PETG, ABS, ASA, TPU, нейлон, поликарбонат, полипропилен и сополимеры</b></div>
       <div class="srow"><span>Точность</span><b>десятые доли мм</b></div>
-      <div class="srow"><span>Габариты</span><b>под задачу</b></div>
       <div class="srow"><span>Постобработка</span><b>по необходимости</b></div>
       <div class="srow"><span>Стоимость</span><b>по запросу</b></div>
     </div>
@@ -674,6 +680,10 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13.5px; line-height:1.5
     <details>
       <summary>Нужен ли готовый чертёж?</summary>
       <p>Нет. Достаточно фото с размерами, эскиза или самой детали. Если есть чертёж в PDF, STEP или DXF — отлично, это ускорит работу.</p>
+    </details>
+    <details>
+      <summary>В каком виде присылать файлы?</summary>
+      <p>Подойдёт STEP, STL, DXF или PDF, а также фото и эскиз с размерами. Если файла нет — достаточно самой детали или её обмеров: чем точнее размеры и допуски, тем меньше правок на согласовании.</p>
     </details>
     <details>
       <summary>Можно ли сделать деталь по образцу?</summary>
@@ -693,6 +703,7 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13.5px; line-height:1.5
     <div class="t">
       <h2>Опишите задачу</h2>
       <p>Пришлите фото, размеры или файл — скажем, что реально сделать, и назовём стоимость.</p>
+      <p class="alt">Или напрямую: <a href="tel:+375336141668">+375 (33) 614-16-68</a> · <a href="mailto:dadprint@inbox.ru">dadprint@inbox.ru</a></p>
     </div>
     <a class="btn tg js-tg" href="https://t.me/dadpayne" target="_blank" rel="noopener">Написать в Telegram</a>
   </div>
