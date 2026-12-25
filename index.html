@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0a0a0a">
 <title>DADPRINT — 3D-печать фигурок и инженерных деталей</title>
-<meta name="description" content="DADPRINT: каталог 3D-фигурок и инженерные работы — детали на заказ, 3D-сканирование, реверс-инжиниринг. Заказ в Telegram.">
+<meta name="description" content="DADPRINT: каталог 3D-фигурок и инженерные работы — детали на заказ, 3D-сканирование, реверс-инжиниринг. Заказ по телефону, в WhatsApp, Viber или Telegram.">
 <link rel="icon" href="logo.png" type="image/png">
 <link rel="canonical" href="https://dadpayne.github.io/dadprint/">
 
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dadpayne.github.io/dadprint/">
 <meta property="og:title" content="DADPRINT — 3D-печать фигурок и инженерных деталей">
-<meta property="og:description" content="Каталог 3D-фигурок и инженерные работы — детали на заказ, 3D-сканирование, реверс-инжиниринг. Заказ в Telegram. Часть суммы уходит в «ЗООшанс».">
+<meta property="og:description" content="Каталог 3D-фигурок и инженерные работы — детали на заказ, 3D-сканирование, реверс-инжиниринг. Заказ по телефону, в WhatsApp, Viber или Telegram. Часть суммы уходит в «ЗООшанс».">
 <meta property="og:image" content="https://dadpayne.github.io/dadprint/og/cover-9af1d959-7b1d16.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -23,7 +23,7 @@
 
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="DADPRINT — 3D-печать фигурок и инженерных деталей">
-<meta name="twitter:description" content="Каталог 3D-фигурок и инженерные работы. Заказ в Telegram.">
+<meta name="twitter:description" content="Каталог 3D-фигурок и инженерные работы. Заказ по телефону, в WhatsApp, Viber или Telegram.">
 <meta name="twitter:image" content="https://dadpayne.github.io/dadprint/og/cover-9af1d959-7b1d16.jpg">
 
 <script type="application/ld+json">
@@ -46,6 +46,13 @@
   },
   "areaServed": "BY",
   "priceCurrency": "BYN",
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+375336141668",
+    "email": "dadprint@inbox.ru",
+    "contactType": "customer service",
+    "availableLanguage": "ru"
+  },
   "sameAs": ["https://t.me/dadpayne"]
 }
 </script>
@@ -76,14 +83,22 @@ img{display:block; max-width:100%}
 .hide{display:none !important}
 
 header{position:sticky; top:0; z-index:40; background:var(--bg); border-bottom:1px solid var(--line)}
-.head{display:flex; align-items:center; gap:14px; padding:14px 0}
-.brand{display:flex; align-items:center; gap:12px; min-width:0; color:var(--text)}
+.head{display:flex; align-items:center; gap:14px; padding:10px 18px}
+.brand{display:flex; align-items:center; gap:12px; min-width:0; min-height:44px; color:var(--text)}
 .brand img{width:46px; height:46px; border-radius:12px; object-fit:cover; background:#000; outline:1px solid var(--line); outline-offset:-1px}
 .brand b{display:block; font-size:18px; letter-spacing:.14em; line-height:1.1}
 .brand small{display:block; color:var(--muted); font-size:12px; letter-spacing:.04em}
-.head .tg{margin-left:auto; display:inline-flex; align-items:center; gap:8px; background:var(--accent); color:#000; font-weight:700;
-  padding:10px 16px; border-radius:10px; font-size:14px; white-space:nowrap; transition:background .15s}
-.head .tg:hover{background:var(--accent-hover)}
+.head-contacts{margin-left:auto; display:flex; align-items:center; gap:6px; min-width:0}
+.hcontact{display:inline-flex; align-items:center; gap:6px; min-height:44px; color:var(--text); font-size:13.5px; font-weight:600; white-space:nowrap; transition:color .15s}
+.hcontact.mail{color:#c7c7c7; font-weight:500}
+.hcontact:hover{color:var(--accent-hover)}
+.hcontact svg{width:16px; height:16px; flex:0 0 auto; color:var(--accent-hover)}
+.hsep{width:1px; height:24px; background:var(--line); margin:0 2px}
+.hicon{display:inline-flex; align-items:center; justify-content:center; gap:6px; min-width:40px; height:40px; padding:0 10px; border:1px solid var(--line);
+  border-radius:10px; background:var(--card); color:#c7c7c7; font-size:12.5px; font-weight:600; white-space:nowrap; transition:border-color .15s, color .15s}
+.hicon:hover{border-color:var(--accent); color:var(--accent-hover)}
+.hicon svg{width:17px; height:17px; flex:0 0 auto}
+.only-mob{display:none}
 
 .hero{padding:24px 0 10px}
 .hero h1{font-size:clamp(24px,4vw,32px); margin:0 0 8px; letter-spacing:-.02em}
@@ -171,25 +186,15 @@ select{appearance:none; background:var(--card) url("data:image/svg+xml;utf8,<svg
 .empty{display:none; text-align:center; color:var(--muted); padding:60px 20px}
 .empty b{display:block; color:var(--text); font-size:18px; margin-bottom:6px}
 
-/* ---------- Контакты ---------- */
-.contacts-wrap{padding:10px 0 38px}
-#contacts{padding:0}
-.contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px}
-.ccard{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px; min-width:0}
-.ccard > span{display:block; color:var(--muted); font-size:12px; margin-bottom:6px}
-.ccard b{display:block; font-size:15px; font-weight:600; line-height:1.45; overflow-wrap:anywhere}
-.ccard small{display:block; color:var(--muted); font-size:13px; margin-top:3px}
-.ccard a{color:var(--accent-hover)}
-.ccard a:hover{text-decoration:underline}
-
+/* ---------- Контакты в футере ---------- */
 footer{border-top:1px solid var(--line); padding:28px 0 40px; color:var(--muted); font-size:13px}
 footer .f{display:flex; justify-content:space-between; gap:18px 28px; flex-wrap:wrap}
 footer .fcol{display:flex; flex-direction:column; gap:4px; min-width:0}
 footer .fcol b{color:var(--text); font-weight:600}
-footer .fcol a[href^="tel"], footer .fcol a[href^="mailto"]{color:#c7c7c7}
-footer .fcol a[href^="tel"]:hover, footer .fcol a[href^="mailto"]:hover{color:var(--accent-hover)}
-footer .adm{color:#6f6f6f; font-size:12px; padding:2px 0}
-footer .adm:hover{color:var(--accent-hover)}
+footer .fcol a{color:#c7c7c7}
+footer .fcol a:hover{color:var(--accent-hover)}
+footer .fmsgs{display:flex; flex-wrap:wrap; gap:6px 14px}
+footer .charity-link{color:#ffb366}
 
 /* modal */
 .ov{position:fixed; inset:0; background:rgba(0,0,0,.82); z-index:60; display:none;
@@ -219,10 +224,27 @@ footer .adm:hover{color:var(--accent-hover)}
 .vrow b{white-space:nowrap; color:var(--accent-hover)}
 .modal .ds{color:#c7c7c7; font-size:14px; line-height:1.55}
 .modal .acts{display:flex; flex-direction:column; gap:10px; margin-top:auto}
-.btn{display:flex; align-items:center; justify-content:center; gap:9px; padding:14px 18px; border-radius:12px; font-weight:800;
-  font-size:15px; border:none; cursor:pointer; font-family:inherit; transition:.15s}
-.btn.tg{background:var(--accent); color:#000}
-.btn.tg:hover{background:var(--accent-hover); transform:none}
+.contact-ov{z-index:70; padding:20px}
+.cmodal{position:relative; background:var(--card); border:1px solid var(--line); border-radius:20px; width:min(520px,100%); max-height:92vh; overflow:auto; padding:24px}
+.cmodal .close{position:absolute; right:14px; top:14px; width:44px; height:44px; border-radius:50%; border:1px solid var(--line);
+  background:rgba(10,10,10,.8); color:var(--text); font-size:18px; cursor:pointer; z-index:2; display:flex; align-items:center; justify-content:center}
+.cmodal .eyebrow{margin-bottom:8px}
+.cmodal h2{margin:0 0 6px; font-size:22px; letter-spacing:-.01em}
+.cmodal .cnote{margin:0 0 16px; padding-right:34px; color:var(--muted); font-size:13.5px}
+.clist{display:flex; flex-direction:column; gap:8px}
+.cbtn{display:flex; align-items:center; gap:12px; min-height:56px; padding:9px 12px; border:1px solid var(--line); border-radius:12px;
+  background:var(--card2); color:var(--text); transition:border-color .15s}
+.cbtn:hover{border-color:var(--accent)}
+.cbtn .ci{width:38px; height:38px; border-radius:10px; background:rgba(245,124,0,.1); border:1px solid rgba(245,124,0,.25); color:var(--accent-hover);
+  display:flex; align-items:center; justify-content:center; flex:0 0 auto}
+.cbtn .ci svg{width:18px; height:18px}
+.cbtn > span:last-child{display:flex; flex-direction:column; gap:1px; min-width:0}
+.cbtn b{font-size:14.5px; font-weight:600}
+.cbtn small{font-size:12.5px; color:var(--muted); overflow-wrap:anywhere}
+.btn{display:flex; align-items:center; justify-content:center; gap:9px; min-height:44px; padding:14px 18px; border-radius:12px; font-weight:800;
+  font-size:15px; border:none; cursor:pointer; font-family:inherit; transition:.15s; text-align:center}
+.btn.pri{background:var(--accent); color:#000}
+.btn.pri:hover{background:var(--accent-hover); transform:none}
 .btn.ghost{background:var(--card2); color:var(--text); border:1px solid var(--line); font-weight:600; font-size:13.5px; padding:11px}
 .btn.ghost:hover{border-color:#3a3a3a}
 
@@ -272,13 +294,7 @@ h2{font-size:clamp(20px,2.6vw,27px); margin:0 0 8px; letter-spacing:-.015em}
 .scard p{color:var(--muted); font-size:13.5px; margin:0 0 12px}
 .scard ul{margin:0; padding-left:18px; color:#c7c7c7; font-size:13.5px; display:flex; flex-direction:column; gap:6px}
 .scard li::marker{color:var(--accent)}
-.tags{display:flex; flex-wrap:wrap; gap:8px}
-.tags span{border:1px solid var(--line); background:var(--card); color:var(--text); padding:9px 14px; border-radius:999px; font-size:13px; text-transform:none}
-.steps{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; counter-reset:s}
-.step{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; counter-increment:s}
-.step::before{content:"0" counter(s); display:block; font-weight:800; color:var(--accent-hover); font-size:13px; letter-spacing:.08em; margin-bottom:8px}
-.step b{display:block; font-size:14.5px; margin-bottom:6px}
-.step p{margin:0; color:var(--muted); font-size:13px; line-height:1.5}
+.moretags{color:var(--muted); font-size:13px; margin:14px 0 0}
 .specs{display:grid; grid-template-columns:1fr 1fr; gap:12px; align-items:start}
 .srow{display:flex; gap:14px; justify-content:space-between; background:var(--card); border:1px solid var(--line);
   border-radius:12px; padding:13px 15px; font-size:13.5px}
@@ -308,8 +324,6 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13.5px; line-height:1.5
 .cta .t{flex:1; min-width:240px}
 .cta h2{margin:0 0 6px; font-size:22px}
 .cta p{margin:0; color:#c7c7c7; font-size:14px}
-.cta .alt{margin-top:8px; font-size:13px}
-.cta .alt a{color:var(--accent-hover); font-weight:600; display:inline-block; padding:8px 0; margin:-8px 0}
 .cta .btn{white-space:nowrap}
 .engacts{display:flex; flex-wrap:wrap; gap:10px; margin-top:22px}
 .engacts .btn{padding:13px 20px}
@@ -320,16 +334,6 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13.5px; line-height:1.5
 .newarrivals .grid{gap:16px}
 .newarrivals .go{display:inline-block; margin-top:16px; font-weight:700; color:var(--accent-hover); font-size:14px}
 .newarrivals .go:hover{text-decoration:underline}
-
-/* ---------- Как заказать ---------- */
-.howto{margin:32px 0 48px}
-.howto .eyebrow{margin-bottom:8px}
-.howto h2{font-size:clamp(20px,2.6vw,24px); margin:0 0 16px; letter-spacing:-.015em}
-.howsteps{display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
-.hstep{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; text-align:center}
-.hstep .n{display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; border-radius:50%; background:var(--accent); color:#000; font-weight:800; font-size:15px; margin-bottom:12px}
-.hstep h3{font-size:16px; margin:0 0 8px}
-.hstep p{margin:0; color:var(--muted); font-size:13.5px; line-height:1.5}
 
 /* ---------- Благотворительность на главной ---------- */
 .charity-block{margin:32px 0 48px; background:rgba(245,124,0,.06); border:1px solid rgba(245,124,0,.2); border-radius:16px; padding:24px; display:flex; gap:20px; align-items:center; flex-wrap:wrap}
@@ -366,10 +370,13 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13.5px; line-height:1.5
 .back-to-top.on{opacity:1; visibility:visible; transform:translateY(0)}
 .back-to-top:hover{background:var(--accent-hover); transform:translateY(-2px)}
 
+@media (max-width:1080px){
+  .head-contacts .hcontact.mail, .head-contacts .hsep, .hicon .hl{display:none}
+  .hicon{padding:0; width:40px}
+}
 @media (max-width:980px){
   .svc{grid-template-columns:1fr}
   .works{grid-template-columns:1fr 1fr}
-  .steps{grid-template-columns:1fr 1fr}
 }
 @media (max-width:900px){
   .modal{grid-template-columns:1fr; width:100%}
@@ -385,16 +392,22 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13.5px; line-height:1.5
 @media (max-width:380px){
   .modal .info{padding:14px 8px}
   .vrow{font-size:12px; padding:6px 8px; gap:6px}
+  .brand b{display:none}
 }
 @media (max-width:330px){
   .vrow{font-size:10.5px; gap:4px; padding:6px 5px}
 }
 @media (max-width:760px){
   .wrap{padding:0 14px}
+  .head{padding:4px 14px; gap:10px}
   .brand img{width:40px; height:40px}
   .brand b{font-size:15px; letter-spacing:.1em}
   .brand small{display:none}
-  .head .tg{padding:9px 12px; font-size:13px}
+  .head-contacts{gap:4px}
+  .head-contacts .hcontact, .head-contacts .hsep{display:none}
+  .head-contacts .only-mob{display:inline-flex}
+  .hicon{width:44px; height:44px; padding:0}
+  .hicon svg{width:18px; height:18px}
   .hero{padding:22px 0 4px}
   .grid{grid-template-columns:repeat(2,1fr); gap:11px}
   .card .b{padding:10px 10px 12px}
@@ -404,7 +417,6 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13.5px; line-height:1.5
   .card .nm{font-size:13px}
   .card .pr{font-size:14px}
   .chooser-hero{padding:28px 0 0}
-  .howsteps{grid-template-columns:1fr; gap:10px}
   .tiles{grid-template-columns:1fr; gap:12px; padding-bottom:26px; margin-top:18px}
   .tile{min-height:228px}
   .tile h2{font-size:20px}
@@ -416,22 +428,43 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13.5px; line-height:1.5
   .seg .only-m{display:inline}
   .back{margin-left:0; font-size:12.5px}
   .svc{grid-template-columns:1fr}
-  .steps{grid-template-columns:1fr 1fr}
   .specs{grid-template-columns:1fr}
   .srow{flex-direction:column; align-items:flex-start; gap:5px}
   .srow b{text-align:left}
-  section{scroll-margin-top:42px}
-  .contact-grid{grid-template-columns:1fr; gap:10px}
+  section{scroll-margin-top:56px}
   footer .f{flex-direction:column; gap:14px}
   .works{grid-template-columns:1fr}
   .cta{padding:20px; margin-bottom:30px}
   .cta h2{font-size:19px}
   .ov{padding:0; align-items:flex-end}
   .modal{border-radius:20px 20px 0 0; max-height:94vh}
+  .cmodal{border-radius:20px 20px 0 0; width:100%; padding:20px 16px}
 }
 </style>
 </head>
 <body>
+
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-phone" viewBox="0 0 24 24">
+      <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24">
+      <rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M3.5 7 12 13l8.5-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24">
+      <path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.8h-.004a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 012.89 6.99c0 5.45-4.44 9.88-9.89 9.88m8.41-18.3A11.82 11.82 0 0012.05 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 005.69 1.45c6.55 0 11.89-5.34 11.89-11.9 0-3.17-1.23-6.16-3.48-8.4" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-viber" viewBox="0 0 24 24">
+      <path d="M12 3C6.9 3 3 6.6 3 11.1c0 2.2 1 4.1 2.7 5.5L5 21l3.2-1.4c1.2.5 2.5.7 3.8.7 5.1 0 9-3.6 9-8.1S17.1 3 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M15.3 13.5v1.2c0 .5-.4.9-1 .9-4.2-.3-7.5-3.6-7.8-7.8 0-.6.4-1 1-1h1.2c.4 0 .8.3.9.8.1.5.3 1 .5 1.4.1.3 0 .7-.3.9l-.5.5c.6 1.1 1.5 2 2.6 2.6l.5-.5c.2-.3.6-.4.9-.3.4.2.9.4 1.4.5.5.1.8.5.8.9z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-tg" viewBox="0 0 24 24">
+      <path d="M21.7 2.3 1.9 10.1c-.9.4-.9 1.7 0 2.1l5 1.8 1.9 5.8c.3.9 1.4 1.1 2 .4l2.8-2.9 4.8 3.5c.8.6 1.9.1 2.1-.9l3-15.1c.2-1.2-1-2.1-2.1-1.5z" fill="currentColor"/>
+    </symbol>
+  </defs>
+</svg>
 
 <header>
   <div class="wrap head">
@@ -439,7 +472,15 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13.5px; line-height:1.5
       <img src="logo.png" alt="DADPRINT">
       <span><b>DADPRINT</b><small>3D-печать фигурок и инженерных деталей</small></span>
     </a>
-    <a class="tg" href="https://t.me/dadpayne" target="_blank" rel="noopener">Telegram</a>
+    <div class="head-contacts">
+      <a class="hcontact phone" href="tel:+375336141668"><svg aria-hidden="true"><use href="#i-phone"/></svg><span>+375 (33) 614-16-68</span></a>
+      <a class="hcontact mail" href="mailto:dadprint@inbox.ru"><svg aria-hidden="true"><use href="#i-mail"/></svg><span>dadprint@inbox.ru</span></a>
+      <span class="hsep" aria-hidden="true"></span>
+      <a class="hicon only-mob phone" href="tel:+375336141668" aria-label="Позвонить: +375 (33) 614-16-68" title="Позвонить"><svg aria-hidden="true"><use href="#i-phone"/></svg></a>
+      <a class="hicon wa" href="https://wa.me/375336141668" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg><span class="hl">WhatsApp</span></a>
+      <a class="hicon viber" href="viber://chat?number=%2B375336141668" aria-label="Viber" title="Viber"><svg aria-hidden="true"><use href="#i-viber"/></svg><span class="hl">Viber</span></a>
+      <a class="hicon tg" href="https://t.me/dadpayne" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram"><svg aria-hidden="true"><use href="#i-tg"/></svg><span class="hl">Telegram</span></a>
+    </div>
   </div>
 </header>
 
@@ -456,7 +497,7 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13.5px; line-height:1.5
       <span class="in">
         <span class="kick">Каталог</span>
         <h2>Фигурки и игрушки</h2>
-        <p>Котики, драконы, брелоки и держатели. Цены в BYN, заказ в Telegram.</p>
+        <p>Котики, драконы, брелоки и держатели. Цены в BYN, заказ в WhatsApp, Viber или Telegram.</p>
         <span class="go">Смотреть каталог →</span>
       </span>
     </a>
@@ -473,28 +514,6 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13.5px; line-height:1.5
     </a>
   </div>
 
-  <div class="howto">
-    <div class="eyebrow">Как заказать</div>
-    <h2>Три шага к вашей фигурке</h2>
-    <div class="howsteps">
-      <div class="hstep">
-        <span class="n">1</span>
-        <h3>Выберите в каталоге</h3>
-        <p>Посмотрите фигурки, цены и варианты размеров.</p>
-      </div>
-      <div class="hstep">
-        <span class="n">2</span>
-        <h3>Напишите в Telegram</h3>
-        <p>Пришлите название или фото — уточним детали и стоимость.</p>
-      </div>
-      <div class="hstep">
-        <span class="n">3</span>
-        <h3>Получите заказ</h3>
-        <p>Печатаем и отправляем по Беларуси или передаём лично.</p>
-      </div>
-    </div>
-  </div>
-
   <div class="charity-block" id="charityBlock">
     <div class="t">
       <span class="eyebrow">Благотворительность</span>
@@ -504,7 +523,7 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13.5px; line-height:1.5
     <div class="stats" id="charityStats">
       <!-- заполняется JS -->
     </div>
-    <a class="btn tg" href="charity.html">Открыть отчёт →</a>
+    <a class="btn pri" href="charity.html">Открыть отчёт →</a>
   </div>
 
   <div class="newarrivals">
@@ -526,7 +545,7 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13.5px; line-height:1.5
   <div class="hero">
     <h1>Фигурки, которые печатаем сами</h1>
     <p>Котики, драконы, змеи, брелоки и держатели. Всё из фотографий ниже — можно заказать в любом цвете.</p>
-    <div class="meta"><span id="models">34 модели</span><span>Цены в BYN</span><span>Заказ в Telegram</span><span>Беларусь</span></div>
+    <div class="meta"><span id="models">34 модели</span><span>Цены в BYN</span><span>WhatsApp · Viber · Telegram</span><span>Беларусь</span></div>
   </div>
 
   <div class="searchbar">
@@ -571,34 +590,33 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13.5px; line-height:1.5
 
   <div class="hero">
     <div class="eyebrow">Инженерные работы · Беларусь</div>
-    <h1>Печатаем, сканируем и восстанавливаем геометрию</h1>
-    <p>Техническая 3D-печать по чертежу, образцу или скану. Снимаем размеры с деталей, делаем CAD-модель и печатаем замену — от единичного прототипа до небольшой серии.</p>
+    <h1>Напечатаем деталь по чертежу, фото или образцу</h1>
+    <p>Пришлите чертёж, фото или саму деталь. Снимем размеры, сделаем CAD-модель, если её нет, и напечатаем замену — от единичного прототипа до небольшой серии.</p>
     <div class="meta">
-      <span>Детали и корпуса</span>
       <span>до 420×420×480 мм</span>
       <span>PLA · PETG · TPU</span>
+      <span>Печать — 1–3 дня</span>
       <span>Стоимость — от 60 BYN</span>
     </div>
     <div class="engacts">
-      <a class="btn tg js-tg" href="https://t.me/dadpayne" target="_blank" rel="noopener">Обсудить задачу в Telegram</a>
+      <a class="btn pri js-contact" href="#contacts">Обсудить задачу</a>
       <a class="btn ghost" href="#services">Что мы делаем</a>
     </div>
   </div>
 
   <section id="services">
-    <h2>Три направления</h2>
-    <p class="lead">Можно заказать что-то одно или весь путь целиком: от сломанной детали до готового изделия.</p>
+    <h2>Что делаем</h2>
+    <p class="lead">Можно заказать что-то одно или весь путь целиком: от сломанной детали до готовой замены.</p>
     <div class="svc">
       <div class="scard">
         <div class="ic">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 3v9m0 0l8-4.5M12 12L4 7.5"/></svg>
         </div>
         <h3>Техническая 3D-печать</h3>
-        <p>Функциональные детали, где важны прочность и точность, а не только внешний вид.</p>
+        <p>Функциональные детали, где важны прочность и точность.</p>
         <ul>
           <li>Корпуса, панели, кронштейны</li>
           <li>Шестерни, втулки, вкладыши</li>
-          <li>Оснастка, кондукторы, шаблоны</li>
           <li>Прототипы и мелкая серия</li>
         </ul>
       </div>
@@ -607,11 +625,10 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13.5px; line-height:1.5
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 011-1h3M20 8V5a1 1 0 00-1-1h-3M4 16v3a1 1 0 001 1h3M20 16v3a1 1 0 01-1 1h-3"/><path d="M4 12h16"/></svg>
         </div>
         <h3>3D-сканирование</h3>
-        <p>Оцифровка реальных объектов, когда чертежей нет или нужно проверить геометрию.</p>
+        <p>Оцифровка объектов, когда нет чертежей или нужно проверить геометрию.</p>
         <ul>
-          <li>Скан деталей и корпусов</li>
-          <li>Контроль после печати или износа</li>
-          <li>Подготовка к восстановлению модели</li>
+          <li>Детали и корпуса</li>
+          <li>Контроль геометрии после износа</li>
           <li>Форматы STL, PLY, OBJ</li>
         </ul>
       </div>
@@ -620,54 +637,26 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13.5px; line-height:1.5
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 10-2.3 5.7"/><path d="M20 5v7h-7"/></svg>
         </div>
         <h3>Реверс-инжиниринг</h3>
-        <p>Восстанавливаем CAD-модель по образцу, скану или эскизу — с поправкой на реальные допуски.</p>
+        <p>Восстанавливаем CAD-модель по образцу, скану или эскизу — с поправкой на посадки.</p>
         <ul>
           <li>Обмер и построение модели</li>
           <li>STEP/STL для печати и станков</li>
-          <li>Доработка посадок и креплений</li>
           <li>Замена снятых с производства деталей</li>
         </ul>
       </div>
     </div>
+    <p class="moretags">Также: оснастка и кондукторы · заглушки и переходники · макеты для литья · замена сломанных деталей</p>
   </section>
 
   <section>
-    <h2>Что можем напечатать</h2>
-    <p class="lead">Если детали нет в списке — это не значит, что мы её не сделаем. Опишите задачу, предложим решение.</p>
-    <div class="tags">
-      <span>Корпуса и панели</span>
-      <span>Кронштейны и держатели</span>
-      <span>Шестерни и втулки</span>
-      <span>Заглушки и переходники</span>
-      <span>Оснастка и кондукторы</span>
-      <span>Прототипы</span>
-      <span>Замена сломанных деталей</span>
-      <span>Макеты и модели для литья</span>
-    </div>
-  </section>
-
-  <section>
-    <h2>Как проходит работа</h2>
-    <p class="lead">Понятный процесс без сюрпризов: сначала оцениваем задачу и называем стоимость.</p>
-    <div class="steps">
-      <div class="step"><b>Задача</b><p>Присылаете фото, чертёж или саму деталь. Уточняем назначение, нагрузку и условия.</p></div>
-      <div class="step"><b>Модель или скан</b><p>Строим CAD по размерам либо оцифровываем образец и готовим файл к печати.</p></div>
-      <div class="step"><b>Согласование</b><p>Показываем модель и стоимость, при необходимости правим посадки и толщины.</p></div>
-      <div class="step"><b>Печать и передача</b><p>Печатаем, проверяем геометрию и передаём готовую деталь удобным способом.</p></div>
-    </div>
-  </section>
-
-  <section>
-    <h2>Материалы и точность</h2>
-    <p class="lead">Материал подбираем под нагрузку, температуру и внешний вид. Точность и сроки зависят от конкретной детали.</p>
+    <h2>Материалы, сроки и стоимость</h2>
+    <p class="lead">Основные материалы и ориентиры по срокам и цене. Точные условия зависят от детали.</p>
     <div class="specs">
-      <div class="srow"><span>Технологии</span><b>FDM</b></div>
-      <div class="srow"><span>Материалы</span><b>PLA, PETG, TPU, ABS, ASA, нейлон, поликарбонат, полипропилен и сополимеры</b></div>
+      <div class="srow"><span>Материалы</span><b>PLA, PETG, TPU, ABS, ASA, нейлон, поликарбонат, полипропилен</b></div>
       <div class="srow"><span>Габариты</span><b>до 420×420×480 мм (PLA, PETG, TPU); остальные материалы — по согласованию</b></div>
-      <div class="srow"><span>Точность</span><b>десятые доли мм</b></div>
       <div class="srow"><span>Сроки</span><b>печать — 1–3 дня, скан и модель — 2–5 дней; срочно — по договорённости</b></div>
-      <div class="srow"><span>Постобработка</span><b>по необходимости</b></div>
       <div class="srow"><span>Стоимость</span><b>от 60 BYN, по оценке задачи</b></div>
+      <div class="srow"><span>Точность</span><b>десятые доли мм</b></div>
     </div>
   </section>
 
@@ -681,23 +670,15 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13.5px; line-height:1.5
     <h2>Частые вопросы</h2>
     <details>
       <summary>Нужен ли готовый чертёж?</summary>
-      <p>Нет. Достаточно фото с размерами, эскиза или самой детали. Если есть чертёж в PDF, STEP или DXF — отлично, это ускорит работу.</p>
-    </details>
-    <details>
-      <summary>В каком виде присылать файлы?</summary>
-      <p>Подойдёт STEP, STL, DXF или PDF, а также фото и эскиз с размерами. Если файла нет — достаточно самой детали или её обмеров: чем точнее размеры и допуски, тем меньше правок на согласовании.</p>
+      <p>Нет. Достаточно фото с размерами, эскиза или самой детали. Если есть файл — подойдёт STEP, STL, DXF или PDF: это ускорит работу.</p>
     </details>
     <details>
       <summary>Можно ли сделать деталь по образцу?</summary>
       <p>Да. Оцифровываем образец, строим модель, при необходимости усиливаем слабые места и печатаем замену. Если деталь изношена, восстановим геометрию по сохранившимся участкам.</p>
     </details>
     <details>
-      <summary>Сколько стоит?</summary>
-      <p>Стоимость зависит от объёма, материала, точности и постобработки. Чаще всего инженерная работа стоит от 60 BYN; точную цену называем после оценки задачи — до начала работы.</p>
-    </details>
-    <details>
-      <summary>Сколько времени занимает?</summary>
-      <p>Печать обычно занимает 1–3 дня, сканирование и построение модели — 2–5 дней. Точный срок скажем после оценки задачи; срочные заказы обсуждаем отдельно.</p>
+      <summary>Сколько стоит и сколько ждать?</summary>
+      <p>Чаще всего инженерная работа стоит от 60 BYN. Печать обычно занимает 1–3 дня, сканирование и построение модели — 2–5 дней. Точную цену и срок называем после оценки задачи — до начала работы; срочные заказы обсуждаем отдельно.</p>
     </details>
     <details>
       <summary>Работаете с юрлицами?</summary>
@@ -716,43 +697,51 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13.5px; line-height:1.5
   <div class="cta">
     <div class="t">
       <h2>Опишите задачу</h2>
-      <p>Пришлите фото, размеры или файл — скажем, что реально сделать, и назовём стоимость.</p>
-      <p class="alt">Или напрямую: <a href="tel:+375336141668">+375 (33) 614-16-68</a> · <a href="mailto:dadprint@inbox.ru">dadprint@inbox.ru</a></p>
+      <p>Пришлите фото, чертёж или файл — скажем, что реально сделать, и назовём стоимость.</p>
     </div>
-    <a class="btn tg js-tg" href="https://t.me/dadpayne" target="_blank" rel="noopener">Написать в Telegram</a>
+    <a class="btn pri js-contact" href="#contacts">Связаться</a>
   </div>
 </div>
 
-<div class="wrap contacts-wrap">
-  <section id="contacts">
-    <div class="eyebrow">Контакты</div>
-    <h2>Как связаться</h2>
-    <p class="lead">Адрес, телефон и электронная почта для связи.</p>
-    <div class="contact-grid">
-      <div class="ccard"><span>Адрес</span><b>Беларусь, г. Орша, ул. Мира, 8</b></div>
-      <div class="ccard"><span>Телефон</span><b><a href="tel:+375336141668">+375 (33) 614-16-68</a></b></div>
-      <div class="ccard"><span>Email</span><b><a href="mailto:dadprint@inbox.ru">dadprint@inbox.ru</a></b></div>
-      <div class="ccard"><span>Реквизиты</span><b>ИП Семенько Александр Сергеевич</b><small>УНП 392033658</small></div>
-    </div>
-  </section>
-</div>
-
-<footer>
+<footer id="contacts">
   <div class="wrap f">
     <div class="fcol">
       <b>DADPRINT · 3D-печать на заказ</b>
       <span>ИП Семенько Александр Сергеевич · УНП 392033658</span>
+      <span><a class="charity-link" href="charity.html">♥ Благотворительность</a></span>
     </div>
     <div class="fcol">
+      <b>Контакты</b>
       <span>Беларусь, г. Орша, ул. Мира, 8</span>
-      <span><a href="tel:+375336141668">+375 (33) 614-16-68</a> · <a href="mailto:dadprint@inbox.ru">dadprint@inbox.ru</a></span>
+      <span><a href="tel:+375336141668">+375 (33) 614-16-68</a></span>
+      <span><a href="mailto:dadprint@inbox.ru">dadprint@inbox.ru</a></span>
     </div>
     <div class="fcol">
-      <span>Заказ и вопросы: <a href="https://t.me/dadpayne" target="_blank" rel="noopener">t.me/dadpayne</a></span>
-      <span style="display:flex;gap:16px;align-items:center"><a class="adm" href="charity.html" style="color:#ffb366">♥ Благотворительность</a><a class="adm" href="admin.html">Админка</a></span>
+      <b>Мессенджеры</b>
+      <span class="fmsgs">
+        <a href="https://wa.me/375336141668" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="viber://chat?number=%2B375336141668">Viber</a>
+        <a href="https://t.me/dadpayne" target="_blank" rel="noopener">Telegram</a>
+      </span>
     </div>
   </div>
 </footer>
+
+<div class="ov contact-ov" id="contactOv">
+  <div class="cmodal" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
+    <button type="button" class="close" aria-label="Закрыть">✕</button>
+    <div class="eyebrow">Связь</div>
+    <h2 id="contactTitle">Как удобнее связаться?</h2>
+    <p class="cnote" id="contactNote">Выберите удобный канал — ответим и уточним детали.</p>
+    <div class="clist">
+      <a class="cbtn" data-ch="phone" href="tel:+375336141668"><span class="ci"><svg aria-hidden="true"><use href="#i-phone"/></svg></span><span><b>Позвонить</b><small>+375 (33) 614-16-68</small></span></a>
+      <a class="cbtn" data-ch="wa" href="https://wa.me/375336141668" target="_blank" rel="noopener"><span class="ci"><svg aria-hidden="true"><use href="#i-wa"/></svg></span><span><b>WhatsApp</b><small>Написать в WhatsApp</small></span></a>
+      <a class="cbtn" data-ch="viber" href="viber://chat?number=%2B375336141668"><span class="ci"><svg aria-hidden="true"><use href="#i-viber"/></svg></span><span><b>Viber</b><small>Написать в Viber</small></span></a>
+      <a class="cbtn" data-ch="tg" href="https://t.me/dadpayne" target="_blank" rel="noopener"><span class="ci"><svg aria-hidden="true"><use href="#i-tg"/></svg></span><span><b>Telegram</b><small>Написать в Telegram</small></span></a>
+      <a class="cbtn" data-ch="mail" href="mailto:dadprint@inbox.ru"><span class="ci"><svg aria-hidden="true"><use href="#i-mail"/></svg></span><span><b>Email</b><small>dadprint@inbox.ru</small></span></a>
+    </div>
+  </div>
+</div>
 
 <div class="ov" id="ov">
   <div class="modal" id="modal" role="dialog" aria-modal="true"></div>
@@ -763,6 +752,10 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13.5px; line-height:1.5
 <script>
 let PRODUCTS = [];
 const TG = 'https://t.me/dadpayne';
+const WA = 'https://wa.me/375336141668';
+const VIBER = 'viber://chat?number=%2B375336141668';
+const PHONE = '+375336141668';
+const MAIL = 'dadprint@inbox.ru';
 
 const grid = document.getElementById('grid');
 const chips = document.getElementById('chips');
@@ -773,6 +766,68 @@ const empty = document.getElementById('empty');
 const ov = document.getElementById('ov');
 const modal = document.getElementById('modal');
 let lastFocused = null;
+
+/* ---------- Выбор канала связи ---------- */
+const contactOv = document.getElementById('contactOv');
+const contactNote = document.getElementById('contactNote');
+let contactLastFocused = null;
+function contactHref(kind, text, subject){
+  const t = text ? encodeURIComponent(text) : '';
+  const subj = encodeURIComponent(subject || 'Запрос с сайта DADPRINT');
+  if (kind === 'phone') return 'tel:' + PHONE;
+  if (kind === 'wa') return WA + (t ? '?text=' + t : '');
+  if (kind === 'viber') return VIBER;
+  if (kind === 'tg') return TG + (t ? '?text=' + t : '');
+  if (kind === 'mail') return 'mailto:' + MAIL + '?subject=' + subj + (t ? '&body=' + t : '');
+  return '#contacts';
+}
+function openContact(kind, p){
+  if (!contactOv) return;
+  let note = 'Выберите удобный канал — ответим и уточним детали.';
+  let msg = '', subj = '';
+  if (kind === 'order' && p) {
+    msg = `Здравствуйте! Хочу заказать: ${p.name} (${priceLabel(p)}).`;
+    subj = `Заказ: ${p.name}`;
+    note = `Заказ: ${p.name} (${priceLabel(p)}). Выберите удобный канал — подтвердим наличие и уточним детали.`;
+  } else if (kind === 'eng') {
+    msg = 'Здравствуйте! Задача по инженерной работе: ';
+    subj = 'Инженерная задача';
+    note = 'Опишите задачу: что нужно напечатать, есть ли чертёж, фото или образец. Выберите удобный канал.';
+  }
+  contactOv.querySelectorAll('.cbtn').forEach(a => { a.href = contactHref(a.dataset.ch, msg, subj); });
+  if (contactNote) contactNote.textContent = note;
+  contactLastFocused = document.activeElement;
+  contactOv.classList.add('on');
+  document.body.style.overflow = 'hidden';
+  const first = contactOv.querySelector('.cbtn');
+  const closeBtn = contactOv.querySelector('.close');
+  if (first) first.focus(); else if (closeBtn) closeBtn.focus();
+}
+function closeContact(){
+  if (!contactOv || !contactOv.classList.contains('on')) return;
+  contactOv.classList.remove('on');
+  if (!ov.classList.contains('on')) document.body.style.overflow = '';
+  if (contactLastFocused && contactLastFocused.isConnected) contactLastFocused.focus();
+  contactLastFocused = null;
+}
+if (contactOv) {
+  contactOv.addEventListener('click', e => {
+    if (e.target === contactOv || e.target.closest('.close')) closeContact();
+  });
+}
+document.addEventListener('click', e => {
+  const order = e.target.closest ? e.target.closest('.js-order') : null;
+  const contact = e.target.closest ? e.target.closest('.js-contact') : null;
+  if (!order && !contact) return;
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+  e.preventDefault();
+  if (order) {
+    const p = PRODUCTS.find(x => x.id === +(order.dataset.id || 0));
+    openContact(p ? 'order' : 'general', p || null);
+  } else {
+    openContact(contact.closest('#engView') ? 'eng' : 'general');
+  }
+});
 
 /* красивые всплывающие подсказки для элементов с data-tip */
 const tipEl = document.getElementById('tip');
@@ -976,7 +1031,7 @@ function renderNewArrivals(){
         <div class="cat">${esc(p.cat)}</div>
         <div class="nm">${esc(p.name)}</div>
         <div class="pr">${priceLabel(p)}</div>
-        <div class="order"><a class="btn" href="${TG}?text=${encodeURIComponent('Здравствуйте! Хочу заказать: ' + p.name + ' (' + priceLabel(p) + ').')}" target="_blank" rel="noopener">Заказать в Telegram</a></div>
+        <div class="order"><a class="btn js-order" href="#contacts" data-id="${p.id}">Заказать</a></div>
       </div>
     </article>`).join('');
   ensureNewGridListener();
@@ -1052,7 +1107,6 @@ function openCard(id, photoIdx){
   const showList = out.length > 1 || !!tail || (out.length === 1 && out[0].label && !/^цена$/i.test(out[0].label));
   const rows = !showList ? '' : out.map(v => `<div class="vrow"><span>${esc(v.label || 'Цена')}</span><b>${esc(v.price)}</b></div>`).join('')
     + (tail ? `<div class="vrow"><span>${esc(tail)}</span></div>` : '');
-  const msg = encodeURIComponent(`Здравствуйте! Хочу заказать: ${p.name} (${priceLabel(p)}).`);
   const isCharity = (p.badges || []).includes('благотворительность');
   const don = isCharity ? charityAmount(p.price) : null;
   modal.innerHTML = `
@@ -1075,7 +1129,7 @@ function openCard(id, photoIdx){
         : `С этой фигурки часть суммы уходит в ${CHARITY_ORG} — помощь животным.`}
         <a href="charity.html">Отчёт →</a></span></div>` : ''}
       <div class="acts">
-        <a class="btn tg" href="${TG}?text=${msg}" target="_blank" rel="noopener">Заказать в Telegram</a>
+        <a class="btn pri js-order" href="#contacts" data-id="${p.id}">Заказать</a>
         ${p.video ? `<a class="btn ghost" href="${esc(p.video)}" target="_blank" rel="noopener">Видеообзор</a>` : ''}
         ${p.link ? `<a class="btn ghost" href="${esc(p.link)}" target="_blank" rel="noopener">${p.link.includes('teletype') ? 'Каталог цветов' : 'Полезная ссылка'}</a>` : ''}
       </div>
@@ -1112,7 +1166,11 @@ modal.addEventListener('error', e => {
   im.dataset.fb = '1';
   im.src = im.dataset.full;
 }, true);
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCard(); });
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  if (contactOv && contactOv.classList.contains('on')) closeContact();
+  else closeCard();
+});
 
 q.addEventListener('input', render);
 sort.addEventListener('change', render);
@@ -1205,8 +1263,6 @@ function initFigTileSlides(){
 const chooser = document.getElementById('chooser');
 const figView = document.getElementById('figView');
 const engView = document.getElementById('engView');
-const ENG_TEXT = encodeURIComponent('Здравствуйте! Задача по инженерной работе: ');
-document.querySelectorAll('#engView .js-tg').forEach(a => { a.href = TG + '?text=' + ENG_TEXT; });
 
 let worksLoaded = false;
 async function loadWorks(){
@@ -1309,7 +1365,7 @@ function renderPage(list){
         <div class="cat">${esc(p.cat)}</div>
         <div class="nm">${esc(p.name)}</div>
         <div class="pr">${priceLabel(p)}</div>
-        <div class="order"><a class="btn" href="${TG}?text=${encodeURIComponent('Здравствуйте! Хочу заказать: ' + p.name + ' (' + priceLabel(p) + ').')}" target="_blank" rel="noopener">Заказать в Telegram</a></div>
+        <div class="order"><a class="btn js-order" href="#contacts" data-id="${p.id}">Заказать</a></div>
       </div>
     </article>`).join('');
 }
