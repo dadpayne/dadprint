@@ -64,7 +64,7 @@ textarea{min-height:76px;resize:vertical}
 .mfoot .grow{flex:1}
 .photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .ptile{display:flex;flex-direction:column;min-width:0}
-.pim{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#0b0d10;cursor:pointer}
+.pim{position:relative;aspect-ratio:4/3;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#0b0d10;cursor:pointer}
 .ptile:first-child .pim{cursor:default}
 .pim img{width:100%;height:100%;object-fit:cover}
 .ptile .x{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;border:1px solid #3a414d;z-index:2;
@@ -159,7 +159,7 @@ textarea{min-height:76px;resize:vertical}
         <div class="phadd">
           <button class="btn" id="pick">Добавить фото</button>
           <input id="file" type="file" accept="image/*" multiple>
-          <div class="hint">До 3 фото. Под каждым укажите, что на нём; первое фото — обложка (нажмите на фото, чтобы сделать его обложкой).</div>
+          <div class="hint">До 3 фото, желательно горизонтальные 4:3. Под каждым укажите, что на нём; первое фото — обложка (нажмите на фото, чтобы сделать его обложкой).</div>
         </div>
       </div>
     </div>
