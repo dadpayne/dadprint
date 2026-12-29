@@ -3,7 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0a0a0a">
+<meta name="theme-color" content="#ffffff">
+<script>
+(function(){
+  var dark = false, t = 'light';
+  try { dark = localStorage.getItem('dadprint_theme') === 'dark'; } catch (e) {}
+  if (dark) t = 'dark';
+  document.documentElement.setAttribute('data-theme', t);
+  var m = document.querySelector('meta[name="theme-color"]');
+  if (m) m.setAttribute('content', dark ? '#0a0a0a' : '#ffffff');
+})();
+</script>
 <title>DADPRINT — благотворительность и открытый отчёт</title>
 <meta name="description" content="Открытый отчёт DADPRINT: с каждой проданной фигурки часть суммы уходит в МБОО помощи животным «ЗООшанс».">
 <link rel="icon" href="logo.png" type="image/png">
@@ -12,7 +22,7 @@
 <meta property="og:url" content="https://dadpayne.github.io/dadprint/charity.html">
 <meta property="og:title" content="DADPRINT — благотворительность и открытый отчёт">
 <meta property="og:description" content="Открытый отчёт: сколько собрано и переведено в «ЗООшанс» с продаж фигурок DADPRINT.">
-<meta property="og:image" content="https://dadpayne.github.io/dadprint/og/cover-56a239be-787eb6.jpg">
+<meta property="og:image" content="https://dadpayne.github.io/dadprint/og/cover-89306c3e-561e35.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/jpeg">
@@ -21,12 +31,26 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="DADPRINT — благотворительность и открытый отчёт">
 <meta name="twitter:description" content="Сколько собрано и переведено в «ЗООШанс» с продаж фигурок DADPRINT.">
-<meta name="twitter:image" content="https://dadpayne.github.io/dadprint/og/cover-56a239be-787eb6.jpg">
+<meta name="twitter:image" content="https://dadpayne.github.io/dadprint/og/cover-89306c3e-561e35.jpg">
 <style>
+/* Светлая тема — по умолчанию; тёмная включается переключателем (data-theme="dark") */
 :root{
-  --bg:#0a0a0a; --card:#141414; --card2:#1c1c1c; --line:#2a2a2a;
-  --text:#ffffff; --muted:#8a8a8a; --accent:#f57c00; --accent-hover:#ff9800;
+  --bg:#ffffff; --card:#f6f6f6; --card2:#ececec; --line:#d9d9d9; --line-hover:#b5b5b5;
+  --text:#141414; --text-soft:#333333; --muted:#595959; --faint:#6e6e6e;
+  --accent:#f57c00; --accent-hover:#ff9800; --accent-text:#b24a00; --accent-ink:#a94400;
+  --charity-text:#7a3400; --charity-link:#a44400;
+  --focus:#b24a00;
   --radius:16px;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#0a0a0a; --card:#141414; --card2:#1c1c1c; --line:#2a2a2a; --line-hover:#3a3a3a;
+  --text:#ffffff; --text-soft:#c7c7c7; --muted:#8a8a8a; --faint:#7e7e7e;
+  --accent:#f57c00; --accent-hover:#ff9800; --accent-text:#ff9800; --accent-ink:#f57c00;
+  --charity-text:#ffd9b3; --charity-link:#ffb366;
+  --focus:#f57c00;
+  --radius:16px;
+  color-scheme:dark;
 }
 *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
@@ -34,10 +58,11 @@ body{
   background:var(--bg);
   color:var(--text); font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
 }
-a{color:var(--accent-hover); text-decoration:none}
+a{color:var(--accent-text); text-decoration:none}
 img{display:block; max-width:100%}
 .wrap{max-width:860px; margin:0 auto; padding:0 18px}
 header{position:sticky; top:0; z-index:40; background:var(--bg); border-bottom:1px solid var(--line)}
+header .wrap{max-width:980px}
 .head{display:flex; align-items:center; gap:14px; padding:10px 18px}
 .brand{display:flex; align-items:center; gap:12px; min-width:0; min-height:44px; color:var(--text)}
 .brand img{width:46px; height:46px; border-radius:12px; object-fit:cover; background:#000; outline:1px solid var(--line); outline-offset:-1px}
@@ -45,36 +70,48 @@ header{position:sticky; top:0; z-index:40; background:var(--bg); border-bottom:1
 .brand small{display:block; color:var(--muted); font-size:12px; letter-spacing:.04em}
 .head-contacts{margin-left:auto; display:flex; align-items:center; gap:6px; min-width:0}
 .hcontact{display:inline-flex; align-items:center; gap:6px; min-height:44px; color:var(--text); font-size:13.5px; font-weight:600; white-space:nowrap; transition:color .15s}
-.hcontact:hover{color:var(--accent-hover)}
-.hcontact svg{width:16px; height:16px; flex:0 0 auto; color:var(--accent-hover)}
+.hcontact:hover{color:var(--accent-text)}
+.hcontact svg{width:16px; height:16px; flex:0 0 auto; color:var(--accent-text)}
 .hsep{width:1px; height:24px; background:var(--line); margin:0 2px}
 .hicon{display:inline-flex; align-items:center; justify-content:center; gap:6px; min-width:40px; height:40px; padding:0 10px; border:1px solid var(--line);
-  border-radius:10px; background:var(--card); color:#c7c7c7; font-size:12.5px; font-weight:600; white-space:nowrap; transition:border-color .15s, color .15s}
-.hicon:hover{border-color:var(--accent); color:var(--accent-hover)}
+  border-radius:10px; background:var(--card); color:var(--text-soft); font-size:12.5px; font-weight:600; white-space:nowrap; transition:border-color .15s, color .15s}
+.hicon:hover{border-color:var(--accent); color:var(--accent-text)}
 .hicon svg{width:17px; height:17px; flex:0 0 auto}
+.themebtn{display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto; width:40px; height:40px; padding:0; border:1px solid var(--line);
+  border-radius:10px; background:var(--card); color:var(--text-soft); cursor:pointer; transition:border-color .15s, color .15s}
+.themebtn:hover{border-color:var(--accent); color:var(--accent-text)}
+.themebtn:focus-visible{outline:2px solid var(--focus); outline-offset:2px}
+.themebtn svg{display:block; width:18px; height:18px; flex:0 0 auto}
+.themebtn .ic-sun{display:none}
+:root[data-theme="dark"] .themebtn .ic-sun{display:block}
+:root[data-theme="dark"] .themebtn .ic-moon{display:none}
 .only-mob{display:none}
-@media (max-width:700px){
-  .head-contacts .hcontact, .head-contacts .hsep, .hicon .hl{display:none}
+@media (max-width:920px){
+  .head-contacts .hcontact.mail, .head-contacts .hsep, .hicon .hl{display:none}
   .hicon{padding:0; width:40px}
 }
-@media (max-width:579px){
+@media (max-width:760px){
   .head{padding:4px 14px; gap:10px}
   .brand img{width:40px; height:40px}
   .brand b{font-size:15px; letter-spacing:.1em}
   .brand small{display:none}
   .head-contacts{gap:4px}
+  .head-contacts .hcontact{display:none}
   .head-contacts .only-mob{display:inline-flex}
   .hicon{width:44px; height:44px; padding:0}
   .hicon svg{width:18px; height:18px}
+  .themebtn{width:44px; height:44px}
+  .themebtn svg{width:18px; height:18px}
 }
-@media (max-width:380px){
-  .brand b{display:none}
+@media (max-width:440px){
+  .brand{justify-content:center; width:44px; min-height:44px}
+  .brand b, .brand span{display:none}
 }
 
 .hero{padding:34px 0 8px}
-.eyebrow{display:inline-flex; align-items:center; gap:7px; color:var(--accent-hover); font-size:12.5px; border:1px solid rgba(245,124,0,.42);
+.eyebrow{display:inline-flex; align-items:center; gap:7px; color:var(--accent-text); font-size:12.5px; border:1px solid rgba(245,124,0,.42);
   background:var(--card); padding:6px 12px; border-radius:999px; margin-bottom:14px}
-.eyebrow::before{content:'♥'; color:var(--accent)}
+.eyebrow::before{content:'♥'; color:var(--accent-ink)}
 .hero h1{font-size:clamp(25px,4vw,37px); margin:0 0 10px; letter-spacing:-.02em}
 .hero p{margin:0; color:var(--muted); max-width:620px; font-size:15.5px}
 .hero p b{color:var(--text)}
@@ -82,12 +119,12 @@ header{position:sticky; top:0; z-index:40; background:var(--bg); border-bottom:1
 .stats{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:24px 0 22px}
 .stat{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:16px 16px 14px}
 .stat b{display:block; font-size:clamp(20px,3.2vw,28px); line-height:1.1; letter-spacing:-.02em}
-.stat.main b{color:var(--accent-hover)}
+.stat.main b{color:var(--accent-text)}
 .stat span{display:block; color:var(--muted); font-size:12.5px; margin-top:6px}
 
 .org{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:18px 18px 16px; margin:0 0 14px;
   display:grid; grid-template-columns:1fr auto; gap:14px; align-items:center}
-.org h2{margin:0 0 6px; font-size:12.5px; color:var(--accent-hover); font-weight:600; letter-spacing:.02em}
+.org h2{margin:0 0 6px; font-size:12.5px; color:var(--accent-text); font-weight:600; letter-spacing:.02em}
 .org .on{font-size:16.5px; font-weight:700; line-height:1.35; max-width:640px}
 .org .od{color:var(--muted); font-size:13.5px; margin-top:7px; max-width:660px}
 .org .btn{white-space:nowrap}
@@ -97,32 +134,32 @@ header{position:sticky; top:0; z-index:40; background:var(--bg); border-bottom:1
 .rhead h2{margin:0; font-size:16px; margin-right:auto}
 .btn{border:1px solid var(--line); background:var(--card2); color:var(--text); padding:9px 13px; border-radius:10px;
   font:inherit; font-size:13.5px; cursor:pointer; transition:.15s; display:inline-flex; align-items:center; gap:7px}
-.btn:hover{border-color:#3a3a3a}
+.btn:hover{border-color:var(--line-hover)}
 .btn.primary{background:var(--accent); border-color:var(--accent); color:#000; font-weight:700}
 .btn.primary:hover{background:var(--accent-hover)}
 .mrow{display:grid; grid-template-columns:1.3fr .9fr .8fr auto; gap:10px; align-items:center; padding:13px 18px; border-bottom:1px solid var(--line)}
 .mrow:last-child{border-bottom:0}
 .mrow .m{font-weight:600; font-size:14.5px}
 .mrow .it{color:var(--muted); font-size:13.5px}
-.mrow .am{font-weight:800; color:var(--accent-hover); font-size:15px; text-align:right; white-space:nowrap}
+.mrow .am{font-weight:800; color:var(--accent-text); font-size:15px; text-align:right; white-space:nowrap}
 .st{font-size:11.5px; padding:4px 9px; border-radius:999px; border:1px solid var(--line); color:var(--muted); white-space:nowrap; text-align:center}
-.st.paid{color:#ffd9b3; border-color:rgba(245,124,0,.45); background:rgba(245,124,0,.12)}
+.st.paid{color:var(--charity-text); border-color:rgba(245,124,0,.45); background:rgba(245,124,0,.12)}
 .st.wait{color:var(--muted); background:var(--card2); border-color:var(--line)}
 .empty{padding:26px 18px; text-align:center; color:var(--muted); font-size:14px}
 
 .note{margin:20px 0 18px; color:var(--muted); font-size:13.5px}
 .cta{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
 .cta .btn{padding:12px 18px; font-size:14.5px}
-.updated{color:#6f6f6f; font-size:12px; margin-left:auto}
+.updated{color:var(--faint); font-size:12px; margin-left:auto}
 
 footer{border-top:1px solid var(--line); margin-top:44px; padding:24px 0 38px; color:var(--muted); font-size:13px}
 footer .f{display:flex; justify-content:space-between; gap:18px 28px; flex-wrap:wrap}
 footer .fcol{display:flex; flex-direction:column; gap:4px; min-width:0}
 footer .fcol b{color:var(--text); font-weight:600}
-footer .fcol a{color:#c7c7c7}
-footer .fcol a:hover{color:var(--accent-hover)}
+footer .fcol a{color:var(--text-soft)}
+footer .fcol a:hover{color:var(--accent-text)}
 footer .fmsgs{display:flex; flex-wrap:wrap; gap:6px 14px}
-footer .charity-link{color:#ffb366}
+footer .charity-link{color:var(--charity-link)}
 
 @media(max-width:560px){
   .stats{grid-template-columns:1fr; gap:10px}
@@ -160,6 +197,13 @@ footer .charity-link{color:#ffb366}
     <symbol id="i-tg" viewBox="0 0 24 24">
       <path d="M21.7 2.3 1.9 10.1c-.9.4-.9 1.7 0 2.1l5 1.8 1.9 5.8c.3.9 1.4 1.1 2 .4l2.8-2.9 4.8 3.5c.8.6 1.9.1 2.1-.9l3-15.1c.2-1.2-1-2.1-2.1-1.5z" fill="currentColor"/>
     </symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M12 2v2.3M12 19.7V22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M2 12h2.3M19.7 12H22M4.9 19.1l1.7-1.7M17.4 6.6l1.7-1.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24">
+      <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+    </symbol>
   </defs>
 </svg>
 
@@ -177,6 +221,7 @@ footer .charity-link{color:#ffb366}
       <a class="hicon wa" href="https://wa.me/375336141668" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg><span class="hl">WhatsApp</span></a>
       <a class="hicon viber" href="viber://chat?number=%2B375336141668" aria-label="Viber" title="Viber"><svg aria-hidden="true"><use href="#i-viber"/></svg><span class="hl">Viber</span></a>
       <a class="hicon tg" href="https://t.me/dadpayne" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram"><svg aria-hidden="true"><use href="#i-tg"/></svg><span class="hl">Telegram</span></a>
+      <button type="button" class="themebtn" id="themeBtn" aria-label="Включить тёмную тему" title="Включить тёмную тему"><svg class="ic-sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="ic-moon" aria-hidden="true"><use href="#i-moon"/></svg></button>
     </div>
   </div>
 </header>
@@ -247,6 +292,35 @@ footer .charity-link{color:#ffb366}
 <div id="toast" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;background:#1c1c1c;border:1px solid #2a2a2a;color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;transition:.25s;z-index:80;max-width:92vw;text-align:center"></div>
 
 <script>
+/* ---------- Тема: светлая по умолчанию, выбор запоминается ---------- */
+const THEME_KEY = 'dadprint_theme';
+function currentTheme(){ return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'; }
+function applyTheme(t){
+  const dark = t === 'dark';
+  document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', dark ? '#0a0a0a' : '#ffffff');
+  const btn = document.getElementById('themeBtn');
+  if (btn) {
+    const label = dark ? 'Включить светлую тему' : 'Включить тёмную тему';
+    btn.setAttribute('aria-label', label);
+    btn.setAttribute('title', label);
+  }
+}
+(function initTheme(){
+  const btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  applyTheme(currentTheme());
+  btn.addEventListener('click', () => {
+    const next = currentTheme() === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    try { localStorage.setItem(THEME_KEY, next); } catch (_) {}
+  });
+  window.addEventListener('storage', e => {
+    if (e.key === THEME_KEY) applyTheme(e.newValue === 'dark' ? 'dark' : 'light');
+  });
+})();
+
 const MONTHS_NOM = ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
 const ORG_SHORT = 'ЗООшанс';
 const ORG_FULL = 'Международное благотворительное общественное объединение помощи животным «ЗООшанс»';
