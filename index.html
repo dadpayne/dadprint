@@ -397,8 +397,14 @@ h2{font-size:clamp(20px,2.6vw,27px); margin:0 0 8px; letter-spacing:-.015em}
 .wcard .im .ph{width:100%; height:100%; display:flex; align-items:center; justify-content:center;
   color:#5a5a5a; font-size:12px; letter-spacing:.02em}
 .wcard .wb{padding:16px}
+.wcard .wtags{display:flex; flex-wrap:wrap; gap:5px; margin-bottom:8px}
 .wcard .tag{display:inline-block; font-size:11px; letter-spacing:.02em; color:var(--accent-text);
-  border:1px solid rgba(245,124,0,.3); background:rgba(245,124,0,.08); padding:3px 7px; border-radius:6px; margin-bottom:8px}
+  border:1px solid rgba(245,124,0,.3); background:rgba(245,124,0,.08); padding:3px 7px; border-radius:6px}
+.wcard .imcap{padding:7px 12px; background:var(--card2); color:var(--muted); font-size:11.5px; line-height:1.35}
+.wcard .wmore{display:flex; gap:8px; padding:12px 14px 0}
+.wcard .wmore figure{flex:1; min-width:0; margin:0}
+.wcard .wmore img{width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:7px; background:#000; border:1px solid var(--line)}
+.wcard .wmore figcaption{font-size:10.5px; color:var(--muted); margin-top:4px; text-align:center; line-height:1.3}
 .wcard h3{font-size:15px; margin:0 0 6px}
 .wcard p{margin:0; color:var(--muted); font-size:13px; line-height:1.5}
 .wcard .res{margin-top:10px; padding-top:10px; border-top:1px solid var(--line); color:var(--text-soft); font-size:12.5px}
@@ -1398,6 +1404,21 @@ const chooser = document.getElementById('chooser');
 const figView = document.getElementById('figView');
 const engView = document.getElementById('engView');
 
+const WORK_SVC_ALIAS = { 'Печать': '3D-печать', 'Сканирование': '3D-сканирование' };
+const WORK_KIND_LABELS = { original: 'Оригинальная деталь', scan: 'Скан', reverse: 'Реверс-модель', printed: 'Напечатанная деталь' };
+function workServices(w){
+  const arr = Array.isArray(w.services) && w.services.length ? w.services : (w.service ? [w.service] : []);
+  const out = [];
+  arr.forEach(x => { const v = WORK_SVC_ALIAS[x] || x; if (v && !out.includes(v)) out.push(v); });
+  return out;
+}
+function workPhotos(w){
+  let ps = [];
+  if (Array.isArray(w.photos) && w.photos.length) ps = w.photos.map(p => typeof p === 'string' ? { src: p } : { src: p && p.src, kind: p && p.kind });
+  else if (Array.isArray(w.images)) ps = w.images.map(src => ({ src }));
+  else if (w.img) ps = [{ src: w.img }];
+  return ps.filter(p => p && p.src);
+}
 let worksLoaded = false;
 async function loadWorks(){
   if (worksLoaded) return;
@@ -1408,18 +1429,31 @@ async function loadWorks(){
     const list = await r.json();
     if (!Array.isArray(list) || !list.length) return;
     document.getElementById('worksSec').classList.remove('hide');
-    document.getElementById('worksList').innerHTML = list.map(w => `
+    document.getElementById('worksList').innerHTML = list.map(w => {
+      const svcs = workServices(w);
+      const ps = workPhotos(w);
+      const cover = ps[0];
+      const extra = ps.slice(1);
+      const coverCap = cover && WORK_KIND_LABELS[cover.kind] ? `<div class="imcap">${esc(WORK_KIND_LABELS[cover.kind])}</div>` : '';
+      const extraHtml = extra.length ? `<div class="wmore">${extra.map(p => {
+        const cap = WORK_KIND_LABELS[p.kind];
+        return `<figure><img loading="lazy" src="${esc(p.src)}" alt="">${cap ? `<figcaption>${esc(cap)}</figcaption>` : ''}</figure>`;
+      }).join('')}</div>` : '';
+      return `
       <article class="wcard">
-        <div class="im">${w.images && w.images.length
-          ? `<img loading="lazy" src="${esc(w.images[0])}" alt="">`
-          : `<div class="ph">${esc(w.service || 'Работа')}</div>`}</div>
+        <div class="im">${cover
+          ? `<img loading="lazy" src="${esc(cover.src)}" alt="">`
+          : `<div class="ph">${esc(svcs[0] || 'Работа')}</div>`}</div>
+        ${coverCap}
+        ${extraHtml}
         <div class="wb">
-          <span class="tag">${esc(w.service || 'Работа')}</span>
+          <div class="wtags">${(svcs.length ? svcs : ['Работа']).map(s => `<span class="tag">${esc(s)}</span>`).join('')}</div>
           <h3>${esc(w.title)}</h3>
           ${w.task ? `<p>${esc(w.task)}</p>` : ''}
           ${w.result ? `<div class="res"><b>Результат:</b> ${esc(w.result)}</div>` : ''}
         </div>
-      </article>`).join('');
+      </article>`;
+    }).join('');
   } catch (e) { worksLoaded = false; }
 }
 

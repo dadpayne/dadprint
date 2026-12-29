@@ -62,11 +62,26 @@ textarea{min-height:76px;resize:vertical}
 .mbody{padding:16px 18px;overflow:auto}
 .mfoot{display:flex;gap:8px;padding:14px 18px;border-top:1px solid var(--line);background:#171a20}
 .mfoot .grow{flex:1}
-.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
-.ptile{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#0b0d10}
-.ptile img{width:100%;height:100%;object-fit:cover}
-.ptile .x{position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:50%;border:1px solid #3a414d;
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.ptile{display:flex;flex-direction:column;min-width:0}
+.pim{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#0b0d10;cursor:pointer}
+.ptile:first-child .pim{cursor:default}
+.pim img{width:100%;height:100%;object-fit:cover}
+.ptile .x{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;border:1px solid #3a414d;z-index:2;
   background:rgba(10,12,16,.84);color:#fff;font-size:11px;line-height:1;cursor:pointer}
+.pim .cov{position:absolute;left:6px;bottom:6px;font-size:10.5px;letter-spacing:.02em;padding:2px 7px;border-radius:6px;
+  background:rgba(10,12,16,.84);border:1px solid #3a414d;color:var(--accent2)}
+.pkind{width:100%;margin-top:6px;background:var(--card2);border:1px solid var(--line);border-radius:8px;color:var(--text);
+  font:inherit;font-size:12.5px;padding:7px 8px;outline:none}
+.pkind:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(240,138,36,.12)}
+.pkind:invalid{color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;display:inline-flex;cursor:pointer;margin:0}
+.chip input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.chip span{display:inline-flex;align-items:center;min-height:38px;padding:0 13px;border:1px solid var(--line);border-radius:999px;
+  background:var(--card2);color:var(--muted);font-size:13.5px;transition:.15s;user-select:none}
+.chip input:checked + span{background:rgba(240,138,36,.16);border-color:var(--accent);color:var(--accent2);font-weight:600}
+.chip input:focus-visible + span{outline:2px solid var(--accent);outline-offset:2px}
 .phadd{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
 .phadd input[type=file]{display:none}
 .hide{display:none!important}
@@ -77,7 +92,7 @@ textarea{min-height:76px;resize:vertical}
 #toast.bad{border-color:#5a2f2c;color:#ffb3ae}
 .spin{display:inline-block;width:14px;height:14px;border:2px solid rgba(20,22,26,.35);border-top-color:#14161a;border-radius:50%;animation:sp .7s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
-@media(max-width:520px){.mfoot{flex-wrap:wrap}.mfoot .grow{display:none}.mfoot .btn{flex:1}}
+@media(max-width:520px){.mfoot{flex-wrap:wrap}.mfoot .grow{display:none}.mfoot .btn{flex:1}.pkind{font-size:11.5px;padding:6px 2px 6px 6px}}
 </style>
 </head>
 <body>
@@ -127,13 +142,13 @@ textarea{min-height:76px;resize:vertical}
     <div class="mhead"><h2 id="mtitle">Работа</h2><button class="x" id="mx">✕</button></div>
     <div class="mbody">
       <div class="field"><label>Название *</label><input id="f-title" type="text" placeholder="Корпус прибора"></div>
-      <div class="field"><label>Направление</label>
-        <select id="f-service">
-          <option>Печать</option>
-          <option>Сканирование</option>
-          <option>Реверс-инжиниринг</option>
-          <option>Другое</option>
-        </select>
+      <div class="field"><label>Виды работ <span style="display:inline;margin:0 0 0 6px;font-weight:400;color:var(--muted)">можно выбрать несколько</span></label>
+        <div class="chips" id="f-services">
+          <label class="chip"><input type="checkbox" value="3D-печать"><span>3D-печать</span></label>
+          <label class="chip"><input type="checkbox" value="3D-сканирование"><span>3D-сканирование</span></label>
+          <label class="chip"><input type="checkbox" value="Реверс-инжиниринг"><span>Реверс-инжиниринг</span></label>
+          <label class="chip"><input type="checkbox" value="Другое"><span>Другое</span></label>
+        </div>
       </div>
       <div class="field"><label>Задача</label><textarea id="f-task" placeholder="Что нужно было сделать"></textarea></div>
       <div class="field"><label>Что сделали</label><textarea id="f-solution" placeholder="Оцифровали, построили модель, напечатали"></textarea></div>
@@ -144,7 +159,7 @@ textarea{min-height:76px;resize:vertical}
         <div class="phadd">
           <button class="btn" id="pick">Добавить фото</button>
           <input id="file" type="file" accept="image/*" multiple>
-          <div class="hint">До 3 фото, первое станет обложкой кейса.</div>
+          <div class="hint">До 3 фото. Под каждым укажите, что на нём; первое фото — обложка (нажмите на фото, чтобы сделать его обложкой).</div>
         </div>
       </div>
     </div>
@@ -171,6 +186,31 @@ let works = [];
 let editIndex = -1;
 let photos = [];
 const MAX_PHOTOS = 3;
+const SERVICES = ['3D-печать', '3D-сканирование', 'Реверс-инжиниринг', 'Другое'];
+const KINDS = [
+  ['original', 'Оригинальная деталь'],
+  ['scan', 'Скан'],
+  ['reverse', 'Реверс-модель'],
+  ['printed', 'Напечатанная деталь']
+];
+const SERVICE_ALIASES = { 'Печать': '3D-печать', 'Сканирование': '3D-сканирование' };
+
+function workServices(w){
+  const arr = Array.isArray(w.services) && w.services.length ? w.services : (w.service ? [w.service] : []);
+  const out = [];
+  arr.forEach(x => {
+    const v = SERVICE_ALIASES[x] || x;
+    if (SERVICES.includes(v) && !out.includes(v)) out.push(v);
+  });
+  return out;
+}
+function workPhotos(w){
+  if (Array.isArray(w.photos) && w.photos.length) {
+    return w.photos.map(p => typeof p === 'string' ? { src: p, kind: '' } : { src: p.src, kind: p.kind || '' })
+      .filter(p => p.src);
+  }
+  return (Array.isArray(w.images) ? w.images : []).map(src => ({ src, kind: '' }));
+}
 
 const $ = id => document.getElementById(id);
 const list = $('list'), ov = $('ov');
@@ -255,18 +295,21 @@ async function uploadPhoto(file){
 }
 
 function renderList(){
-  list.innerHTML = works.map((w, i) => `
+  list.innerHTML = works.map((w, i) => {
+    const ps = workPhotos(w);
+    return `
     <div class="row">
-      <img src="${esc((w.images && w.images[0]) || 'logo.png')}" alt="">
+      <img src="${esc((ps[0] && ps[0].src) || 'logo.png')}" alt="">
       <div class="t">
         <div class="n">${esc(w.title)}</div>
-        <div class="s">${esc(w.service || '')}</div>
+        <div class="s">${esc(workServices(w).join(' · '))}</div>
       </div>
       <div class="acts">
         <button class="btn" data-edit="${i}">Изменить</button>
         <button class="btn danger" data-del="${i}">✕</button>
       </div>
-    </div>`).join('');
+    </div>`;
+  }).join('');
   $('empty').style.display = works.length ? 'none' : 'block';
   $('cnt').textContent = works.length ? `${works.length} ${plural(works.length, 'работа', 'работы', 'работ')}` : '';
 }
@@ -288,8 +331,15 @@ list.addEventListener('click', async e => {
 function renderPhotos(){
   $('photos').innerHTML = photos.map((ph, i) => `
     <div class="ptile" data-i="${i}">
-      <img src="${esc(ph.src)}" alt="">
-      <button class="x" data-x="${i}" title="Убрать фото">✕</button>
+      <div class="pim"${i > 0 ? ' title="Сделать обложкой"' : ''}>
+        <img src="${esc(ph.src)}" alt="">
+        <button class="x" data-x="${i}" title="Убрать фото">✕</button>
+        ${i === 0 ? '<span class="cov">Обложка</span>' : ''}
+      </div>
+      <select class="pkind" data-k="${i}" required aria-label="Что на фото ${i + 1}">
+        <option value="">Что на фото?</option>
+        ${KINDS.map(([v, l]) => `<option value="${v}"${ph.kind === v ? ' selected' : ''}>${l}</option>`).join('')}
+      </select>
     </div>`).join('');
   $('fcount').textContent = photos.length ? `${photos.length} из ${MAX_PHOTOS}` : 'нет';
   $('pick').style.display = photos.length >= MAX_PHOTOS ? 'none' : '';
@@ -302,23 +352,31 @@ $('photos').addEventListener('click', e => {
     renderPhotos();
     return;
   }
-  const tile = e.target.closest('.ptile');
-  if (tile) {
-    const i = +tile.dataset.i;
+  if (e.target.closest('.pkind')) return;
+  const im = e.target.closest('.pim');
+  if (im) {
+    const i = +im.parentElement.dataset.i;
     if (i > 0) { const [ph] = photos.splice(i, 1); photos.unshift(ph); renderPhotos(); }
   }
+});
+$('photos').addEventListener('change', e => {
+  const k = e.target.closest('.pkind');
+  if (!k) return;
+  const ph = photos[+k.dataset.k];
+  if (ph) ph.kind = k.value;
 });
 
 function openEditor(i){
   editIndex = i;
-  const w = i >= 0 ? works[i] : { title: '', service: 'Печать', task: '', solution: '', result: '', images: [] };
+  const w = i >= 0 ? works[i] : { title: '', services: [], task: '', solution: '', result: '', photos: [] };
   $('mtitle').textContent = i >= 0 ? 'Изменить работу' : 'Новая работа';
   $('f-title').value = w.title || '';
-  $('f-service').value = w.service || 'Печать';
+  const svcs = workServices(w);
+  document.querySelectorAll('#f-services input').forEach(cb => { cb.checked = svcs.includes(cb.value); });
   $('f-task').value = w.task || '';
   $('f-solution').value = w.solution || '';
   $('f-result').value = w.result || '';
-  photos = (w.images || []).map(src => ({ src, file: null }));
+  photos = workPhotos(w);
   renderPhotos();
   $('del').classList.toggle('hide', i < 0);
   $('file').value = '';
@@ -332,7 +390,7 @@ $('file').addEventListener('change', e => {
   if (!files.length) return;
   const room = MAX_PHOTOS - photos.length;
   if (room <= 0) { toast(`Максимум ${MAX_PHOTOS} фото`, true); return; }
-  files.slice(0, room).forEach(f => photos.push({ src: URL.createObjectURL(f), file: f }));
+  files.slice(0, room).forEach(f => photos.push({ src: URL.createObjectURL(f), file: f, kind: '' }));
   if (files.length > room) toast(`Добавлено ${room} из ${files.length}`, true);
   e.target.value = '';
   renderPhotos();
@@ -341,21 +399,30 @@ $('file').addEventListener('change', e => {
 $('save').addEventListener('click', async () => {
   const title = $('f-title').value.trim();
   if (!title) return toast('Введите название', true);
+  const services = [...document.querySelectorAll('#f-services input:checked')].map(cb => cb.value);
+  if (!services.length) return toast('Выберите хотя бы один вид работ', true);
+  const badPhoto = photos.findIndex(ph => !KINDS.some(([v]) => v === ph.kind));
+  if (badPhoto >= 0) {
+    const sel = $('photos').querySelector(`.pkind[data-k="${badPhoto}"]`);
+    if (sel) sel.focus();
+    return toast(`Укажите, что на фото №${badPhoto + 1}`, true);
+  }
   const btn = $('save');
   btn.disabled = true;
   btn.innerHTML = '<span class="spin"></span> Сохраняем…';
   try {
-    const images = [];
-    for (const ph of photos) images.push(ph.file ? await uploadPhoto(ph.file) : ph.src);
+    const uploaded = [];
+    for (const ph of photos) uploaded.push({ src: ph.file ? await uploadPhoto(ph.file) : ph.src, kind: ph.kind });
 
     const obj = {
       id: editIndex >= 0 && works[editIndex].id ? works[editIndex].id : Date.now(),
       title,
-      service: $('f-service').value,
+      services,
       task: $('f-task').value.trim(),
       solution: $('f-solution').value.trim(),
       result: $('f-result').value.trim(),
-      images
+      photos: uploaded,
+      images: uploaded.map(p => p.src)
     };
     if (editIndex >= 0) works[editIndex] = obj; else works.push(obj);
     await saveAll(editIndex >= 0 ? `Изменена работа: ${title}` : `Новая работа: ${title}`);
