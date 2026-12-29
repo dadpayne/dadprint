@@ -409,6 +409,45 @@ h2{font-size:clamp(20px,2.6vw,27px); margin:0 0 8px; letter-spacing:-.015em}
 .wcard p{margin:0; color:var(--muted); font-size:13px; line-height:1.5}
 .wcard .res{margin-top:10px; padding-top:10px; border-top:1px solid var(--line); color:var(--text-soft); font-size:12.5px}
 .wcard .res b{color:var(--accent-text); font-weight:600}
+.wcard button.im{display:block; width:100%; padding:0; border:0; cursor:zoom-in}
+.wcard button.im:focus-visible{outline:2px solid var(--focus); outline-offset:-2px}
+.wcard .wmore .wphoto{display:block; width:100%; padding:0; border:0; background:none; cursor:zoom-in; border-radius:7px}
+.wcard .wmore .wphoto:focus-visible{outline:2px solid var(--focus); outline-offset:2px}
+/* ---------- Галерея работ ---------- */
+.wov{z-index:65}
+.wmodal{position:relative; background:var(--card); border:1px solid var(--line); border-radius:20px; width:min(980px,100%); max-height:92vh; overflow:auto;
+  display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.wgal{position:relative; min-width:0; display:flex; flex-direction:column}
+.wstage{position:relative; background:#000; min-height:280px; display:flex; align-items:center; justify-content:center; padding:12px}
+.wstage img{display:block; max-width:100%; max-height:62vh; width:auto; height:auto; object-fit:contain}
+.wgal .close{position:absolute; right:10px; top:10px; width:44px; height:44px; border-radius:50%; border:1px solid var(--line);
+  background:var(--close-bg); color:var(--close-text); font-size:18px; cursor:pointer; z-index:3}
+.wgal .close:focus-visible{outline:2px solid var(--focus); outline-offset:2px}
+.wnav{position:absolute; top:50%; transform:translateY(-50%); width:44px; height:44px; border-radius:50%; padding:0;
+  border:1px solid var(--line); background:var(--close-bg); color:var(--close-text); font:400 26px/1 Georgia,serif; cursor:pointer; z-index:2;
+  display:flex; align-items:center; justify-content:center}
+.wnav:hover{border-color:var(--accent)}
+.wnav.prev{left:10px}
+.wnav.next{right:10px}
+.wnav:focus-visible{outline:2px solid var(--focus); outline-offset:2px}
+.wcap{display:flex; align-items:center; gap:10px; padding:10px 14px 0; font-size:12.5px; line-height:1.35; min-height:27px}
+.wcap .wk{color:var(--accent-text); font-weight:600}
+.wcap .wc{color:var(--muted); margin-left:auto; white-space:nowrap}
+.wthumbs{display:flex; gap:8px; overflow-x:auto; padding:10px 14px 14px}
+.wthumb{flex:0 0 auto; width:68px; aspect-ratio:4/3; padding:0; border-radius:8px; overflow:hidden; cursor:pointer;
+  border:2px solid transparent; background:var(--card2)}
+.wthumb img{width:100%; height:100%; object-fit:cover; display:block}
+.wthumb.on{border-color:var(--accent); cursor:default}
+.wthumb:focus-visible{outline:2px solid var(--focus); outline-offset:1px}
+.winfo{padding:26px 24px 24px; display:flex; flex-direction:column; gap:12px; min-width:0}
+.winfo .wtags{display:flex; flex-wrap:wrap; gap:5px; margin:0}
+.winfo .tag{display:inline-block; font-size:11px; letter-spacing:.02em; color:var(--accent-text);
+  border:1px solid rgba(245,124,0,.3); background:rgba(245,124,0,.08); padding:3px 7px; border-radius:6px}
+.winfo h2{margin:0; font-size:22px; line-height:1.25; letter-spacing:-.01em}
+.winfo p{margin:0; color:var(--text-soft); font-size:14px; line-height:1.55}
+.winfo .lbl{font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-bottom:3px}
+.winfo .res{margin-top:2px; padding-top:12px; border-top:1px solid var(--line); color:var(--text-soft); font-size:13.5px; line-height:1.5}
+.winfo .res b{color:var(--accent-text)}
 details{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin-bottom:8px}
 details summary{cursor:pointer; font-weight:600; font-size:14.5px; list-style:none; display:flex; align-items:center; gap:12px; min-height:44px}
 details summary::-webkit-details-marker{display:none}
@@ -481,6 +520,11 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13.5px; line-height:1.5
   .mthumb{width:52px; height:52px}
   .modal .info{padding:18px 16px}
   .modal h2{font-size:19px}
+  .wmodal{grid-template-columns:1fr}
+  .wstage{min-height:200px; padding:8px}
+  .wstage img{max-height:42vh}
+  .winfo{padding:18px 16px 20px}
+  .winfo h2{font-size:19px}
 }
 @media (max-width:420px){
   .vrow{font-size:12.5px; padding:8px 9px; gap:8px}
@@ -542,6 +586,7 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13.5px; line-height:1.5
   .cta h2{font-size:19px}
   .ov{padding:0; align-items:flex-end}
   .modal{border-radius:20px 20px 0 0; max-height:94vh}
+  .wmodal{border-radius:20px 20px 0 0; max-height:94vh}
   .cmodal{border-radius:20px 20px 0 0; width:100%; padding:20px 16px}
 }
 </style>
@@ -857,6 +902,9 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13.5px; line-height:1.5
 <div class="ov" id="ov">
   <div class="modal" id="modal" role="dialog" aria-modal="true"></div>
 </div>
+<div class="ov wov" id="wOv">
+  <div class="wmodal" id="wModal" role="dialog" aria-modal="true" aria-label="Фото работы"></div>
+</div>
 <div class="tip" id="tip" role="tooltip" aria-hidden="true"><span class="tip-h" aria-hidden="true">♥</span><span class="tip-t"></span></div>
 <button type="button" class="back-to-top" id="backToTop" aria-label="Наверх">↑</button>
 
@@ -905,7 +953,14 @@ const count = document.getElementById('count');
 const empty = document.getElementById('empty');
 const ov = document.getElementById('ov');
 const modal = document.getElementById('modal');
+const wOv = document.getElementById('wOv');
+const wModal = document.getElementById('wModal');
 let lastFocused = null;
+
+function syncScrollLock(){
+  const locked = (ov && ov.classList.contains('on')) || (wOv && wOv.classList.contains('on')) || (contactOv && contactOv.classList.contains('on'));
+  document.body.style.overflow = locked ? 'hidden' : '';
+}
 
 /* ---------- Выбор канала связи ---------- */
 const contactOv = document.getElementById('contactOv');
@@ -946,7 +1001,7 @@ function openContact(kind, p){
 function closeContact(){
   if (!contactOv || !contactOv.classList.contains('on')) return;
   contactOv.classList.remove('on');
-  if (!ov.classList.contains('on')) document.body.style.overflow = '';
+  syncScrollLock();
   if (contactLastFocused && contactLastFocused.isConnected) contactLastFocused.focus();
   contactLastFocused = null;
 }
@@ -1285,7 +1340,7 @@ function closeCard(){
   hideTip();
   if (!ov.classList.contains('on')) return;
   ov.classList.remove('on');
-  document.body.style.overflow = '';
+  syncScrollLock();
   if (lastFocused && lastFocused.isConnected) {
     lastFocused.focus();
     lastFocused = null;
@@ -1307,6 +1362,11 @@ modal.addEventListener('error', e => {
   im.src = im.dataset.full;
 }, true);
 document.addEventListener('keydown', e => {
+  if (wOv && wOv.classList.contains('on')) {
+    if (e.key === 'ArrowLeft') { wShow(wState ? wState.cur - 1 : 0); return; }
+    if (e.key === 'ArrowRight') { wShow(wState ? wState.cur + 1 : 0); return; }
+    if (e.key === 'Escape') { closeWorks(); return; }
+  }
   if (e.key !== 'Escape') return;
   if (contactOv && contactOv.classList.contains('on')) closeContact();
   else closeCard();
@@ -1419,7 +1479,13 @@ function workPhotos(w){
   else if (w.img) ps = [{ src: w.img }];
   return ps.filter(p => p && p.src);
 }
+let WORKS = [];
 let worksLoaded = false;
+let wState = null, worksLastFocused = null, wTouch = null;
+function workAlt(w, p, i){
+  const k = WORK_KIND_LABELS[p.kind] || '';
+  return (w.title || 'Работа') + (k ? ' — ' + k : ' — фото ' + (i + 1));
+}
 async function loadWorks(){
   if (worksLoaded) return;
   worksLoaded = true;
@@ -1428,22 +1494,27 @@ async function loadWorks(){
     if (!r.ok) return;
     const list = await r.json();
     if (!Array.isArray(list) || !list.length) return;
+    WORKS = list;
     document.getElementById('worksSec').classList.remove('hide');
-    document.getElementById('worksList').innerHTML = list.map(w => {
+    const host = document.getElementById('worksList');
+    host.innerHTML = list.map((w, wi) => {
       const svcs = workServices(w);
       const ps = workPhotos(w);
       const cover = ps[0];
       const extra = ps.slice(1);
       const coverCap = cover && WORK_KIND_LABELS[cover.kind] ? `<div class="imcap">${esc(WORK_KIND_LABELS[cover.kind])}</div>` : '';
-      const extraHtml = extra.length ? `<div class="wmore">${extra.map(p => {
+      const alt0 = cover ? workAlt(w, cover, 0) : '';
+      const coverHtml = cover
+        ? `<button type="button" class="im" data-w="${wi}" data-p="0" aria-label="${esc('Открыть фото: ' + alt0)}"><img loading="lazy" src="${esc(cover.src)}" alt="${esc(alt0)}"></button>`
+        : `<div class="im"><div class="ph">${esc(svcs[0] || 'Работа')}</div></div>`;
+      const extraHtml = extra.length ? `<div class="wmore">${extra.map((p, k) => {
         const cap = WORK_KIND_LABELS[p.kind];
-        return `<figure><img loading="lazy" src="${esc(p.src)}" alt="">${cap ? `<figcaption>${esc(cap)}</figcaption>` : ''}</figure>`;
+        const alt = esc(workAlt(w, p, k + 1));
+        return `<figure><button type="button" class="wphoto" data-w="${wi}" data-p="${k + 1}" aria-label="${esc('Открыть фото: ' + workAlt(w, p, k + 1))}"><img loading="lazy" src="${esc(p.src)}" alt="${alt}"></button>${cap ? `<figcaption>${esc(cap)}</figcaption>` : ''}</figure>`;
       }).join('')}</div>` : '';
       return `
       <article class="wcard">
-        <div class="im">${cover
-          ? `<img loading="lazy" src="${esc(cover.src)}" alt="">`
-          : `<div class="ph">${esc(svcs[0] || 'Работа')}</div>`}</div>
+        ${coverHtml}
         ${coverCap}
         ${extraHtml}
         <div class="wb">
@@ -1454,7 +1525,106 @@ async function loadWorks(){
         </div>
       </article>`;
     }).join('');
+    if (!host.dataset.bound) {
+      host.dataset.bound = '1';
+      host.addEventListener('click', e => {
+        const b = e.target.closest('[data-w][data-p]');
+        if (!b) return;
+        openWork(+b.dataset.w, +b.dataset.p);
+      });
+    }
   } catch (e) { worksLoaded = false; }
+}
+
+function openWork(wi, pi){
+  const w = WORKS[wi];
+  if (!w) return;
+  const ps = workPhotos(w);
+  if (!ps.length) return;
+  const cur = Math.min(Math.max(0, +pi || 0), ps.length - 1);
+  const svcs = workServices(w);
+  const many = ps.length > 1;
+  wState = { w, ps, cur };
+  wModal.innerHTML = `
+    <div class="wgal">
+      <button type="button" class="close" aria-label="Закрыть">✕</button>
+      <div class="wstage">
+        ${many ? '<button type="button" class="wnav prev" aria-label="Предыдущее фото">‹</button>' : ''}
+        <img id="wImg" src="${esc(ps[cur].src)}" alt="">
+        ${many ? '<button type="button" class="wnav next" aria-label="Следующее фото">›</button>' : ''}
+      </div>
+      <div class="wcap"><span class="wk" id="wKind"></span><span class="wc" id="wCount"></span></div>
+      <div class="wthumbs">${ps.map((p, i) => {
+        const lb = WORK_KIND_LABELS[p.kind] || ('Фото ' + (i + 1));
+        return `<button type="button" class="wthumb${i === cur ? ' on' : ''}" data-i="${i}" aria-label="${esc('Показать фото: ' + lb)}"${i === cur ? ' aria-current="true"' : ''}><img loading="lazy" src="${esc(p.src)}" alt=""></button>`;
+      }).join('')}</div>
+    </div>
+    <div class="winfo">
+      <div class="wtags">${(svcs.length ? svcs : ['Работа']).map(s => `<span class="tag">${esc(s)}</span>`).join('')}</div>
+      <h2>${esc(w.title)}</h2>
+      ${w.task ? `<p>${esc(w.task)}</p>` : ''}
+      ${w.solution ? `<div><div class="lbl">Решение</div><p>${esc(w.solution)}</p></div>` : ''}
+      ${w.result ? `<div class="res"><b>Результат:</b> ${esc(w.result)}</div>` : ''}
+    </div>`;
+  wModal.setAttribute('aria-label', 'Фото: ' + (w.title || 'работа'));
+  worksLastFocused = document.activeElement;
+  wOv.classList.add('on');
+  document.body.style.overflow = 'hidden';
+  wShow(cur);
+  const cb = wModal.querySelector('.close');
+  if (cb) cb.focus();
+}
+function wShow(i){
+  if (!wState) return;
+  const n = wState.ps.length;
+  const cur = ((i % n) + n) % n;
+  wState.cur = cur;
+  const p = wState.ps[cur], w = wState.w;
+  const label = WORK_KIND_LABELS[p.kind] || '';
+  const img = wModal.querySelector('#wImg');
+  if (img) { img.src = p.src; img.alt = workAlt(w, p, cur); }
+  const kind = wModal.querySelector('#wKind');
+  if (kind) kind.textContent = label || 'Фото';
+  const cnt = wModal.querySelector('#wCount');
+  if (cnt) cnt.textContent = n > 1 ? (cur + 1) + ' / ' + n : '';
+  wModal.querySelectorAll('.wthumb').forEach(x => {
+    const on = +x.dataset.i === cur;
+    x.classList.toggle('on', on);
+    if (on) x.setAttribute('aria-current', 'true'); else x.removeAttribute('aria-current');
+  });
+}
+function closeWorks(){
+  if (!wOv || !wOv.classList.contains('on')) return;
+  wOv.classList.remove('on');
+  wState = null;
+  wTouch = null;
+  syncScrollLock();
+  if (worksLastFocused && worksLastFocused.isConnected) worksLastFocused.focus();
+  worksLastFocused = null;
+}
+if (wOv) {
+  wOv.addEventListener('click', e => {
+    if (e.target === wOv || e.target.closest('.close')) closeWorks();
+  });
+  wModal.addEventListener('click', e => {
+    if (!wState) return;
+    const nav = e.target.closest('.wnav');
+    if (nav) { wShow(wState.cur + (nav.classList.contains('prev') ? -1 : 1)); return; }
+    const th = e.target.closest('.wthumb');
+    if (th) wShow(+th.dataset.i);
+  });
+  wModal.addEventListener('touchstart', e => {
+    if (!wState || wState.ps.length < 2 || !e.touches[0]) return;
+    if (!e.target.closest || !e.target.closest('.wstage')) return;
+    wTouch = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+  }, { passive: true });
+  wModal.addEventListener('touchend', e => {
+    if (!wTouch || !wState || wState.ps.length < 2) { wTouch = null; return; }
+    const t = e.changedTouches && e.changedTouches[0];
+    const dx = t ? t.clientX - wTouch.x : 0, dy = t ? t.clientY - wTouch.y : 0;
+    wTouch = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) wShow(wState.cur + (dx < 0 ? 1 : -1));
+  }, { passive: true });
 }
 
 function setMode(m){
