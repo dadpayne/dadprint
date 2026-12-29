@@ -97,6 +97,10 @@
   --close-bg:#ffffff;
   --close-text:#141414;
   --focus:#b24a00;
+  --tile-bg:#f6f6f6;
+  --tile-text:#141414;
+  --tile-p:#595959;
+  --tile-accent:#b24a00;
   --radius:10px;
   color-scheme:light;
 }
@@ -128,6 +132,10 @@
   --close-bg:rgba(10,10,10,.8);
   --close-text:#ffffff;
   --focus:#f57c00;
+  --tile-bg:#0a0a0a;
+  --tile-text:#ffffff;
+  --tile-p:#c7c7c7;
+  --tile-accent:#ff9800;
   --radius:10px;
   color-scheme:dark;
 }
@@ -329,22 +337,28 @@ footer .charity-link{color:var(--charity-link)}
 .chooser-hero h1{font-size:clamp(26px,4.4vw,36px); margin:0 0 10px; letter-spacing:-.025em}
 .chooser-hero p{color:var(--muted); margin:0; max-width:640px}
 .tiles{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:24px 0 8px; padding-bottom:44px}
-.tile{position:relative; border:1px solid var(--line); border-radius:20px; overflow:hidden; background:#0a0a0a;
-  color:#fff; min-height:300px; display:flex; flex-direction:column; justify-content:flex-end;
-  transition:transform .18s, border-color .18s}
+.tile{position:relative; border:1px solid var(--line); border-radius:20px; overflow:hidden; background:var(--tile-bg);
+  color:var(--tile-text); min-height:300px; display:flex; flex-direction:column; justify-content:flex-start;
+  transition:border-color .18s}
 .tile:hover{transform:none; border-color:var(--line-hover); box-shadow:none}
-.tile .bg{position:absolute; inset:0; background-size:cover; background-position:center; opacity:.35; transition:opacity .2s; overflow:hidden}
-.tile:hover .bg{opacity:.5}
+.tile .bg{position:absolute; top:0; left:0; right:0; height:150px; background-size:cover; background-position:center; opacity:1; transition:opacity .2s; overflow:hidden}
+.tile:hover .bg{opacity:.9}
 .tile .bg .slide{position:absolute; inset:0; background-size:cover; background-position:center; opacity:0; transition:opacity 1.4s ease}
 .tile .bg .slide.on{opacity:1}
-.tile.eng .bg{opacity:.62}
-.tile.eng:hover .bg{opacity:.78}
-.tile .shade{position:absolute; inset:0; background:linear-gradient(180deg, rgba(10,10,10,.1), rgba(10,10,10,.93) 70%)}
-.tile .in{position:relative; padding:22px}
-.tile .kick{display:block; font-size:11.5px; letter-spacing:.02em; color:var(--accent-bright); margin-bottom:7px}
+.tile.eng .bg{background-image:url('eng-bg-light.svg'); background-position:center top}
+.tile .shade{display:none}
+.tile .in{position:relative; flex:1; margin-top:150px; padding:16px 22px 22px; background:var(--tile-bg); border-top:1px solid var(--line)}
+.tile .kick{display:block; font-size:11.5px; letter-spacing:.02em; color:var(--tile-accent); margin-bottom:7px}
 .tile h2{font-size:23px; margin:0 0 8px; letter-spacing:-.015em; line-height:1.2}
-.tile p{margin:0 0 14px; color:#c7c7c7; font-size:13.5px; max-width:440px}
-.tile .go{font-weight:700; color:var(--accent-bright); font-size:14px}
+.tile p{margin:0 0 14px; color:var(--tile-p); font-size:13.5px; max-width:440px}
+.tile .go{font-weight:700; color:var(--tile-accent); font-size:14px}
+:root[data-theme="dark"] .tile{justify-content:flex-end; transition:transform .18s, border-color .18s}
+:root[data-theme="dark"] .tile .bg{inset:0; height:auto; opacity:.35}
+:root[data-theme="dark"] .tile:hover .bg{opacity:.5}
+:root[data-theme="dark"] .tile.eng .bg{background-image:url('eng-bg.svg'); opacity:.62}
+:root[data-theme="dark"] .tile.eng:hover .bg{opacity:.78}
+:root[data-theme="dark"] .tile .shade{display:block; position:absolute; inset:0; background:linear-gradient(180deg, rgba(10,10,10,.1), rgba(10,10,10,.93) 70%)}
+:root[data-theme="dark"] .tile .in{flex:0 0 auto; margin-top:0; padding:22px; background:transparent; border-top:0}
 
 .segrow{display:flex; align-items:center; gap:12px; padding:22px 0 0; flex-wrap:wrap}
 .seg{display:inline-flex; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:4px; gap:4px}
@@ -406,7 +420,7 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13.5px; line-height:1.5
 .newarrivals{margin:32px 0 48px}
 .newarrivals .eyebrow{margin-bottom:8px}
 .newarrivals h2{font-size:clamp(20px,2.6vw,24px); margin:0 0 16px; letter-spacing:-.015em}
-.newarrivals .grid{gap:16px}
+.newarrivals .grid{grid-template-columns:repeat(3,1fr); gap:16px}
 .newarrivals .go{display:inline-block; margin-top:16px; font-weight:700; color:var(--accent-text); font-size:14px}
 .newarrivals .go:hover{text-decoration:underline}
 
@@ -491,6 +505,7 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13.5px; line-height:1.5
   .themebtn svg{width:18px; height:18px}
   .hero{padding:22px 0 4px}
   .grid{grid-template-columns:repeat(2,1fr); gap:11px}
+  .newarrivals .grid{grid-template-columns:repeat(2,1fr); gap:11px}
   .card .b{padding:10px 10px 12px}
   .card .ph > .badges{right:6px; bottom:6px; gap:3px; max-width:calc(100% - 12px)}
   .card .thumbs{gap:3px; padding:5px 6px}
@@ -499,9 +514,11 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13.5px; line-height:1.5
   .card .pr{font-size:14px}
   .chooser-hero{padding:28px 0 0}
   .tiles{grid-template-columns:1fr; gap:12px; padding-bottom:26px; margin-top:18px}
-  .tile{min-height:228px}
+  .tile{min-height:300px}
+  :root[data-theme="dark"] .tile{min-height:228px}
   .tile h2{font-size:20px}
-  .tile .in{padding:18px}
+  .tile .in{padding:16px 18px 18px}
+  :root[data-theme="dark"] .tile .in{padding:18px}
   .segrow{padding:16px 0 0; row-gap:8px}
   .seg{width:100%}
   .seg button{flex:1; padding:9px 8px; font-size:12.5px}
@@ -590,9 +607,9 @@ details p{margin:10px 0 0; color:var(--muted); font-size:13.5px; line-height:1.5
         <span class="go">Смотреть каталог →</span>
       </span>
     </a>
-    <!-- временный фон до появления реальных фото работ: заменить eng-bg.svg на фото -->
+    <!-- временный фон до появления реальных фото работ: заменить eng-bg-light.svg / eng-bg.svg на фото -->
     <a class="tile eng" href="#eng">
-      <span class="bg" style="background-image:url('eng-bg.svg')"></span>
+      <span class="bg"></span>
       <span class="shade"></span>
       <span class="in">
         <span class="kick">Инженерные работы</span>
