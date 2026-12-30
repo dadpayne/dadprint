@@ -16,6 +16,8 @@
 </script>
 <title>DADPRINT — благотворительность и открытый отчёт</title>
 <meta name="description" content="Открытый отчёт DADPRINT: с каждой проданной фигурки часть суммы уходит в МБОО помощи животным «ЗООшанс».">
+<meta name="robots" content="index,follow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" href="logo.png" type="image/png">
 <link rel="canonical" href="https://dadpayne.github.io/dadprint/charity.html">
 <meta property="og:type" content="website">
@@ -26,6 +28,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Обложка DADPRINT — благотворительность и открытый отчёт">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:site_name" content="DADPRINT">
 <meta name="twitter:card" content="summary">
@@ -59,8 +62,13 @@ body{
   color:var(--text); font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
 }
 a{color:var(--accent-text); text-decoration:none}
+a:focus-visible, button:focus-visible{outline:2px solid var(--focus); outline-offset:2px}
 img{display:block; max-width:100%}
 .wrap{max-width:860px; margin:0 auto; padding:0 18px}
+.skip{position:absolute; left:12px; top:-100px; z-index:200; background:var(--card); color:var(--text);
+  border:1px solid var(--line); border-radius:10px; padding:10px 14px; font-weight:600}
+.skip:focus{top:12px; outline:2px solid var(--focus); outline-offset:2px}
+main:focus{outline:none}
 header{position:sticky; top:0; z-index:40; background:var(--bg); border-bottom:1px solid var(--line)}
 header .wrap{max-width:980px}
 .head{display:flex; align-items:center; gap:14px; padding:10px 18px}
@@ -207,10 +215,12 @@ footer .charity-link{color:var(--charity-link)}
   </defs>
 </svg>
 
+<a class="skip" href="#main">Перейти к содержимому</a>
+
 <header>
   <div class="wrap head">
     <a class="brand" href="./">
-      <img src="logo.png" alt="DADPRINT">
+      <img src="logo.png" alt="DADPRINT" width="46" height="46">
       <span><b>DADPRINT</b><small>3D-печать фигурок и инженерных деталей</small></span>
     </a>
     <div class="head-contacts">
@@ -226,7 +236,7 @@ footer .charity-link{color:var(--charity-link)}
   </div>
 </header>
 
-<main class="wrap">
+<main class="wrap" id="main" tabindex="-1">
   <div class="hero">
     <div class="eyebrow">Благотворительность</div>
     <h1>С каждой фигурки — в доброе дело</h1>
@@ -289,7 +299,7 @@ footer .charity-link{color:var(--charity-link)}
   </div>
 </footer>
 
-<div id="toast" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;background:#1c1c1c;border:1px solid #2a2a2a;color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;transition:.25s;z-index:80;max-width:92vw;text-align:center"></div>
+<div id="toast" role="status" aria-live="polite" aria-atomic="true" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;background:#1c1c1c;border:1px solid #2a2a2a;color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;transition:.25s;z-index:80;max-width:92vw;text-align:center"></div>
 
 <script>
 /* ---------- Тема: светлая по умолчанию, выбор запоминается ---------- */
